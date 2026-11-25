@@ -1,0 +1,2 @@
+claude-haiku-5-5_clean_m3: 85 scenarios x 50 trials; 50 calls to make; spent so far $0.0000; estimate for the rest $0.00 (at 300 in / 2 out tokens per call)
+done: {'calls': 50, 'valid': 50}; total spent $0.0015; 2 s; results in scripts/llm_strategy_elicitation/results/raw/claude-haiku-5-5_clean_m3.jsonl
