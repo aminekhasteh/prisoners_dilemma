@@ -126,7 +126,7 @@ for (y, lab, kind), y_lab in zip(ends, spread([e[0] for e in ends])):
 lo = max(200, top + 8)
 ax.set_ylim(lo, 1); ax.set_yticks([1, 50, 100, 150, 200] + ([250] if lo > 250 else []))
 ax.set_xlim(-0.35, xs[-1] + 0.12); ax.set_xticks(xs, ticks)
-ax.text(0.012, 0.025, "Not shown: %s and %s, which stay below %dth." % (*HIDDEN, FLOOR), transform=ax.transAxes, ha="left",
+ax.text(0.012, 0.025, "Not shown: %s and %s, which stay below %dth." % ("Claude Sonnet 5.5 (default effort)", HIDDEN[1], FLOOR), transform=ax.transAxes, ha="left",
         va="bottom", fontsize=10, color=MUTED)
 ax.set_xlabel(xlabel, fontsize=12, color=INK2)
 ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)

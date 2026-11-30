@@ -24,8 +24,8 @@ COL = {LLMS["LLM: " + m][0]: LLMS["LLM: " + m][2] for m in
 # (group, model as in the data, label, sub-label, colour)
 ROWS = [("ANTHROPIC", "Claude Sonnet 4", "Claude Sonnet 4", "Pal et al.", COL["Claude Sonnet 4"]),
         ("ANTHROPIC", "Claude Opus 5.5", "Claude Opus 5.5", "new", NEWC),
-        ("ANTHROPIC", "Claude Sonnet 5.5", "Claude Sonnet 5.5", "new", NEWC),
-        ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", "Sonnet 5.5, thinking", "new", NEWC),
+        ("ANTHROPIC", "Claude Sonnet 5.5", "Sonnet 5.5 (default effort)", "new", NEWC),
+        ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", "Sonnet 5.5 (xhigh thinking)", "new", NEWC),
         ("ANTHROPIC", "Claude Haiku 5.5", "Claude Haiku 5.5", "new", NEWC),
         ("OPENAI", "GPT-4o", "GPT-4o", "Pal et al.", COL["GPT-4o"]),
         ("OPENAI", "GPT-5", "GPT-5", "Pal et al.", COL["GPT-5"]),
@@ -52,7 +52,7 @@ setup()
 n = len(SETTINGS)
 nr = 1 if n <= 2 else 2; nc = -(-n // nr)
 # the layout is set in inches, so the header and the row height stay the same whatever the number of panels
-W, LEFT, RIGHT, WGAP = 10.0, 2.7, 0.3, 0.3
+W, LEFT, RIGHT, WGAP = 10.4, 3.1, 0.3, 0.3
 TOP, HGAP, BOTTOM = 1.85, 0.55, 0.75
 PH = (0.37 if nr == 1 else 0.29) * (y + 1.1)            # one panel: the y axis runs from -1.5 to y - 0.4
 H = TOP + nr * PH + (nr - 1) * HGAP + BOTTOM
