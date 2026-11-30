@@ -15,8 +15,8 @@ N = int(r.players.max())
 # lines also differ in width and dash, and the legend names them)
 NO, N1, N5 = "#6250d6", "#1baf7a", "#eda100"
 SET = [("slen", "no noise (all lengths)", NO, "-"), ("n1", "1% noise", N1, "-"), ("n5", "5% noise", N5, (0, (3, 2)))]
-NAMES = {"Claude Sonnet 5.5 (effort xhigh)": "Sonnet 5.5 thinking", "Llama 3.3 70B (2026 rerun)": "Llama, our rerun",
-         "Claude Opus 5.5": "Opus 5.5", "Claude Haiku 5.5": "Haiku 5.5", "Claude Sonnet 5.5": "Sonnet 5.5"}
+NAMES = {"Claude Sonnet 5.5 (effort xhigh)": "Sonnet 5.5\n(xhigh thinking)", "Llama 3.3 70B (2026 rerun)": "Llama, our rerun",
+         "Claude Opus 5.5": "Opus 5.5", "Claude Haiku 5.5": "Haiku 5.5", "Claude Sonnet 5.5": "Sonnet 5.5\n(default effort)"}
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: min(s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)))
@@ -60,8 +60,8 @@ fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.06, 1 - 0.98 / H), n
 titles(fig, 0.07, 1 - 0.42 / H, "The second round of memory does most of the work",
        f"Every model with memory-1, -2 and -3 strategies, ranked in the {N}-player field. m1, m2, m3 = how many past rounds it looks at.",
        gap=0.06 / H)
-fig.text(0.07, 0.012, "Caveat: memory-1 and memory-2 strategies pool two prompt wordings; memory-3 used one. Sonnet 5.5 thinking "
-         "(effort xhigh) used one wording at each depth,\nbut not the same one for memory-1 as for memory-2 and -3. So part of a "
+fig.text(0.07, 0.012, "Caveat: memory-1 and memory-2 strategies pool two prompt wordings; memory-3 used one. Sonnet 5.5 "
+         "(xhigh thinking) used one wording at each depth,\nbut not the same one for memory-1 as for memory-2 and -3. So part of a "
          "change between depths can come from the wording rather than the extra memory.", fontsize=9, color=MUTED,
          va="bottom", linespacing=1.4)
 fig.savefig(out, dpi=DPI)
