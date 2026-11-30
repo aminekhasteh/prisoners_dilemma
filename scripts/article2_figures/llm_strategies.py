@@ -16,7 +16,7 @@ Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -45,7 +45,8 @@ if NEW:
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     TITLE = "Newer chatbots, different personalities"
     FOOT = ("Bars show a chance: the blue share cooperates, the orange share defects.\n"
-            "New models: 100 calls per question, two wordings pooled. Older ones: Pal et al. 2026, Table S12.")
+            "New models: 100 calls per question, two wordings pooled. Older ones: Pal et al. 2026, Table S12.\n"
+            + effort_note(125))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five chatbots, five strategies"

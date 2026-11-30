@@ -62,3 +62,18 @@ def move(ax, x, y, mv, r, player, pt, lw=1.8):
     else:
         s = 0.88 * r
         ax.add_patch(Rectangle((x - s, y - s), 2 * s, 2 * s, joinstyle="miter", **kw))
+
+
+# How each model was asked (scripts/llm_strategy_elicitation/TRACKER.md): effort / reasoning setting and the share of
+# calls in which the model actually thought (more than 5 output tokens). Shown as a note on the Part 2 figures.
+EFFORT_NOTE = ("Thinking settings. Claude runs used the API defaults, where the model decides whether to think: Opus 5.5 "
+               "effort medium (thought in 84-89% of calls), Sonnet 5.5 (default effort) effort high (0%), Haiku 5.5 effort "
+               "medium (0-7%); Sonnet 5.5 (xhigh thinking) effort xhigh (80-100%). GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna "
+               "used the default reasoning effort (they reasoned in 54-61%, 97-100% and 100% of calls). Gemini 2.5 Pro: "
+               "default thinking. Llama 3.3 70B: no thinking, temperature 0. Pal et al.'s rows: the paper's settings "
+               "(temperature 0; GPT-5 at reasoning effort high).")
+
+
+def effort_note(width=150):
+    import textwrap
+    return "\n".join(textwrap.wrap(EFFORT_NOTE, width))
