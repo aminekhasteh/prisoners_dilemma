@@ -11,7 +11,7 @@ import sys
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import effort_note, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -53,7 +53,8 @@ n = len(SETTINGS)
 nr = 1 if n <= 2 else 2; nc = -(-n // nr)
 # the layout is set in inches, so the header and the row height stay the same whatever the number of panels
 W, LEFT, RIGHT, WGAP = 10.4, 3.1, 0.3, 0.3
-TOP, HGAP, BOTTOM = 1.85, 0.55, 0.75
+NOTE = effort_note(140)
+TOP, HGAP, BOTTOM = 1.85, 0.55, 0.75 + 0.19 * (NOTE.count("\n") + 1)
 PH = (0.37 if nr == 1 else 0.29) * (y + 1.1)            # one panel: the y axis runs from -1.5 to y - 0.4
 H = TOP + nr * PH + (nr - 1) * HGAP + BOTTOM
 PW = (W - LEFT - RIGHT - (nc - 1) * WGAP) / nc
@@ -107,7 +108,8 @@ for ax in axes[:, 0]:                                               # first colu
     for gy, g in groups:
         ax.text(-0.02, gy, g, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=10,
                 fontweight="bold", color=MUTED)
-fig.supxlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, y=0.12 / H,
+fig.text(0.02, 0.1 / H, NOTE, fontsize=9, color=MUTED, va="bottom", linespacing=1.4)
+fig.supxlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, y=(BOTTOM - 0.62) / H,
               x=(LEFT + (W - RIGHT)) / 2 / W)
 key = [Line2D([], [], ls="", marker="D", ms=9, color=MUTED, mec="white", label="memory-1: looks at the last round"),
        Line2D([], [], ls="", marker="D", ms=9, mfc="white", mec=MUTED, mew=2, label="memory-2: last two rounds"),
