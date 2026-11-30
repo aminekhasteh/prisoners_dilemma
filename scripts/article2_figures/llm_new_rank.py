@@ -2,7 +2,7 @@
 One row per model, grouped by maker; a line joins its memory-1 rank (filled diamond), memory-2 rank (hollow diamond)
 and memory-3 rank (hollow diamond with a dot), where the model has them. The numbers at the two ends are its best and
 worst rank (bold when that is a memory-2 or memory-3 strategy). Where the two ranks are less than five places apart, the filled diamond is drawn small inside the hollow
-one. Pal et al.'s models keep their colours from the other charts, our 2026 reruns of Gemini and Llama use the same
+one. Pal et al.'s models keep their colours from the other charts, our own 2026 Gemini and Llama strategies use the same
 colour as the original, and the six new models are dark grey (they get no identity colour, to keep the palette at
 five). One panel per setting found in data/new_ranks.csv, in this order: 63 turns; mean over the five lengths;
 1% noise; 5% noise. Three or four panels are laid out two by two, so the text stays readable at article width.
@@ -33,9 +33,9 @@ ROWS = [("ANTHROPIC", "Claude Sonnet 4", "Claude Sonnet 4", "Pal et al.", COL["C
         ("OPENAI", "GPT-6.1 Terra", "GPT-6.1 Terra", "new", NEWC),
         ("OPENAI", "GPT-6 Luna", "GPT-6 Luna", "new", NEWC),
         ("GOOGLE AND META", "Gemini 2.5 Pro", "Gemini 2.5 Pro", "Pal et al.", COL["Gemini 2.5 Pro"]),
-        ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", "Gemini 2.5 Pro", "our rerun", COL["Gemini 2.5 Pro"]),
+        ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", "Gemini 2.5 Pro", "new", COL["Gemini 2.5 Pro"]),
         ("GOOGLE AND META", "Llama 3.3 70B", "Llama 3.3 70B", "Pal et al.", COL["Llama 3.3 70B"]),
-        ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", "Llama 3.3 70B", "our rerun", COL["Llama 3.3 70B"])]
+        ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", "Llama 3.3 70B", "new", COL["Llama 3.3 70B"])]
 rk = lambda v: "%d" % int(v + 0.5)
 HALO = [withStroke(linewidth=2.6, foreground="white")]   # keeps a number readable where the dashed line runs behind it
 TIE = 5   # ranks: closer than this, the hollow diamond covers the filled one, so a small filled one is drawn inside it
@@ -99,7 +99,7 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
     axes_style(ax); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     if i + nc >= n: ax.tick_params(axis="x", labelbottom=True)      # no panel below this one
-axes[0, 0].set_yticks(ys, ["%s  ·  %s" % (lab, sub) for _, _, lab, sub, _ in ROWS])
+axes[0, 0].set_yticks(ys, [lab if sub == "new" else "%s  ·  %s" % (lab, sub) for _, _, lab, sub, _ in ROWS])
 for ax in axes[:, 0]:                                               # first column: model names and group headers
     ax.tick_params(axis="y", labelleft=True, labelsize=10.5)
     for lab, (_, _, _, sub, _) in zip(ax.get_yticklabels(), ROWS):
@@ -124,7 +124,7 @@ TITLE = ("More memory lifts Opus 5.5 and both GPT-6.1 models in every setting" i
          else "The newer chatbots: some climb, some fall to the bottom")
 titles(fig, 0.02, 1 - 0.5 / H, TITLE,
        f"All memory-1, -2 and -3 strategies in one {N}-player field: Knight et al.'s 272 plus {N - 272} chatbot strategies.\n"
-       "Bold names = new models. Pal et al. = the paper's numbers. Our rerun = the same model asked again in 2026.",
+       "Bold names = the strategies we elicited in 2026. Pal et al. = the paper's numbers, for comparison.",
        gap=0.08 / H)
 fig.savefig(out, dpi=DPI)
 print("ok", out, [k for k, _ in SETTINGS])

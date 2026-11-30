@@ -24,8 +24,9 @@ CLASSICS = [("EvolvedLookerUp2_2_2", "Evolved Lookup table (winner)"), ("DBS", "
             ("Cooperator", "Always Cooperate"), ("Suspicious Tit For Tat", "Suspicious Tit for Tat"),
             ("ZD-Extort-2:", "ZD-Extort-2"), ("Alternator", "Alternator"), ("krandomc", "RANDOM (1980 entry)"),
             ("Defector", "Always Defect")]
-SHORT = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5 (xhigh thinking)", "Claude Sonnet 5.5": "Claude Sonnet 5.5 (default effort)", "Gemini 2.5 Pro (2026 rerun)": "Gemini 2.5 Pro, our rerun",
-         "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B, our rerun"}
+SHORT = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5 (xhigh thinking)", "Claude Sonnet 5.5": "Claude Sonnet 5.5 (default effort)", "Gemini 2.5 Pro (2026 rerun)": "Gemini 2.5 Pro", "Gemini 2.5 Pro": "Gemini 2.5 Pro (Pal et al.)",
+         "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B", "Llama 3.3 70B": "Llama 3.3 70B (Pal et al.)",
+         "Claude Sonnet 4": "Claude Sonnet 4 (Pal et al.)", "GPT-4o": "GPT-4o (Pal et al.)", "GPT-5": "GPT-5 (Pal et al.)"}
 
 rows = []
 for r in llm.itertuples():
