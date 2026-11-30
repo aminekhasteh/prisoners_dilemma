@@ -1,0 +1,379 @@
+strategy,group,memory,horizon,delta,noise,self_payoff,self_coop,best_reply_payoff,gain_per_round,gain_per_game,nash,alld_payoff,best_reply,best_reply_coop,strategy_vs_best_reply,how
+Always Defect,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Always Defect,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,1.029900,0.010000,1.029900,0.000000,0.000000,True,1.029900,always defect,0.010000,1.029900,
+Always Defect,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,1.147500,0.050000,1.147500,0.000000,0.000000,True,1.147500,mixed (cooperates 5%),0.050000,1.147500,
+Always Defect,Reference,1,expected 63 rounds,0.984127,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Always Defect,Reference,1,expected 63 rounds,0.984127,0.010000,1.029900,0.010000,1.029900,0.000000,0.000000,True,1.029900,always defect,0.010000,1.029900,
+Always Defect,Reference,1,expected 63 rounds,0.984127,0.050000,1.147500,0.050000,1.147500,0.000000,0.000000,True,1.147500,mixed (cooperates 5%),0.050000,1.147500,
+Always Defect,Reference,1,"fixed 63, end known to deviator",,0.000000,1.000000,,1.000000,0.000000,0.000000,True,,,,,
+Always Defect,Reference,1,"fixed 63, end known to deviator",,0.010000,1.029900,,1.029900,0.000000,0.000000,True,,,,,
+Always Defect,Reference,1,"fixed 63, end known to deviator",,0.050000,1.147500,,1.147500,0.000000,0.000000,True,,,,,
+Always Cooperate,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,5.000000,2.000000,200.000000,False,5.000000,always defect,0.000000,0.000000,exploit
+Always Cooperate,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,2.989900,0.990000,4.940100,1.950200,195.020000,False,4.940100,always defect,0.010000,0.040100,exploit
+Always Cooperate,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,2.947500,0.950000,4.702500,1.755000,175.500000,False,4.702500,mixed (cooperates 5%),0.050000,0.202500,exploit
+Always Cooperate,Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,5.000000,2.000000,126.000000,False,5.000000,always defect,0.000000,0.000000,exploit
+Always Cooperate,Reference,1,expected 63 rounds,0.984127,0.010000,2.989900,0.990000,4.940100,1.950200,122.862600,False,4.940100,always defect,0.010000,0.040100,exploit
+Always Cooperate,Reference,1,expected 63 rounds,0.984127,0.050000,2.947500,0.950000,4.702500,1.755000,110.565000,False,4.702500,mixed (cooperates 5%),0.050000,0.202500,exploit
+Always Cooperate,Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,5.000000,2.000000,126.000000,False,,,,,
+Always Cooperate,Reference,1,"fixed 63, end known to deviator",,0.010000,2.989900,,4.940100,1.950200,122.862600,False,,,,,
+Always Cooperate,Reference,1,"fixed 63, end known to deviator",,0.050000,2.947500,,4.702500,1.755000,110.565000,False,,,,,
+Grim,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+Grim,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,1.694130,0.342115,1.694130,0.000000,0.000000,True,1.069776,mixed (cooperates 34%),0.342115,1.694130,
+Grim,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,1.353509,0.153005,1.353509,0.000000,0.000000,True,1.193916,mixed (cooperates 15%),0.153005,1.353509,
+Grim,Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+Grim,Reference,1,expected 63 rounds,0.984127,0.010000,1.910325,0.450213,1.910325,0.000000,0.000000,True,1.092960,mixed (cooperates 45%),0.450213,1.910325,
+Grim,Reference,1,expected 63 rounds,0.984127,0.050000,1.436250,0.194375,1.436250,0.000000,0.000000,True,1.215695,mixed (cooperates 19%),0.194375,1.436250,
+Grim,Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Grim,Reference,1,"fixed 63, end known to deviator",,0.010000,2.154015,,2.162972,0.008957,0.564273,False,,,,,
+Grim,Reference,1,"fixed 63, end known to deviator",,0.050000,1.470706,,1.471442,0.000736,0.046366,False,,,,,
+Tit for Tat,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+Tit for Tat,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,2.530062,0.664430,2.960697,0.430635,43.063477,False,1.107713,always cooperate,0.990000,3.009207,be kinder
+Tit for Tat,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,2.322347,0.541284,2.811623,0.489276,48.927580,False,1.359022,mixed (cooperates 95%),0.950000,3.034372,be kinder
+Tit for Tat,Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+Tit for Tat,Reference,1,expected 63 rounds,0.984127,0.010000,2.618011,0.718750,2.960870,0.342860,21.600160,False,1.130448,always cooperate,0.990000,3.009092,be kinder
+Tit for Tat,Reference,1,expected 63 rounds,0.984127,0.050000,2.359155,0.562500,2.812429,0.453274,28.556239,False,1.378857,mixed (cooperates 95%),0.950000,3.033857,be kinder
+Tit for Tat,Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Tit for Tat,Reference,1,"fixed 63, end known to deviator",,0.010000,2.721265,,2.991673,0.270408,17.035694,False,,,,,
+Tit for Tat,Reference,1,"fixed 63, end known to deviator",,0.050000,2.375753,,2.839643,0.463890,29.225078,False,,,,,
+Win-Stay Lose-Shift,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+Win-Stay Lose-Shift,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,2.951480,0.970790,2.995022,0.043542,4.354198,False,2.995022,always defect,0.010000,0.532463,exploit
+Win-Stay Lose-Shift,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,2.778210,0.865355,2.934865,0.156655,15.665459,False,2.934865,mixed (cooperates 5%),0.050000,0.672378,exploit
+Win-Stay Lose-Shift,Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+Win-Stay Lose-Shift,Reference,1,expected 63 rounds,0.984127,0.010000,2.951708,0.970904,3.000954,0.049246,3.102508,False,3.000954,always defect,0.010000,0.530961,exploit
+Win-Stay Lose-Shift,Reference,1,expected 63 rounds,0.984127,0.050000,2.779214,0.865857,2.940700,0.161485,10.173570,False,2.940700,mixed (cooperates 5%),0.050000,0.670827,exploit
+Win-Stay Lose-Shift,Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Win-Stay Lose-Shift,Reference,1,"fixed 63, end known to deviator",,0.010000,2.951708,,3.015180,0.063472,3.998741,False,,,,,
+Win-Stay Lose-Shift,Reference,1,"fixed 63, end known to deviator",,0.050000,2.779214,,2.949513,0.170299,10.728819,False,,,,,
+Generous TFT (1/3),Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,2.360000,mixed (cooperates 50%),0.497487,2.155779,exploit
+Generous TFT (1/3),Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,2.970880,0.971687,2.991673,0.020793,2.079331,False,2.385175,mixed (cooperates 50%),0.497513,2.154281,exploit
+Generous TFT (1/3),Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,2.861597,0.876847,2.919479,0.057882,5.788240,False,2.473515,mixed (cooperates 50%),0.497620,2.149648,exploit
+Generous TFT (1/3),Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,2.375661,mixed (cooperates 50%),0.496000,2.149333,exploit
+Generous TFT (1/3),Reference,1,expected 63 rounds,0.984127,0.010000,2.971198,0.971992,2.997557,0.026359,1.660618,False,2.400332,mixed (cooperates 50%),0.496041,2.147897,exploit
+Generous TFT (1/3),Reference,1,expected 63 rounds,0.984127,0.050000,2.862870,0.877907,2.925088,0.062218,3.919730,False,2.486738,mixed (cooperates 50%),0.496212,2.143523,exploit
+Generous TFT (1/3),Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Generous TFT (1/3),Reference,1,"fixed 63, end known to deviator",,0.010000,2.971225,,3.012653,0.041429,2.610016,False,,,,,
+Generous TFT (1/3),Reference,1,"fixed 63, end known to deviator",,0.050000,2.862956,,2.937619,0.074663,4.703756,False,,,,,
+Forgiver,Reference,1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+Forgiver,Reference,1,w=0.01 (delta 0.99),0.990000,0.010000,2.790789,0.794793,3.004845,0.214057,21.405665,False,3.004845,always defect,0.010000,0.529977,exploit
+Forgiver,Reference,1,w=0.01 (delta 0.99),0.990000,0.050000,2.712494,0.736358,2.982278,0.269784,26.978447,False,2.982278,mixed (cooperates 5%),0.050000,0.659774,exploit
+Forgiver,Reference,1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+Forgiver,Reference,1,expected 63 rounds,0.984127,0.010000,2.812326,0.815908,3.010718,0.198392,12.498725,False,3.010718,always defect,0.010000,0.528490,exploit
+Forgiver,Reference,1,expected 63 rounds,0.984127,0.050000,2.719366,0.742606,2.987820,0.268454,16.912591,False,2.987820,mixed (cooperates 5%),0.050000,0.658301,exploit
+Forgiver,Reference,1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Forgiver,Reference,1,"fixed 63, end known to deviator",,0.010000,2.832312,,3.025331,0.193018,12.160164,False,,,,,
+Forgiver,Reference,1,"fixed 63, end known to deviator",,0.050000,2.720677,,2.998180,0.277504,17.482738,False,,,,,
+Claude Sonnet 4,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.010000,2.790789,0.794793,3.004845,0.214057,21.405665,False,3.004845,always defect,0.010000,0.529977,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.050000,2.712494,0.736358,2.982278,0.269784,26.978447,False,2.982278,mixed (cooperates 5%),0.050000,0.659774,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.010000,2.812326,0.815908,3.010718,0.198392,12.498725,False,3.010718,always defect,0.010000,0.528490,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.050000,2.719366,0.742606,2.987820,0.268454,16.912591,False,2.987820,mixed (cooperates 5%),0.050000,0.658301,exploit
+Claude Sonnet 4,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Sonnet 4,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.010000,2.832312,,3.025331,0.193018,12.160164,False,,,,,
+Claude Sonnet 4,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.050000,2.720677,,2.998180,0.277504,17.482738,False,,,,,
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.000000,2.960034,0.977158,2.979400,0.019366,1.936615,False,2.197909,always cooperate,0.995790,2.999837,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.010000,2.760722,0.862569,2.818105,0.057383,5.738281,False,2.196929,mixed (cooperates 94%),0.943996,2.951813,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.050000,2.357366,0.627158,2.397034,0.039668,3.966814,False,2.195898,mixed (cooperates 80%),0.796960,2.800987,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.000000,2.939298,0.965277,2.967885,0.028587,1.800993,False,2.206649,always cooperate,0.993461,2.999826,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.010000,2.750882,0.856818,2.811020,0.060138,3.788720,False,2.205623,mixed (cooperates 94%),0.942763,2.952441,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.050000,2.361298,0.629125,2.398793,0.037495,2.362206,False,2.204351,mixed (cooperates 80%),0.797874,2.802840,be kinder
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.000000,2.931363,,2.998005,0.066642,4.198438,False,,,,,
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.010000,2.747638,,2.839919,0.092281,5.813726,False,,,,,
+Gemini 2.5 Pro,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.050000,2.361723,,2.424434,0.062711,3.950798,False,,,,,
+GPT-4o,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-4o,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.010000,1.694130,0.342115,1.694130,0.000000,0.000000,True,1.069776,mixed (cooperates 34%),0.342115,1.694130,
+GPT-4o,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.050000,1.353509,0.153005,1.353509,0.000000,0.000000,True,1.193916,mixed (cooperates 15%),0.153005,1.353509,
+GPT-4o,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-4o,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.010000,1.910325,0.450213,1.910325,0.000000,0.000000,True,1.092960,mixed (cooperates 45%),0.450213,1.910325,
+GPT-4o,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.050000,1.436250,0.194375,1.436250,0.000000,0.000000,True,1.215695,mixed (cooperates 19%),0.194375,1.436250,
+GPT-4o,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-4o,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.010000,2.154015,,2.162972,0.008957,0.564273,False,,,,,
+GPT-4o,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.050000,1.470706,,1.471442,0.000736,0.046366,False,,,,,
+GPT-5,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+GPT-5,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.010000,2.942705,0.961179,3.000339,0.057633,5.763347,False,3.000339,always defect,0.010000,0.531117,exploit
+GPT-5,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.050000,2.765811,0.841016,2.960755,0.194944,19.494431,False,2.960755,mixed (cooperates 5%),0.050000,0.665495,exploit
+GPT-5,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+GPT-5,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.010000,2.943277,0.961529,3.006239,0.062962,3.966589,False,3.006239,always defect,0.010000,0.529624,exploit
+GPT-5,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.050000,2.767703,0.842152,2.966429,0.198726,12.519726,False,2.966429,mixed (cooperates 5%),0.050000,0.663987,exploit
+GPT-5,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-5,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.010000,2.943304,,3.020655,0.077352,4.873158,False,,,,,
+GPT-5,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.050000,2.767767,,2.975815,0.208048,13.107026,False,,,,,
+Llama 3.3 70B,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.740632,always cooperate,1.000000,3.000000,
+Llama 3.3 70B,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.010000,2.962276,0.964200,2.967433,0.005157,0.515655,False,2.747107,always cooperate,0.990000,3.004754,be kinder
+Llama 3.3 70B,"Memory-1, Pal et al.",1,w=0.01 (delta 0.99),0.990000,0.050000,2.843133,0.860176,2.846046,0.002912,0.291226,False,2.767854,mixed (cooperates 95%),0.950000,3.012364,be kinder
+Llama 3.3 70B,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.750980,always cooperate,1.000000,3.000000,
+Llama 3.3 70B,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.010000,2.962843,0.964728,2.967568,0.004725,0.297671,False,2.757221,always cooperate,0.990000,3.004664,be kinder
+Llama 3.3 70B,"Memory-1, Pal et al.",1,expected 63 rounds,0.984127,0.050000,2.844795,0.861598,2.846650,0.001854,0.116807,False,2.777024,mixed (cooperates 95%),0.950000,3.011978,be kinder
+Llama 3.3 70B,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Llama 3.3 70B,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.010000,2.962908,,2.998407,0.035499,2.236414,False,,,,,
+Llama 3.3 70B,"Memory-1, Pal et al.",1,"fixed 63, end known to deviator",,0.050000,2.844922,,2.874027,0.029105,1.833606,False,,,,,
+Claude Opus 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,2.790789,0.794793,3.004845,0.214057,21.405665,False,3.004845,always defect,0.010000,0.529977,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,2.712494,0.736358,2.982278,0.269784,26.978447,False,2.982278,mixed (cooperates 5%),0.050000,0.659774,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,2.812326,0.815908,3.010718,0.198392,12.498725,False,3.010718,always defect,0.010000,0.528490,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,2.719366,0.742606,2.987820,0.268454,16.912591,False,2.987820,mixed (cooperates 5%),0.050000,0.658301,exploit
+Claude Opus 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Opus 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.832312,,3.025331,0.193018,12.160164,False,,,,,
+Claude Opus 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,2.720677,,2.998180,0.277504,17.482738,False,,,,,
+Claude Sonnet 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,1.029931,0.010011,1.029943,0.000012,0.001155,False,1.029943,always defect,0.010000,1.029889,exploit
+Claude Sonnet 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.148200,0.050250,1.148473,0.000273,0.027265,False,1.148473,mixed (cooperates 5%),0.050000,1.147241,exploit
+Claude Sonnet 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,1.029931,0.010011,1.029942,0.000011,0.000724,False,1.029942,always defect,0.010000,1.029889,exploit
+Claude Sonnet 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.148196,0.050248,1.148467,0.000271,0.017078,False,1.148467,mixed (cooperates 5%),0.050000,1.147243,exploit
+Claude Sonnet 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,1.000000,,1.000000,0.000000,0.000000,True,,,,,
+Claude Sonnet 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,1.029931,,1.029942,0.000011,0.000724,False,,,,,
+Claude Sonnet 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.148196,,1.148467,0.000271,0.017078,False,,,,,
+Claude Haiku 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+Claude Haiku 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,1.694130,0.342115,1.694130,0.000000,0.000000,True,1.069776,mixed (cooperates 34%),0.342115,1.694130,
+Claude Haiku 5.5,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.353509,0.153005,1.353509,0.000000,0.000000,True,1.193916,mixed (cooperates 15%),0.153005,1.353509,
+Claude Haiku 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+Claude Haiku 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,1.910325,0.450213,1.910325,0.000000,0.000000,True,1.092960,mixed (cooperates 45%),0.450213,1.910325,
+Claude Haiku 5.5,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.436250,0.194375,1.436250,0.000000,0.000000,True,1.215695,mixed (cooperates 19%),0.194375,1.436250,
+Claude Haiku 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Haiku 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.154015,,2.162972,0.008957,0.564273,False,,,,,
+Claude Haiku 5.5,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.470706,,1.471442,0.000736,0.046366,False,,,,,
+GPT-6.1 Sol,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,1.734854,0.357817,2.907971,1.173117,117.311739,False,1.089216,always cooperate,0.990000,3.044065,be kinder
+GPT-6.1 Sol,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.519123,0.219377,2.607249,1.088126,108.812622,False,1.280000,mixed (cooperates 95%),0.950000,3.165038,be kinder
+GPT-6.1 Sol,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,1.948540,0.464714,2.908885,0.960344,60.501694,False,1.112169,always cooperate,0.990000,3.043462,be kinder
+GPT-6.1 Sol,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.597140,0.258550,2.610683,1.013544,63.853250,False,1.300753,mixed (cooperates 95%),0.950000,3.162842,be kinder
+GPT-6.1 Sol,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-6.1 Sol,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.189745,,2.939445,0.749699,47.231040,False,,,,,
+GPT-6.1 Sol,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.629986,,2.637026,1.007040,63.443549,False,,,,,
+GPT-6.1 Terra,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-6.1 Terra,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,1.707619,0.347316,2.807921,1.100302,110.030190,False,1.079330,always cooperate,0.990000,3.110212,be kinder
+GPT-6.1 Terra,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.413522,0.177056,2.310276,0.896754,89.675434,False,1.236620,mixed (cooperates 95%),0.950000,3.354905,be kinder
+GPT-6.1 Terra,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-6.1 Terra,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,1.923030,0.455034,2.811723,0.888693,55.987656,False,1.102400,always cooperate,0.990000,3.107698,be kinder
+GPT-6.1 Terra,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.494703,0.217691,2.320523,0.825819,52.026620,False,1.257887,mixed (cooperates 95%),0.950000,3.348354,be kinder
+GPT-6.1 Terra,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-6.1 Terra,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.165917,,2.842151,0.676235,42.602777,False,,,,,
+GPT-6.1 Terra,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.528616,,2.346131,0.817515,51.503468,False,,,,,
+GPT-6 Luna,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,1.444260,0.159173,1.614226,0.169966,16.996614,False,1.614226,always defect,0.000000,0.846444,exploit
+GPT-6 Luna,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,1.461613,0.165693,1.626773,0.165159,16.515916,False,1.626773,always defect,0.010000,0.878812,exploit
+GPT-6 Luna,"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.531654,0.192278,1.679417,0.147763,14.776328,False,1.679417,mixed (cooperates 5%),0.050000,1.006104,exploit
+GPT-6 Luna,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,1.443636,0.158918,1.613544,0.169908,10.704195,False,1.613544,always defect,0.000000,0.846614,exploit
+GPT-6 Luna,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,1.461005,0.165442,1.626119,0.165113,10.402150,False,1.626119,always defect,0.010000,0.878978,exploit
+GPT-6 Luna,"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.531103,0.192044,1.678860,0.147757,9.308707,False,1.678860,mixed (cooperates 5%),0.050000,1.006252,exploit
+GPT-6 Luna,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,1.443632,,1.613548,0.169915,10.704674,False,,,,,
+GPT-6 Luna,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,1.461002,,1.626122,0.165121,10.402617,False,,,,,
+GPT-6 Luna,"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.531099,,1.678863,0.147764,9.309123,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.010050,0.010050,1.005025,False,3.010050,always defect,0.000000,0.497487,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,2.945016,0.963710,2.999553,0.054537,5.453709,False,2.999553,always defect,0.010000,0.531316,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,2.768721,0.846730,2.956963,0.188241,18.824128,False,2.956963,mixed (cooperates 5%),0.050000,0.666504,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.016000,0.016000,1.008000,False,3.016000,always defect,0.000000,0.496000,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,2.945487,0.963986,3.005458,0.059971,3.778162,False,3.005458,always defect,0.010000,0.529822,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,2.770396,0.847697,2.962660,0.192264,12.112635,False,2.962660,mixed (cooperates 5%),0.050000,0.664989,exploit
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.945503,,3.019843,0.074340,4.683435,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,2.770439,,2.971962,0.201523,12.695949,False,,,,,
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.660957,always cooperate,1.000000,3.000000,
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,2.885287,0.916934,2.948130,0.062844,6.284372,False,2.660754,always cooperate,0.980468,2.985848,be kinder
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,2.654441,0.751657,2.770197,0.115757,11.575680,False,2.658933,mixed (cooperates 91%),0.909072,2.926666,be kinder
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.669173,always cooperate,1.000000,3.000000,
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,2.888907,0.919467,2.948493,0.059586,3.753897,False,2.668872,always cooperate,0.980524,2.985794,be kinder
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,2.660691,0.755898,2.771654,0.110963,6.990699,False,2.666623,mixed (cooperates 91%),0.909300,2.926483,be kinder
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.889783,,2.979032,0.089248,5.622640,False,,,,,
+Gemini 2.5 Pro (2026 rerun),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,2.661455,,2.797800,0.136345,8.589726,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.330615,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.010000,2.029442,0.493533,2.357030,0.327588,32.758784,False,1.351334,mixed (cooperates 86%),0.855715,2.962180,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,w=0.01 (delta 0.99),0.990000,0.050000,1.614708,0.264431,1.676243,0.061535,6.153498,False,1.439195,mixed (cooperates 68%),0.675474,2.860186,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.350795,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.010000,2.164072,0.563203,2.404407,0.240335,15.141114,False,1.371292,mixed (cooperates 87%),0.865342,2.962842,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,expected 63 rounds,0.984127,0.050000,1.677373,0.296767,1.720466,0.043093,2.714875,False,1.458119,mixed (cooperates 68%),0.684134,2.860306,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.010000,2.308817,,2.469587,0.160770,10.128494,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-1, our runs",1,"fixed 63, end known to deviator",,0.050000,1.700497,,1.765423,0.064926,4.090330,False,,,,,
+Claude Sonnet 4,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.346756,always cooperate,1.000000,3.000000,
+Claude Sonnet 4,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.010000,2.406729,0.627178,2.942062,0.535334,53.533365,False,2.351220,always cooperate,0.980398,2.989626,be kinder
+Claude Sonnet 4,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.050000,2.255201,0.524565,2.736313,0.481111,48.111124,False,2.369026,mixed (cooperates 91%),0.906195,2.938900,be kinder
+Claude Sonnet 4,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.354723,always cooperate,1.000000,3.000000,
+Claude Sonnet 4,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.010000,2.481816,0.675529,2.942458,0.460641,29.020411,False,2.359189,always cooperate,0.980511,2.989742,be kinder
+Claude Sonnet 4,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.050000,2.281407,0.541125,2.738050,0.456643,28.768519,False,2.376966,mixed (cooperates 91%),0.906713,2.939486,be kinder
+Claude Sonnet 4,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Sonnet 4,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.010000,2.558383,,2.972959,0.414577,26.118337,False,,,,,
+Claude Sonnet 4,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.050000,2.288385,,2.763961,0.475576,29.961283,False,,,,,
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.000000,2.622924,0.810998,2.801832,0.178909,17.890857,False,1.036317,mixed (cooperates 90%),0.903873,2.811687,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.010000,1.573791,0.281491,1.658956,0.085165,8.516516,False,1.066227,mixed (cooperates 35%),0.354675,1.759110,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.050000,1.328195,0.139848,1.359956,0.031761,3.176133,False,1.191824,mixed (cooperates 27%),0.267555,1.724999,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.000000,2.624555,0.811542,2.800662,0.176107,11.094752,False,1.057643,mixed (cooperates 91%),0.905010,2.816259,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.010000,1.750755,0.369710,1.845244,0.094489,5.952779,False,1.087298,mixed (cooperates 45%),0.449318,1.950381,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.050000,1.397387,0.174213,1.429744,0.032358,2.038533,False,1.211706,mixed (cooperates 30%),0.302410,1.794678,be kinder
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.000000,2.624557,,2.829270,0.204713,12.896898,False,,,,,
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.010000,1.948487,,2.067211,0.118724,7.479593,False,,,,,
+Gemini 2.5 Pro,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.050000,1.425944,,1.467032,0.041088,2.588536,False,,,,,
+GPT-4o,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-4o,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.010000,1.694136,0.342117,1.694281,0.000145,0.014540,False,1.069776,mixed (cooperates 34%),0.342235,1.694429,be kinder
+GPT-4o,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.050000,1.353143,0.152807,1.353530,0.000387,0.038713,False,1.193889,mixed (cooperates 15%),0.153365,1.354678,be kinder
+GPT-4o,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-4o,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.010000,1.910338,0.450218,1.910488,0.000149,0.009412,False,1.092959,mixed (cooperates 45%),0.450352,1.910681,be kinder
+GPT-4o,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.050000,1.435948,0.194207,1.436361,0.000413,0.026014,False,1.215666,mixed (cooperates 19%),0.194903,1.437911,be kinder
+GPT-4o,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-4o,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.010000,2.154038,,2.163162,0.009124,0.574820,False,,,,,
+GPT-4o,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.050000,1.470447,,1.471704,0.001256,0.079148,False,,,,,
+GPT-5,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.341579,always cooperate,1.000000,3.000000,
+GPT-5,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.010000,2.896333,0.932263,2.957079,0.060746,6.074644,False,2.350443,mixed (cooperates 97%),0.969116,2.960298,be kinder
+GPT-5,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.050000,2.645271,0.767316,2.806067,0.160796,16.079621,False,2.384264,mixed (cooperates 87%),0.868020,2.830781,be kinder
+GPT-5,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,2.350691,always cooperate,1.000000,3.000000,
+GPT-5,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.010000,2.899067,0.933907,2.957371,0.058304,3.673174,False,2.359492,mixed (cooperates 97%),0.969328,2.960641,be kinder
+GPT-5,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.050000,2.651717,0.771093,2.807267,0.155550,9.799632,False,2.393017,mixed (cooperates 87%),0.868778,2.832009,be kinder
+GPT-5,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-5,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.010000,2.899575,,2.987520,0.087946,5.540573,False,,,,,
+GPT-5,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.050000,2.652486,,2.832065,0.179578,11.313437,False,,,,,
+Llama 3.3 70B,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.738751,0.738751,73.875055,False,3.667512,mixed (cooperates 21%),0.214112,0.850592,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.010000,2.987215,0.987514,3.717132,0.729918,72.991778,False,3.652944,mixed (cooperates 22%),0.219427,0.874553,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,w=0.01 (delta 0.99),0.990000,0.050000,2.930623,0.937239,3.628066,0.697443,69.744324,False,3.590876,mixed (cooperates 24%),0.240461,0.970289,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.738313,0.738313,46.513711,False,3.668050,mixed (cooperates 22%),0.216514,0.856706,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.010000,2.987193,0.987491,3.716637,0.729444,45.954988,False,3.653460,mixed (cooperates 22%),0.221824,0.880687,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,expected 63 rounds,0.984127,0.050000,2.930578,0.937164,3.627332,0.696754,43.895522,False,3.591296,mixed (cooperates 24%),0.242828,0.976475,exploit
+Llama 3.3 70B,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.754906,0.754906,47.559068,False,,,,,
+Llama 3.3 70B,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.010000,2.987191,,3.731990,0.744799,46.922337,False,,,,,
+Llama 3.3 70B,"Memory-2, Pal et al.",2,"fixed 63, end known to deviator",,0.050000,2.930571,,3.638994,0.708423,44.630626,False,,,,,
+Claude Opus 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.333389,0.333389,33.338945,False,2.346756,mixed (cooperates 33%),0.333322,1.666611,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,2.979745,0.980221,3.296550,0.316805,31.680531,False,2.372287,mixed (cooperates 34%),0.338684,1.683555,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,2.894298,0.904684,3.160831,0.266533,26.653321,False,2.460368,mixed (cooperates 36%),0.357768,1.742092,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.333476,0.333476,21.008960,False,2.354723,mixed (cooperates 33%),0.333305,1.666524,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,2.979812,0.980283,3.296829,0.317018,19.972118,False,2.380030,mixed (cooperates 34%),0.338629,1.683277,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,2.894730,0.905023,3.161816,0.267086,16.826438,False,2.467323,mixed (cooperates 36%),0.357578,1.741133,exploit
+Claude Opus 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.349206,0.349206,22.000000,False,,,,,
+Claude Opus 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.979812,,3.315244,0.335432,21.132203,False,,,,,
+Claude Opus 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,2.894740,,3.179824,0.285083,17.960256,False,,,,,
+Claude Sonnet 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,1.030045,0.010058,1.030082,0.000038,0.003754,False,1.030080,always defect,0.010004,1.029864,exploit
+Claude Sonnet 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.150570,0.051252,1.151446,0.000876,0.087586,False,1.151347,mixed (cooperates 5%),0.050064,1.146612,exploit
+Claude Sonnet 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,1.030042,0.010057,1.030079,0.000037,0.002340,False,1.030077,always defect,0.010003,1.029864,exploit
+Claude Sonnet 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.150517,0.051229,1.151393,0.000876,0.055164,False,1.151301,mixed (cooperates 5%),0.050060,1.146617,exploit
+Claude Sonnet 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,1.000000,,1.000000,0.000000,0.000000,True,,,,,
+Claude Sonnet 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,1.030041,,1.030079,0.000037,0.002349,False,,,,,
+Claude Sonnet 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.150510,,1.151391,0.000880,0.055457,False,,,,,
+Claude Haiku 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,2.925983,0.962856,2.971819,0.045836,4.583564,False,1.040000,always cooperate,0.986421,2.973523,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,1.696092,0.342322,1.821436,0.125343,12.534325,False,1.070288,mixed (cooperates 44%),0.436074,1.922120,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.365211,0.157720,1.425226,0.060015,6.001510,False,1.197395,mixed (cooperates 31%),0.305263,1.806864,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,2.926875,0.963224,2.971722,0.044847,2.825335,False,1.063492,always cooperate,0.986665,2.974404,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,1.908097,0.448071,2.032450,0.124353,7.834235,False,1.093502,mixed (cooperates 54%),0.542257,2.135381,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.450782,0.200161,1.512481,0.061699,3.887040,False,1.219286,mixed (cooperates 35%),0.349452,1.895961,be kinder
+Claude Haiku 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,2.926901,,3.003007,0.076106,4.794700,False,,,,,
+Claude Haiku 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.147227,,2.286579,0.139352,8.779156,False,,,,,
+Claude Haiku 5.5,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.488993,,1.568013,0.079020,4.978279,False,,,,,
+GPT-6.1 Sol,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,1.866113,0.423329,2.834299,0.968186,96.818628,False,1.082844,mixed (cooperates 96%),0.963391,3.011391,be kinder
+GPT-6.1 Sol,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.588811,0.257452,2.414138,0.825327,82.532661,False,1.254083,mixed (cooperates 86%),0.863185,3.023672,be kinder
+GPT-6.1 Sol,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,2.074524,0.527056,2.840538,0.766015,48.258919,False,1.105938,mixed (cooperates 96%),0.964765,3.011407,be kinder
+GPT-6.1 Sol,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.676345,0.300511,2.429014,0.752669,47.418130,False,1.275434,mixed (cooperates 87%),0.866518,3.024171,be kinder
+GPT-6.1 Sol,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-6.1 Sol,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.311951,,2.872013,0.560062,35.283887,False,,,,,
+GPT-6.1 Sol,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.721175,,2.455175,0.734000,46.241981,False,,,,,
+GPT-6.1 Terra,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-6.1 Terra,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,1.760010,0.369511,2.869467,1.109456,110.945649,False,1.090257,mixed (cooperates 96%),0.956445,2.966978,be kinder
+GPT-6.1 Terra,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.533736,0.226444,2.508263,0.974527,97.452730,False,1.283369,mixed (cooperates 83%),0.831825,2.868287,be kinder
+GPT-6.1 Terra,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-6.1 Terra,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,1.974644,0.476628,2.871827,0.897183,56.522504,False,1.113104,mixed (cooperates 96%),0.957071,2.967400,be kinder
+GPT-6.1 Terra,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.615260,0.267026,2.515182,0.899922,56.695055,False,1.303702,mixed (cooperates 83%),0.833592,2.869470,be kinder
+GPT-6.1 Terra,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-6.1 Terra,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.217925,,2.901626,0.683701,43.073158,False,,,,,
+GPT-6.1 Terra,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.651749,,2.538825,0.887076,55.885768,False,,,,,
+GPT-6 Luna,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,1.471915,0.170903,1.584309,0.112394,11.239386,False,1.492148,mixed (cooperates 64%),0.639382,2.907704,be kinder
+GPT-6 Luna,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,1.492803,0.179042,1.585531,0.092728,9.272808,False,1.512734,mixed (cooperates 63%),0.634983,2.897244,be kinder
+GPT-6 Luna,"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.574794,0.211214,1.607959,0.033164,3.316443,False,1.596461,mixed (cooperates 22%),0.218957,1.546853,exploit
+GPT-6 Luna,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,1.472750,0.171185,1.578163,0.105413,6.641017,False,1.493934,mixed (cooperates 64%),0.639133,2.911651,be kinder
+GPT-6 Luna,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,1.493597,0.179307,1.579964,0.086368,5.441161,False,1.514505,mixed (cooperates 63%),0.634923,2.901296,be kinder
+GPT-6 Luna,"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.575436,0.211420,1.608429,0.032993,2.078553,False,1.598141,mixed (cooperates 10%),0.099695,1.172330,exploit
+GPT-6 Luna,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,1.472780,,1.593162,0.120381,7.584021,False,,,,,
+GPT-6 Luna,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,1.493626,,1.594769,0.101143,6.371993,False,,,,,
+GPT-6 Luna,"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.575462,,1.613308,0.037845,2.384254,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,2.062100,0.500444,2.625829,0.563729,56.372869,False,2.606296,mixed (cooperates 15%),0.145089,0.967060,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,2.057444,0.487775,2.609186,0.551742,55.174175,False,2.599102,mixed (cooperates 12%),0.119817,0.913723,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,2.055774,0.459417,2.569331,0.513557,51.355713,False,2.569322,mixed (cooperates 5%),0.050399,0.770577,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,2.095362,0.515223,2.639888,0.544526,34.305122,False,2.613734,mixed (cooperates 21%),0.211022,1.133490,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,2.086411,0.501020,2.619839,0.533428,33.605951,False,2.606558,mixed (cooperates 17%),0.173186,1.048987,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,2.074380,0.468576,2.576817,0.502437,31.653537,False,2.576811,mixed (cooperates 5%),0.050436,0.768685,exploit
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,2.108642,,2.653725,0.545083,34.340231,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.095921,,2.627794,0.531874,33.508037,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,2.077712,,2.576671,0.498959,31.434436,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.596835,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.010000,2.374705,0.664046,2.581254,0.206549,20.654909,False,1.606502,mixed (cooperates 85%),0.845187,2.791664,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,w=0.01 (delta 0.99),0.990000,0.050000,1.860931,0.378354,2.004081,0.143150,14.315027,False,1.655942,mixed (cooperates 61%),0.611084,2.464129,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.611850,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.010000,2.435444,0.696353,2.604436,0.168991,10.646458,False,1.621473,mixed (cooperates 85%),0.853084,2.801775,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,expected 63 rounds,0.984127,0.050000,1.904520,0.401472,2.032077,0.127557,8.036110,False,1.670541,mixed (cooperates 62%),0.620377,2.475820,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.010000,2.488322,,2.642579,0.154257,9.718171,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-2, our runs",2,"fixed 63, end known to deviator",,0.050000,1.917687,,2.057124,0.139437,8.784556,False,,,,,
+Claude Opus 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.251294,0.251294,25.129435,False,2.015126,mixed (cooperates 50%),0.497487,1.994949,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,2.979600,0.980222,3.230403,0.250803,25.080347,False,2.052315,mixed (cooperates 49%),0.494887,1.991458,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,2.891528,0.904468,3.146122,0.254594,25.459436,False,2.189932,mixed (cooperates 49%),0.485313,1.980108,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.252097,0.252097,15.882096,False,2.024127,mixed (cooperates 50%),0.496000,1.991935,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,2.979672,0.980285,3.231197,0.251526,15.846109,False,2.061100,mixed (cooperates 49%),0.493419,1.988456,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,2.892058,0.904832,3.146926,0.254868,16.056684,False,2.197875,mixed (cooperates 48%),0.483923,1.977134,exploit
+Claude Opus 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,3.000000,,3.281385,0.281385,17.727273,False,,,,,
+Claude Opus 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.979673,,3.258001,0.278328,17.534691,False,,,,,
+Claude Opus 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,2.892078,,3.166879,0.274801,17.312437,False,,,,,
+Claude Sonnet 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,1.029901,0.010001,1.029901,0.000000,0.000010,True,1.029900,always defect,0.010001,1.029901,
+Claude Sonnet 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.147683,0.050091,1.147695,0.000012,0.001189,False,1.147544,mixed (cooperates 5%),0.050105,1.147719,be kinder
+Claude Sonnet 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,1.000000,0.000000,1.000000,0.000000,0.000000,True,1.000000,always defect,0.000000,1.000000,
+Claude Sonnet 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,1.029901,0.010000,1.029901,0.000000,0.000005,True,1.029900,always defect,0.010001,1.029901,
+Claude Sonnet 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.147672,0.050085,1.147682,0.000011,0.000676,False,1.147544,mixed (cooperates 5%),0.050099,1.147706,be kinder
+Claude Sonnet 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,1.000000,,1.000000,0.000000,0.000000,True,,,,,
+Claude Sonnet 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,1.029901,,1.029901,0.000000,0.000005,True,,,,,
+Claude Sonnet 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.147667,,1.147681,0.000014,0.000873,False,,,,,
+Claude Haiku 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+Claude Haiku 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,1.737340,0.362036,1.943763,0.206423,20.642261,False,1.073982,mixed (cooperates 48%),0.481990,1.993791,be kinder
+Claude Haiku 5.5,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.395720,0.170821,1.500650,0.104930,10.493038,False,1.218255,mixed (cooperates 28%),0.282488,1.683970,be kinder
+Claude Haiku 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+Claude Haiku 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,1.958106,0.472067,2.153166,0.195060,12.288775,False,1.097155,mixed (cooperates 59%),0.587155,2.204735,be kinder
+Claude Haiku 5.5,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.485981,0.215438,1.595965,0.109984,6.928978,False,1.239845,mixed (cooperates 33%),0.331276,1.782991,be kinder
+Claude Haiku 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,3.000000,,3.043175,0.043175,2.720000,False,,,,,
+Claude Haiku 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.208743,,2.410941,0.202198,12.738480,False,,,,,
+Claude Haiku 5.5,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.528507,,1.665580,0.137073,8.635588,False,,,,,
+GPT-6.1 Sol,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,2.225414,0.603465,2.897247,0.671833,67.183290,False,1.083156,mixed (cooperates 96%),0.964542,2.980617,be kinder
+GPT-6.1 Sol,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.669344,0.300421,2.513110,0.843766,84.376647,False,1.250308,mixed (cooperates 84%),0.841081,2.908702,be kinder
+GPT-6.1 Sol,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+GPT-6.1 Sol,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,2.425478,0.703113,2.901382,0.475904,29.981944,False,1.106240,mixed (cooperates 97%),0.965481,2.980862,be kinder
+GPT-6.1 Sol,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.800356,0.364898,2.529391,0.729035,45.929190,False,1.271756,mixed (cooperates 84%),0.844602,2.909768,be kinder
+GPT-6.1 Sol,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+GPT-6.1 Sol,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.637588,,2.932645,0.295057,18.588601,False,,,,,
+GPT-6.1 Sol,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.916708,,2.556865,0.640157,40.329916,False,,,,,
+GPT-6.1 Terra,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,2.923095,0.961244,2.998181,0.075086,7.508619,False,1.039200,always cooperate,0.999419,2.999591,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,1.707763,0.343431,2.793235,1.085472,108.547237,False,1.080600,mixed (cooperates 93%),0.934848,2.958774,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.446927,0.186945,2.313071,0.866144,86.614416,False,1.245778,mixed (cooperates 78%),0.782167,2.861110,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,2.924135,0.961592,2.997215,0.073080,4.604048,False,1.062222,always cooperate,0.999107,2.999373,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,1.921203,0.449102,2.799974,0.878770,55.362520,False,1.103088,mixed (cooperates 94%),0.936605,2.959782,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.534675,0.229446,2.329326,0.794651,50.063034,False,1.266072,mixed (cooperates 79%),0.786246,2.863438,be kinder
+GPT-6.1 Terra,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,2.924243,,3.028666,0.104424,6.578683,False,,,,,
+GPT-6.1 Terra,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.162280,,2.831631,0.669351,42.169134,False,,,,,
+GPT-6.1 Terra,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.573482,,2.356296,0.782814,49.317312,False,,,,,
+GPT-6 Luna,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,1.360222,0.132798,1.939223,0.579001,57.900095,False,1.317962,mixed (cooperates 71%),0.712348,2.808072,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,1.388234,0.143461,1.877912,0.489678,48.967845,False,1.345010,mixed (cooperates 69%),0.689729,2.788038,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.495398,0.184434,1.748986,0.253588,25.358810,False,1.454257,mixed (cooperates 63%),0.626723,2.714541,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,1.357524,0.131654,1.901938,0.544415,34.298114,False,1.317793,mixed (cooperates 70%),0.698016,2.787537,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,1.385482,0.142286,1.847112,0.461630,29.082673,False,1.344825,mixed (cooperates 68%),0.677565,2.769807,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.492612,0.183222,1.733130,0.240518,15.152606,False,1.453975,mixed (cooperates 58%),0.584816,2.614557,be kinder
+GPT-6 Luna,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,1.357163,,1.913915,0.556752,35.075381,False,,,,,
+GPT-6 Luna,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,1.385137,,1.860934,0.475797,29.975186,False,,,,,
+GPT-6 Luna,"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.492341,,1.748101,0.255760,16.112874,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,2.012599,0.498919,2.990557,0.977957,97.795742,False,2.970584,always defect,0.009900,0.539486,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,2.018347,0.494135,2.947018,0.928671,92.867146,False,2.928646,always defect,0.019509,0.580124,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,2.046166,0.476408,2.804650,0.758483,75.848328,False,2.790742,mixed (cooperates 10%),0.096674,0.878326,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,2.017433,0.498487,2.985557,0.968124,60.991829,False,2.954258,always defect,0.015621,0.562190,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,2.023500,0.493833,2.943028,0.919528,57.930276,False,2.914251,mixed (cooperates 3%),0.025004,0.601654,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,2.050222,0.476702,2.804046,0.753823,47.490864,False,2.782731,mixed (cooperates 10%),0.101101,0.894738,exploit
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,2.015930,,2.995820,0.979890,61.733056,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.022978,,2.951167,0.928188,58.475862,False,,,,,
+Llama 3.3 70B (2026 rerun),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,2.050043,,2.808036,0.757993,47.753532,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.040000,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.010000,1.719080,0.351581,2.719215,1.000135,100.013503,False,1.082467,mixed (cooperates 90%),0.899256,2.878757,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,w=0.01 (delta 0.99),0.990000,0.050000,1.430087,0.182715,2.139512,0.709424,70.942442,False,1.245963,mixed (cooperates 69%),0.686451,2.629293,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.000000,3.000000,1.000000,3.000000,0.000000,0.000000,True,1.063492,always cooperate,1.000000,3.000000,
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.010000,1.935417,0.459568,2.729645,0.794228,50.036369,False,1.105467,mixed (cooperates 90%),0.902662,2.882970,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,expected 63 rounds,0.984127,0.050000,1.513208,0.224074,2.160428,0.647219,40.774807,False,1.266995,mixed (cooperates 69%),0.692996,2.637219,be kinder
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.000000,3.000000,,3.031746,0.031746,2.000000,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.010000,2.179903,,2.759851,0.579948,36.536724,False,,,,,
+Claude Sonnet 5.5 (effort xhigh),"Memory-3, our runs",3,"fixed 63, end known to deviator",,0.050000,1.548960,,2.182118,0.633158,39.888966,False,,,,,
