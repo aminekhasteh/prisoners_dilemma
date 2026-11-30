@@ -6,7 +6,7 @@ Usage: python3 llm_memory_steps.py data/new_ranks.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
 from matplotlib.lines import Line2D
-from style import effort_note, setup, plt, INK, INK2, MUTED, LINE, GRID, TFT, LLMS, titles
+from style import label, EFFORT, effort_note, setup, plt, INK, INK2, MUTED, LINE, GRID, TFT, LLMS, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -15,8 +15,7 @@ N = int(r.players.max())
 # lines also differ in width and dash, and the legend names them)
 NO, N1, N5 = "#6250d6", "#1baf7a", "#eda100"
 SET = [("slen", "no noise (all lengths)", NO, "-"), ("n1", "1% noise", N1, "-"), ("n5", "5% noise", N5, (0, (3, 2)))]
-NAMES = {"Claude Sonnet 5.5 (effort xhigh)": "Sonnet 5.5\n(xhigh thinking)", "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B",
-         "Claude Opus 5.5": "Opus 5.5", "Claude Haiku 5.5": "Haiku 5.5", "Claude Sonnet 5.5": "Sonnet 5.5\n(default effort)"}
+NAMES = {m: label(m, "\n") for m in EFFORT}
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: min(s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)))
@@ -25,9 +24,9 @@ rk = lambda v: "%d" % int(v + 0.5)
 
 setup()
 nc = 4; nr = -(-len(models) // nc)
-FOOTNOTE = ("Caveat: memory-1 and memory-2 strategies pool two prompt wordings; memory-3 used one. Sonnet 5.5 (xhigh thinking) "
+FOOTNOTE = ("Caveat: memory-1 and memory-2 strategies pool two prompt wordings; memory-3 used one. Sonnet 5.5 (xhigh effort) "
             "used one wording at each depth, but not the same one for memory-1 as for memory-2 and -3. So part of a change "
-            "between depths can come from the wording rather than the extra memory. " + effort_note(10 ** 6))
+            "between depths can come from the wording rather than the extra memory. " + effort_note(models, 10 ** 6))
 import textwrap
 FOOTNOTE = textwrap.fill(FOOTNOTE, 132)
 NL = FOOTNOTE.count("\n") + 1

@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
-from style import setup, plt, INK, INK2, MUTED, LINE, GRID, COOP, DEFECT, titles
+from style import label, EFFORT, setup, plt, INK, INK2, MUTED, LINE, GRID, COOP, DEFECT, titles
 
 llm = pd.read_csv(sys.argv[1]); field = pd.read_csv(sys.argv[2]); out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -24,9 +24,9 @@ CLASSICS = [("EvolvedLookerUp2_2_2", "Evolved Lookup table (winner)"), ("DBS", "
             ("Cooperator", "Always Cooperate"), ("Suspicious Tit For Tat", "Suspicious Tit for Tat"),
             ("ZD-Extort-2:", "ZD-Extort-2"), ("Alternator", "Alternator"), ("krandomc", "RANDOM (1980 entry)"),
             ("Defector", "Always Defect")]
-SHORT = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5 (xhigh thinking)", "Claude Sonnet 5.5": "Claude Sonnet 5.5 (default effort)", "Gemini 2.5 Pro (2026 rerun)": "Gemini 2.5 Pro", "Gemini 2.5 Pro": "Gemini 2.5 Pro (Pal et al.)",
-         "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B", "Llama 3.3 70B": "Llama 3.3 70B (Pal et al.)",
-         "Claude Sonnet 4": "Claude Sonnet 4 (Pal et al.)", "GPT-4o": "GPT-4o (Pal et al.)", "GPT-5": "GPT-5 (Pal et al.)"}
+SHORT = {**{m: label(m) for m in EFFORT}, "Gemini 2.5 Pro": "Gemini 2.5 Pro (Pal et al.)",
+         "Llama 3.3 70B": "Llama 3.3 70B (Pal et al.)", "Claude Sonnet 4": "Claude Sonnet 4 (Pal et al.)",
+         "GPT-4o": "GPT-4o (Pal et al.)", "GPT-5": "GPT-5 (Pal et al.)"}
 
 rows = []
 for r in llm.itertuples():

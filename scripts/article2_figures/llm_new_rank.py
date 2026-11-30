@@ -11,7 +11,7 @@ import sys
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from style import effort_note, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import label, effort_note, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -23,19 +23,19 @@ COL = {LLMS["LLM: " + m][0]: LLMS["LLM: " + m][2] for m in
        ("Claude Sonnet 4", "GPT-4o", "GPT-5", "Gemini 2.5 Pro", "Llama 3.3 70B")}
 # (group, model as in the data, label, sub-label, colour)
 ROWS = [("ANTHROPIC", "Claude Sonnet 4", "Claude Sonnet 4", "Pal et al.", COL["Claude Sonnet 4"]),
-        ("ANTHROPIC", "Claude Opus 5.5", "Claude Opus 5.5", "new", NEWC),
-        ("ANTHROPIC", "Claude Sonnet 5.5", "Sonnet 5.5 (default effort)", "new", NEWC),
-        ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", "Sonnet 5.5 (xhigh thinking)", "new", NEWC),
-        ("ANTHROPIC", "Claude Haiku 5.5", "Claude Haiku 5.5", "new", NEWC),
+        ("ANTHROPIC", "Claude Opus 5.5", label("Claude Opus 5.5"), "new", NEWC),
+        ("ANTHROPIC", "Claude Sonnet 5.5", label("Claude Sonnet 5.5"), "new", NEWC),
+        ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", label("Claude Sonnet 5.5 (effort xhigh)"), "new", NEWC),
+        ("ANTHROPIC", "Claude Haiku 5.5", label("Claude Haiku 5.5"), "new", NEWC),
         ("OPENAI", "GPT-4o", "GPT-4o", "Pal et al.", COL["GPT-4o"]),
         ("OPENAI", "GPT-5", "GPT-5", "Pal et al.", COL["GPT-5"]),
-        ("OPENAI", "GPT-6.1 Sol", "GPT-6.1 Sol", "new", NEWC),
-        ("OPENAI", "GPT-6.1 Terra", "GPT-6.1 Terra", "new", NEWC),
-        ("OPENAI", "GPT-6 Luna", "GPT-6 Luna", "new", NEWC),
+        ("OPENAI", "GPT-6.1 Sol", label("GPT-6.1 Sol"), "new", NEWC),
+        ("OPENAI", "GPT-6.1 Terra", label("GPT-6.1 Terra"), "new", NEWC),
+        ("OPENAI", "GPT-6 Luna", label("GPT-6 Luna"), "new", NEWC),
         ("GOOGLE AND META", "Gemini 2.5 Pro", "Gemini 2.5 Pro", "Pal et al.", COL["Gemini 2.5 Pro"]),
-        ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", "Gemini 2.5 Pro", "new", COL["Gemini 2.5 Pro"]),
+        ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", label("Gemini 2.5 Pro (2026 rerun)"), "new", COL["Gemini 2.5 Pro"]),
         ("GOOGLE AND META", "Llama 3.3 70B", "Llama 3.3 70B", "Pal et al.", COL["Llama 3.3 70B"]),
-        ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", "Llama 3.3 70B", "new", COL["Llama 3.3 70B"])]
+        ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", label("Llama 3.3 70B (2026 rerun)"), "new", COL["Llama 3.3 70B"])]
 rk = lambda v: "%d" % int(v + 0.5)
 HALO = [withStroke(linewidth=2.6, foreground="white")]   # keeps a number readable where the dashed line runs behind it
 TIE = 5   # ranks: closer than this, the hollow diamond covers the filled one, so a small filled one is drawn inside it
@@ -53,7 +53,7 @@ n = len(SETTINGS)
 nr = 1 if n <= 2 else 2; nc = -(-n // nr)
 # the layout is set in inches, so the header and the row height stay the same whatever the number of panels
 W, LEFT, RIGHT, WGAP = 10.4, 3.1, 0.3, 0.3
-NOTE = effort_note(140)
+NOTE = effort_note([m for _, m, _, sub, _ in ROWS if sub == "new"], 140, pal=True)
 TOP, HGAP, BOTTOM = 1.85, 0.55, 0.75 + 0.19 * (NOTE.count("\n") + 1)
 PH = (0.37 if nr == 1 else 0.29) * (y + 1.1)            # one panel: the y axis runs from -1.5 to y - 0.4
 H = TOP + nr * PH + (nr - 1) * HGAP + BOTTOM
