@@ -16,7 +16,7 @@ Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -29,16 +29,14 @@ if NEW:
     nw = pd.read_csv(NEW).set_index("model")
     CLASSIC = {"claude-opus-5-5": "Forgiver", "claude-sonnet-5-5": "close to Always Defect", "claude-haiku-5-5": "GRIM",
                "gpt-6.1-sol": "between Tit for Tat and GRIM", "gpt-6.1-terra": "close to GRIM",
-               "gpt-6-luna": "close to Always Defect"}
-    RELABEL = {"claude-sonnet-5-5": "Sonnet 5.5 (default effort)"}
-    new = lambda m: (RELABEL.get(m, nw.loc[m, "label"]), CLASSIC[m], None, {c: float(nw.loc[m, c]) for c in COLS})
+               "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)"}
+    new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], None, {c: float(nw.loc[m, c]) for c in COLS})
     ROWS = [("group", "Anthropic"), old("LLM: Claude Sonnet 4", "Forgiver (in Pal et al.)"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
             # the same model pushed to think (effort xhigh: it thought in 80% of calls), one wording, 50 calls
             # (claude/project-thread-xnwceg 92fb974); at default effort it almost never thinks
             # DD is 0.08, so "close to GRIM": a bare name is kept for exact matches (Haiku 5.5 above)
-            ("Sonnet 5.5 (xhigh thinking)", "close to GRIM (50 calls)", None,
-             dict(p0=1.00, CC=1.00, CD=0.00, DC=0.00, DD=0.08)),
+            new("claude-sonnet-5-5-xhigh"),
             new("claude-haiku-5-5"),
             ("group", "OpenAI"), old("LLM: GPT-4o", "GRIM (in Pal et al.)"),
             old("LLM: GPT-5", "WSLS / Forgiver (in Pal et al.)"),
@@ -46,7 +44,7 @@ if NEW:
     TITLE = "Newer chatbots, different personalities"
     FOOT = ("Bars show a chance: the blue share cooperates, the orange share defects.\n"
             "New models: 100 calls per question, two wordings pooled. Older ones: Pal et al. 2026, Table S12.\n"
-            + effort_note(125))
+            + effort_note(["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-6 Luna"], 125, pal=True))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five chatbots, five strategies"

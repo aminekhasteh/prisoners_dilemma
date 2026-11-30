@@ -11,7 +11,7 @@ What the titles claim is checked against the data first.
 Usage: python3 llm_new_rank_lines.py data/new_ranks.csv noise|length out.png [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import label, label_short, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
 
 r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -19,15 +19,15 @@ N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 HERO = "Claude Opus 5.5"
 # (model as in the data, memory, label, style)
-SERIES = [(HERO, 2, "Opus 5.5, memory-2", "hero"),
-          (HERO, 3, "Opus 5.5, memory-3", "hero3"),
-          ("GPT-6.1 Sol", 2, "GPT-6.1 Sol", "new"),
-          ("GPT-6.1 Terra", 2, "GPT-6.1 Terra", "new"),
-          ("Claude Haiku 5.5", 2, "Haiku 5.5", "new"),
-          (HERO, 1, "Opus 5.5, memory-1", "m1"),
-          ("Claude Haiku 5.5", 1, "Haiku 5.5, memory-1", "m1"),
-          ("GPT-5", 2, "GPT-5", "pal"),
-          ("Claude Sonnet 4", 2, "Claude Sonnet 4", "pal")]
+SERIES = [(HERO, 2, label_short(HERO) + ", m2", "hero"),
+          (HERO, 3, label_short(HERO) + ", m3", "hero3"),
+          ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol"), "new"),
+          ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra"), "new"),
+          ("Claude Haiku 5.5", 2, label_short("Claude Haiku 5.5"), "new"),
+          (HERO, 1, label_short(HERO) + ", m1", "m1"),
+          ("Claude Haiku 5.5", 1, label_short("Claude Haiku 5.5") + ", m1", "m1"),
+          ("GPT-5", 2, "GPT-5 (Pal et al.)", "pal"),
+          ("Claude Sonnet 4", 2, "Claude Sonnet 4 (Pal et al.)", "pal")]
 HIDDEN = ("Claude Sonnet 5.5", "GPT-6 Luna")
 FLOOR = 240   # the hidden models stay below this rank in every setting (the note under the lines says so)
 if mode == "noise":
@@ -63,7 +63,7 @@ TEXT = {"hero": dict(fontsize=11.5, color=INK, fontweight="bold"), "hero3": dict
         "pal": dict(fontsize=11, color=INK2), "m1": dict(fontsize=10, color=MUTED), "tft": dict(fontsize=11, color=INK2)}
 
 setup()
-FIGW, LEFT, RIGHT = 10.8, 0.09, 0.76
+FIGW, LEFT, RIGHT = 11.6, 0.085, 0.68
 fig, ax = plt.subplots(figsize=(FIGW, 6.6))
 fig.subplots_adjust(left=LEFT, right=RIGHT, bottom=0.12, top=0.83)
 xs = list(range(len(keys)))
@@ -126,7 +126,7 @@ for (y, lab, kind), y_lab in zip(ends, spread([e[0] for e in ends])):
 lo = max(200, top + 8)
 ax.set_ylim(lo, 1); ax.set_yticks([1, 50, 100, 150, 200] + ([250] if lo > 250 else []))
 ax.set_xlim(-0.35, xs[-1] + 0.12); ax.set_xticks(xs, ticks)
-ax.text(0.012, 0.025, "Not shown: %s and %s, which stay below %dth." % ("Claude Sonnet 5.5 (default effort)", HIDDEN[1], FLOOR), transform=ax.transAxes, ha="left",
+ax.text(0.012, 0.025, "Not shown: %s and %s, which stay below %dth." % (label(HIDDEN[0]), label(HIDDEN[1]), FLOOR), transform=ax.transAxes, ha="left",
         va="bottom", fontsize=10, color=MUTED)
 ax.set_xlabel(xlabel, fontsize=12, color=INK2)
 ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
