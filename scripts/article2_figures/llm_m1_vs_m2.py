@@ -64,6 +64,7 @@ fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.012, top + (0.12 if 
            fontsize=10.5, handletextpad=0.3, columnspacing=1.6)
 titles(fig, 0.02, 0.945 if nr == 1 else 0.965, "Give the chatbots a second round of memory, and some jump to the top",
        "Each model's strategy, asked for twice: from the last round only, and from the last two rounds (Pal et al. 2026).\n"
-       f"Both versions play in one {N}-player field: Knight et al.'s 272 strategies plus {N - 272} chatbot strategies. Dashed line = Tit for Tat.")
+       "Both versions play in one %d-player field: Knight et al.'s 272 strategies plus %s. Dashed line = Tit for Tat."
+       % (N, "all ten" if N == 282 else "%d chatbot strategies" % (N - 272)))
 fig.savefig(out, dpi=DPI)
 print("ok", out, [k for k, _ in SETTINGS])
