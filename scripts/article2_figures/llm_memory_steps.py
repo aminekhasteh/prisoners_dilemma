@@ -1,7 +1,7 @@
 """One, two or three rounds of memory: for every model with all three strategies, its mean rank (out of the field size,
 1 = best) as memory-1, memory-2 and memory-3, in three settings: no noise (mean over the five game lengths),
-1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank; the grey band is where
-Tit for Tat lands across the three settings.
+1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank; the dotted lines are Tit for
+Tat in each setting.
 Usage: python3 llm_memory_steps.py data/new_ranks.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
@@ -28,7 +28,12 @@ nc = 4; nr = -(-len(models) // nc)
 fig, axes = plt.subplots(nr, nc, figsize=(11, 3.25 * nr + 1.9), sharex=True, sharey=True, squeeze=False)
 fig.subplots_adjust(left=0.07, right=0.98, bottom=0.11, top=1 - 1.75 / (3.25 * nr + 1.9), wspace=0.12, hspace=0.38)
 for ax, m in zip(axes.ravel(), models):
-    ax.axhspan(min(tft), max(tft), color=GRID, lw=0, zorder=0)
+    # Tit for Tat: one dashed line per setting, in that setting's colour (69th to 80th, so they sit close together)
+    for (key, _, col, _), t in zip(SET, tft):
+        ax.axhline(t, color=col, lw=1.5, ls=(0, (1.5, 1.5)), zorder=1)
+    vals = [s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)]
+    if min(vals) > max(tft) + 40:   # name the lines only where no data is near them
+        ax.text(3.28, min(tft) - 5, "Tit for Tat", ha="right", va="bottom", fontsize=9, color=INK2, zorder=4)
     for key, lab, col, ls in SET:
         v = [s[(key, m, mem)] for mem in (1, 2, 3)]
         ax.plot([1, 2, 3], v, color=col, lw=2.4 if key == "slen" else 1.9, ls=ls, zorder=3, marker="D",
@@ -48,7 +53,7 @@ fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=11.5, color=INK2, x=0
 key = [Line2D([], [], color=NO, lw=2.4, marker="D", ms=6, label="no noise, all lengths (its rank m1 → m3 is top right)"),
        Line2D([], [], color=N1, lw=1.9, marker="D", ms=5, mfc="white", mew=1.6, label="1% noise"),
        Line2D([], [], color=N5, lw=1.9, ls=(0, (3, 2)), marker="D", ms=5, mfc="white", mew=1.6, label="5% noise"),
-       Line2D([], [], color=GRID, lw=8, label="where Tit for Tat lands")]
+       Line2D([], [], color=INK2, lw=1.5, ls=(0, (1.5, 1.5)), label="Tit for Tat (dotted, same colour per setting)")]
 H = 3.25 * nr + 1.9
 fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.06, 1 - 0.98 / H), ncol=4, frameon=False, fontsize=10,
            handletextpad=0.4, columnspacing=1.5)
