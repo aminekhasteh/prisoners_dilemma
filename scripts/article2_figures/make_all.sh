@@ -26,6 +26,7 @@ $PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv length "$OUT/llm_rank_b
 # New models: needs data/new_ranks.csv (prep_new.py RESULTS_DIR data)
 if [ -f data/new_ranks.csv ]; then
   $PY llm_new_rank.py data/new_ranks.csv "$OUT/llm_new_rank.png"
+  $PY llm_memory_steps.py data/new_ranks.csv "$OUT/llm_memory_steps.png"
   $PY llm_new_rank_lines.py data/new_ranks.csv noise "$OUT/new_llm_rank_noise.png"
   # the by-length chart needs the longer games (standard_per_tournament.csv in RESULTS_DIR)
   if grep -q '^s308,' data/new_ranks.csv; then
