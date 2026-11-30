@@ -21,12 +21,11 @@ NEWC = "#3d3c39"   # the newer models get no identity colour
 OUTCOMES = ["p0", "CC", "CD", "DC", "DD"]
 if NEW:   # all eleven, one group per maker, a model's predecessor first
     nw = pd.read_csv(NEW).set_index("label")
-    old = lambda m: (LLMS["LLM: " + m][0], None, LLMS["LLM: " + m][2], d.loc["LLM: " + m, OUTCOMES])
+    old = lambda m: (LLMS["LLM: " + m][0] + " (Pal et al.)", None, LLMS["LLM: " + m][2], d.loc["LLM: " + m, OUTCOMES])
     new = lambda m, col=NEWC: (label(m), None, col, nw.loc[m, OUTCOMES])
     GROUPS = [[old("Claude Sonnet 4"), new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
               [old("GPT-4o"), old("GPT-5"), new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")],
-              [new("Gemini 2.5 Pro (2026 rerun)", LLMS["LLM: Gemini 2.5 Pro"][2]),
-               new("Llama 3.3 70B (2026 rerun)", LLMS["LLM: Llama 3.3 70B"][2])]]
+              [old("Gemini 2.5 Pro"), new("Llama 3.3 70B (2026 rerun)", LLMS["LLM: Llama 3.3 70B"][2])]]   # Part 2: our Llama, the paper's Gemini
     COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Eleven chatbots", 6.9, 3.4, 4.4, 21, 2.1, 91.5
 else:
     GROUPS = [[(LLMS[n][0], SHORT[n], LLMS[n][2], d.loc[n, OUTCOMES]) for n in ORDER]]
