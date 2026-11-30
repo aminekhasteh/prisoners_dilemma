@@ -106,5 +106,5 @@ def effort_note(models, width=150, pal=False):
         head += "; Claude models decide for themselves whether to think"
     text = head + ". " + "; ".join(parts) + "."
     if pal:
-        text += " Rows marked Pal et al.: the paper's published strategies."
+        text += " Pal et al.'s rows: the paper's settings (temperature 0, except GPT-5 at reasoning effort high; their Table S1)."
     return "\n".join(textwrap.wrap(text, width))
