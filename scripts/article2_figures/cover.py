@@ -7,7 +7,7 @@ models are dark grey diamonds, as in the other figures.
 Usage: python3 cover.py data/llm_strategies.csv out.png [--new=data/new_llm_memory1.csv] [--dpi=150]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, setup, plt, INK, INK2, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle, FancyBboxPatch
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -22,10 +22,11 @@ OUTCOMES = ["p0", "CC", "CD", "DC", "DD"]
 if NEW:   # all eleven, one group per maker, a model's predecessor first
     nw = pd.read_csv(NEW).set_index("label")
     old = lambda m: (LLMS["LLM: " + m][0], None, LLMS["LLM: " + m][2], d.loc["LLM: " + m, OUTCOMES])
-    new = lambda m: (m, None, NEWC, nw.loc[m, OUTCOMES])
+    new = lambda m, col=NEWC: (label(m), None, col, nw.loc[m, OUTCOMES])
     GROUPS = [[old("Claude Sonnet 4"), new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
               [old("GPT-4o"), old("GPT-5"), new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")],
-              [old("Gemini 2.5 Pro"), old("Llama 3.3 70B")]]
+              [new("Gemini 2.5 Pro (2026 rerun)", LLMS["LLM: Gemini 2.5 Pro"][2]),
+               new("Llama 3.3 70B (2026 rerun)", LLMS["LLM: Llama 3.3 70B"][2])]]
     COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Eleven chatbots", 6.9, 3.4, 4.4, 21, 2.1, 91.5
 else:
     GROUPS = [[(LLMS[n][0], SHORT[n], LLMS[n][2], d.loc[n, OUTCOMES]) for n in ORDER]]
@@ -65,6 +66,10 @@ for group in GROUPS:
         if classic:   # two lines: the name, then its closest classic
             ax.text(75, y + 1.6, short, ha="left", va="center", fontsize=NAME_PT, fontweight="bold", color=INK)
             ax.text(75, y - 2.9, classic, ha="left", va="center", fontsize=15, color=MUTED)
+        elif " (" in short:   # name in bold, its effort setting small underneath
+            name, eff = short.split(" (", 1)
+            ax.text(75, y + 1.2, name, ha="left", va="center", fontsize=NAME_PT - 2, fontweight="bold", color=INK)
+            ax.text(75, y - 2.1, eff.rstrip(")"), ha="left", va="center", fontsize=13, color=MUTED)
         else:
             ax.text(75, y, short, ha="left", va="center", fontsize=NAME_PT, fontweight="bold", color=INK)
         for o in XC:
