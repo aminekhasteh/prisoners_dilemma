@@ -186,3 +186,36 @@ Article 1's SSE (distance from the zero-determinant plane, `knight272/build_data
   Terra m3 and Haiku m2 (P(C | CC) 0.98, one defection in 50 trials), Gemini m2 (0.90).
 
 `nice -n 19 python sse_llm.py --play --reps 20 --processes 2` took 3 min on boo-server-smol next to a 4-process run.
+
+## Resampled and ablated players (`run_variants_field.py`, follow-ups C2 and C3)
+
+Drops a modified copy of one chatbot strategy into the final 307-player field in place of the original. The copy plays
+the original's 306 games with the original's per-pair seeds (common random numbers), everyone's totals are recomputed
+with those games swapped in, and all other games come from the saved pair files and Knight's data. Before scoring, the
+script rebuilds the unmodified field from those files and stops unless every rank and median score matches
+`results_m3/<condition>_per_tournament.csv`. `run_m3_field.build_field()` (split out of its `main()`, unchanged) builds
+the field.
+
+- **C2, `--bootstrap B`:** B resampled copies of each target in `TARGETS` (GPT-5 memory 1 and 2, GPT-4o memory 1 as a
+  control, Opus 5.5 memory 2 and 3, Sonnet 5.5 xhigh memory 1). Each cell is redrawn from its count k of n answers.
+  The default `--method jeffreys` draws from Beta(k + 1/2, n - k + 1/2), so a cell answered 0/100 still varies a little;
+  `--method binomial` resamples answers, which leaves every 0/n and n/n cell fixed (for Opus, whose cells are all 0 or
+  1, every copy would be identical). The summary gives 5th-95th percentiles across copies of the mean rank and of the
+  median-score gap to Tit for Tat (k92r).
+- **C3, `--ablations`:** one copy per entry of `ABLATIONS` (Opus memory 2 without its apology cells, Sonnet xhigh
+  without its 8% DD->C, GPT-5 memory 2 with DD,DD->C set to 1). The summary gives the mean change in rank and points per
+  turn, and in how many tournaments it went each way.
+
+Timing (10-repetition samples on boo-server-big, `seconds of CPU per pair x repetition`): about 0.0105 at 63 turns
+with or without noise, 0.047 at 308 turns. With 250 repetitions, one 63-turn tournament costs about 2 h on big for the
+full bootstrap (6 targets x 20 copies = 36,720 pairs), and 25-30 min on boo-smol for the five ablations.
+
+```
+python run_variants_field.py standard --turns 63 --seeds 0 1 2 --bootstrap 20 --processes 16
+python run_variants_field.py noise5 --seeds 2 7 10 --bootstrap 20 --processes 16
+python run_variants_field.py standard --turns 308 --seeds 0 1 2 --bootstrap 20 --targets sonnet-xhigh-m1 --processes 16
+python run_variants_field.py standard --turns 63 --ablations all --processes 4
+python run_variants_field.py noise5 --ablations all --processes 4
+python run_variants_field.py standard --turns 308 --seeds 0 1 2 3 4 5 6 7 8 9 --ablations sonnet-xhigh-m1-no-dd --processes 4
+```
+Outputs in `results_variants/`: `variants.json`, `pairs/`, `<condition>_per_tournament.csv`, `<condition>_summary.csv`.

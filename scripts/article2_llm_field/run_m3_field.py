@@ -110,28 +110,9 @@ def spec_params(spec):
 base.spec_params = spec_params
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("condition", choices=base.CONDITIONS)
-    ap.add_argument("--turns", type=int, nargs="+")
-    ap.add_argument("--seeds", type=int, nargs="+")
-    ap.add_argument("--reps", type=int, default=250)
-    ap.add_argument("--processes", type=int, default=4)
-    ap.add_argument("--old-reps", type=int, default=250, help="repetitions in the older pair files")
-    ap.add_argument("--m1-out", type=Path, default=HERE / "results")
-    ap.add_argument("--m2-out", type=Path, default=HERE / "results_m2")
-    ap.add_argument("--new-out", type=Path, default=HERE / "results_new")
-    ap.add_argument("--new-m1", type=Path, default=HERE / "new_llm_memory1.csv")
-    ap.add_argument("--new-m2", type=Path, default=HERE / "new_llm_memory2.csv")
-    ap.add_argument("--new-m3", type=Path, default=HERE / "new_llm_memory3.csv")
-    for k, v in base.DEFAULTS.items():
-        ap.add_argument(f"--{k}", type=Path, default=HERE / "results_m3" if k == "out" else v)
-    args = base.ARGS = ap.parse_args()
-    noise, folder, lengths = base.CONDITIONS[args.condition]
-    turns_list = args.turns or lengths
-    seeds = args.seeds or sorted({int(m.group(1)) for f in (args.knight / folder).glob(f"full_{turns_list[0]}_turns_*_seed_summary.csv")
-                                  if (m := re.search(r"_(\d+)_seed_summary", f.name))})
-
+def build_field(args, folder):
+    """The 307 specs in field order, plus the index ranges: Pal memory-1, Pal memory-2, the 15 new players, and the
+    memory-3 batch (297 on). Also fills m2f.M2 and M3."""
     # The 297-player field, built exactly as in run_new_field.py.
     all_m1 = newf.load_memory1(args.new_m1)
     all_m2 = m2f.load_memory2(args.new_m2)
@@ -161,6 +142,33 @@ def main():
     m3 = range(new.stop, len(specs))                                             # the whole batch, 297 on
     names = [s[0] for s in specs]
     assert len(set(names)) == len(names), "duplicate player names"
+    return specs, n_old, pal1, pal2, new, m3
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("condition", choices=base.CONDITIONS)
+    ap.add_argument("--turns", type=int, nargs="+")
+    ap.add_argument("--seeds", type=int, nargs="+")
+    ap.add_argument("--reps", type=int, default=250)
+    ap.add_argument("--processes", type=int, default=4)
+    ap.add_argument("--old-reps", type=int, default=250, help="repetitions in the older pair files")
+    ap.add_argument("--m1-out", type=Path, default=HERE / "results")
+    ap.add_argument("--m2-out", type=Path, default=HERE / "results_m2")
+    ap.add_argument("--new-out", type=Path, default=HERE / "results_new")
+    ap.add_argument("--new-m1", type=Path, default=HERE / "new_llm_memory1.csv")
+    ap.add_argument("--new-m2", type=Path, default=HERE / "new_llm_memory2.csv")
+    ap.add_argument("--new-m3", type=Path, default=HERE / "new_llm_memory3.csv")
+    for k, v in base.DEFAULTS.items():
+        ap.add_argument(f"--{k}", type=Path, default=HERE / "results_m3" if k == "out" else v)
+    args = base.ARGS = ap.parse_args()
+    noise, folder, lengths = base.CONDITIONS[args.condition]
+    turns_list = args.turns or lengths
+    seeds = args.seeds or sorted({int(m.group(1)) for f in (args.knight / folder).glob(f"full_{turns_list[0]}_turns_*_seed_summary.csv")
+                                  if (m := re.search(r"_(\d+)_seed_summary", f.name))})
+
+    specs, n_old, pal1, pal2, new, m3 = build_field(args, folder)
+    names = [s[0] for s in specs]
     base.SPECS = specs
     base.limit_meta_teams(specs)
     for s in specs:
