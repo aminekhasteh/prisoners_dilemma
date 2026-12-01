@@ -62,3 +62,49 @@ def move(ax, x, y, mv, r, player, pt, lw=1.8):
     else:
         s = 0.88 * r
         ax.add_patch(Rectangle((x - s, y - s), 2 * s, 2 * s, joinstyle="miter", **kw))
+
+
+# Part 2 labels: every model we elicited carries its effort setting in its name (TRACKER.md in
+# scripts/llm_strategy_elicitation). Keys are the model names in the results files (without "LLM-mN: ").
+SHORTNAME = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5", "Gemini 2.5 Pro (2026 rerun)": "Gemini 2.5 Pro",
+             "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B"}
+EFFORT = {"Claude Opus 5.5": "medium effort", "Claude Sonnet 5.5": "high effort", "Claude Sonnet 5.5 (effort xhigh)": "xhigh effort",
+          "Claude Haiku 5.5": "medium effort", "GPT-6.1 Sol": "default effort", "GPT-6.1 Terra": "default effort",
+          "GPT-6 Luna": "default effort", "Gemini 2.5 Pro (2026 rerun)": "default thinking",
+          "Llama 3.3 70B (2026 rerun)": "no thinking"}
+
+
+def label(model, sep=" "):
+    """'Opus 5.5 (medium effort)': the short name and the effort setting of a model we elicited."""
+    return "%s%s(%s)" % (SHORTNAME.get(model, model), sep, EFFORT[model])
+
+
+# How each model was asked (scripts/llm_strategy_elicitation/TRACKER.md): effort / reasoning setting and the share of
+# calls in which the model actually thought (more than 5 output tokens). Shown as a note on the Part 2 figures.
+def label_short(model):
+    """The line charts' end labels: 'Opus 5.5 (medium)', 'GPT-6.1 Sol (default)'."""
+    name = SHORTNAME.get(model, model).replace("Claude ", "")
+    return "%s (%s)" % (name, EFFORT[model].replace(" effort", ""))
+
+
+# share of calls in which each model thought (TRACKER.md: more than 5 output tokens)
+THOUGHT = {"Claude Opus 5.5": "thought in 84-89% of calls", "Claude Sonnet 5.5": "thought in 0% of calls",
+           "Claude Haiku 5.5": "thought in 0-7% of calls", "Claude Sonnet 5.5 (effort xhigh)": "thought in 80-100% of calls",
+           "GPT-6.1 Sol": "reasoned in 54-61% of calls", "GPT-6.1 Terra": "reasoned in 97-100% of calls",
+           "GPT-6 Luna": "reasoned in 100% of calls", "Gemini 2.5 Pro (2026 rerun)": "temperature 0",
+           "Llama 3.3 70B (2026 rerun)": "temperature 0"}
+
+
+def effort_note(models, width=150, pal=False):
+    """A note for the models a chart shows: what the effort in their labels means and how often they thought."""
+    import textwrap
+    parts = ["%s: %s" % (label(m), THOUGHT[m]) for m in models if m in THOUGHT]
+    claude = any(m.startswith("Claude") for m in models)
+    gpt = any(m.startswith("GPT-6") for m in models)
+    head = "Effort is each API's default unless it says xhigh" if claude or gpt else "Settings"
+    if claude:
+        head += "; Claude models decide for themselves whether to think"
+    text = head + ". " + "; ".join(parts) + "."
+    if pal:
+        text += " Pal et al.'s rows: the paper's settings (temperature 0, except GPT-5 at reasoning effort high; their Table S1)."
+    return "\n".join(textwrap.wrap(text, width))
