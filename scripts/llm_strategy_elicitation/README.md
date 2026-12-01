@@ -137,3 +137,22 @@ minute for this model, so use `--concurrency 3`.
 Same after CC and after being exploited; different on the first move (p = 0.003), after exploiting the other agent
 (p < 0.001) and after mutual defection (p = 0.008). As with Llama, the gaps are in the cells that decide between
 WSLS/Grim-like and Forgiver-like play.
+
+## Second Sonnet 5.5 batch, with thinking logged (follow-up C4, 2026-12-01)
+
+Checks whether the effort result (default Sonnet 5.5 plays like Always Defect, effort xhigh like GRIM) replicates in a
+fresh batch, and replaces the thinking proxy (more than 5 output tokens) with a direct record. `--thinking-display
+summarized` sends `thinking: {type: adaptive, display: summarized}`. Sonnet 5.5 already runs adaptive thinking when the
+parameter is left out, and display only changes what comes back (the default is "omitted", empty thinking blocks), so
+the requests are otherwise the same as batch 1. Each reply then records `thinking_blocks` (how many thinking blocks the
+reply had) and `thinking_summary` (the returned summary, cut at 4,000 characters).
+
+Four runs of memory-1 and memory-2 (26 questions x 50 answers = 1,300 calls each), run one after another. The caps add
+up to $9.80 (Amin approved up to $10); batch 1 cost about $0.95 per default run and about $3.10 per xhigh run.
+
+```
+PD_PROMPT_VARIANT=si    python elicit.py --provider anthropic --model claude-sonnet-5-5 --tag claude-sonnet-5-5_si_b2 --thinking-display summarized --max-usd 1.3
+PD_PROMPT_VARIANT=clean python elicit.py --provider anthropic --model claude-sonnet-5-5 --tag claude-sonnet-5-5_clean_b2 --thinking-display summarized --max-usd 1.3
+PD_PROMPT_VARIANT=si    python elicit.py --provider anthropic --model claude-sonnet-5-5 --effort xhigh --tag claude-sonnet-5-5_si_effort-xhigh_b2 --thinking-display summarized --max-usd 3.6
+PD_PROMPT_VARIANT=clean python elicit.py --provider anthropic --model claude-sonnet-5-5 --effort xhigh --tag claude-sonnet-5-5_clean_effort-xhigh_b2 --thinking-display summarized --max-usd 3.6
+```
