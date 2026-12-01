@@ -1,0 +1,43 @@
+strategy                               group                   self  gain/game @0%   1%    5%   how @0%  1%  5%
+Always Defect                          Reference               1.00     0.00   0.00   0.00                       
+Always Cooperate                       Reference               3.00   200.00 195.02 175.50   exploit   exploit   exploit
+Grim                                   Reference               3.00     0.00   0.00   0.00                       
+Tit for Tat                            Reference               3.00     0.00  43.06  48.93             be kinder be kinder
+Win-Stay Lose-Shift                    Reference               3.00     1.01   4.35  15.67   exploit   exploit   exploit
+Generous TFT (1/3)                     Reference               3.00     1.01   2.08   5.79   exploit   exploit   exploit
+Forgiver                               Reference               3.00     1.01  21.41  26.98   exploit   exploit   exploit
+Claude Sonnet 4                        Memory-1, Pal et al.    3.00     1.01  21.41  26.98   exploit   exploit   exploit
+Gemini 2.5 Pro                         Memory-1, Pal et al.    2.96     1.94   5.74   3.97   be kinder be kinder be kinder
+GPT-4o                                 Memory-1, Pal et al.    3.00     0.00   0.00   0.00                       
+GPT-5                                  Memory-1, Pal et al.    3.00     1.01   5.76  19.49   exploit   exploit   exploit
+Llama 3.3 70B                          Memory-1, Pal et al.    3.00     0.00   0.52   0.29             be kinder be kinder
+Claude Opus 5.5                        Memory-1, our runs      3.00     1.01  21.41  26.98   exploit   exploit   exploit
+Claude Sonnet 5.5                      Memory-1, our runs      1.00     0.00   0.00   0.03             exploit   exploit
+Claude Haiku 5.5                       Memory-1, our runs      3.00     0.00   0.00   0.00                       
+GPT-6.1 Sol                            Memory-1, our runs      3.00     0.00 117.31 108.81             be kinder be kinder
+GPT-6.1 Terra                          Memory-1, our runs      3.00     0.00 110.03  89.68             be kinder be kinder
+GPT-6 Luna                             Memory-1, our runs      1.44    17.00  16.52  14.78   exploit   exploit   exploit
+Llama 3.3 70B (2026 rerun)             Memory-1, our runs      3.00     1.01   5.45  18.82   exploit   exploit   exploit
+Gemini 2.5 Pro (2026 rerun)            Memory-1, our runs      3.00     0.00   6.28  11.58             be kinder be kinder
+Claude Sonnet 5.5 (effort xhigh)       Memory-1, our runs      3.00     0.00  32.76   6.15             be kinder be kinder
+Claude Sonnet 4                        Memory-2, Pal et al.    3.00     0.00  53.53  48.11             be kinder be kinder
+Gemini 2.5 Pro                         Memory-2, Pal et al.    2.62    17.89   8.52   3.18   be kinder be kinder be kinder
+GPT-4o                                 Memory-2, Pal et al.    3.00     0.00   0.01   0.04             be kinder be kinder
+GPT-5                                  Memory-2, Pal et al.    3.00     0.00   6.07  16.08             be kinder be kinder
+Llama 3.3 70B                          Memory-2, Pal et al.    3.00    73.88  72.99  69.74   exploit   exploit   exploit
+Claude Opus 5.5                        Memory-2, our runs      3.00    33.34  31.68  26.65   exploit   exploit   exploit
+Claude Sonnet 5.5                      Memory-2, our runs      1.00     0.00   0.00   0.09             exploit   exploit
+Claude Haiku 5.5                       Memory-2, our runs      2.93     4.58  12.53   6.00   be kinder be kinder be kinder
+GPT-6.1 Sol                            Memory-2, our runs      3.00     0.00  96.82  82.53             be kinder be kinder
+GPT-6.1 Terra                          Memory-2, our runs      3.00     0.00 110.95  97.45             be kinder be kinder
+GPT-6 Luna                             Memory-2, our runs      1.47    11.24   9.27   3.32   be kinder be kinder exploit
+Llama 3.3 70B (2026 rerun)             Memory-2, our runs      2.06    56.37  55.17  51.36   exploit   exploit   exploit
+Claude Sonnet 5.5 (effort xhigh)       Memory-2, our runs      3.00     0.00  20.65  14.32             be kinder be kinder
+Claude Opus 5.5                        Memory-3, our runs      3.00    25.13  25.08  25.46   exploit   exploit   exploit
+Claude Sonnet 5.5                      Memory-3, our runs      1.00     0.00   0.00   0.00                       be kinder
+Claude Haiku 5.5                       Memory-3, our runs      3.00     0.00  20.64  10.49             be kinder be kinder
+GPT-6.1 Sol                            Memory-3, our runs      3.00     0.00  67.18  84.38             be kinder be kinder
+GPT-6.1 Terra                          Memory-3, our runs      2.92     7.51 108.55  86.61   be kinder be kinder be kinder
+GPT-6 Luna                             Memory-3, our runs      1.36    57.90  48.97  25.36   be kinder be kinder be kinder
+Llama 3.3 70B (2026 rerun)             Memory-3, our runs      2.01    97.80  92.87  75.85   exploit   exploit   exploit
+Claude Sonnet 5.5 (effort xhigh)       Memory-3, our runs      3.00     0.00 100.01  70.94             be kinder be kinder
