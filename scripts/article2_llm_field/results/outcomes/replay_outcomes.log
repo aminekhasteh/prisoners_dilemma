@@ -1,0 +1,40 @@
+5080 pairings x 50 reps (127 nasty opponents, 4 focal players, turns [63, 308], seeds [0, 1, 2, 3, 4])
+  200/5080 pairings, 1245 s
+  400/5080 pairings, 3151 s
+  600/5080 pairings, 3161 s
+  800/5080 pairings, 3172 s
+  1000/5080 pairings, 3180 s
+  1200/5080 pairings, 3187 s
+  1400/5080 pairings, 3191 s
+  1600/5080 pairings, 3196 s
+  1800/5080 pairings, 3201 s
+  2000/5080 pairings, 3206 s
+  2200/5080 pairings, 3211 s
+  2400/5080 pairings, 3216 s
+  2600/5080 pairings, 3221 s
+  2800/5080 pairings, 3229 s
+  3000/5080 pairings, 3246 s
+  3200/5080 pairings, 3265 s
+  3400/5080 pairings, 3279 s
+  3600/5080 pairings, 3298 s
+  3800/5080 pairings, 3315 s
+  4000/5080 pairings, 3331 s
+  4200/5080 pairings, 3349 s
+  4400/5080 pairings, 3365 s
+  4600/5080 pairings, 3382 s
+  4800/5080 pairings, 3398 s
+  5000/5080 pairings, 3417 s
+  5080/5080 pairings, 3426 s
+tie-out with pairs: 2540 LLM pairings checked, 0 differ
+
+against the 127 nasty strategies (5 seeds x 50 reps):
+focal                        turns pts/turn     CC     CD     DC     DD
+GRIM (GPT-4o)                   63    2.328  12.8%   1.5%  27.2%  58.5%
+GRIM (GPT-4o)                  308    2.121   4.5%   0.3%  25.9%  69.4%
+Forgiver (Claude Sonnet 4)      63    2.140  47.3%  26.6%  11.5%  14.6%
+Forgiver (Claude Sonnet 4)     308    2.085  45.1%  27.5%  11.5%  16.0%
+Tit for Tat (k92r)              63    2.285  44.5%  14.2%  13.4%  27.9%
+Tit for Tat (k92r)             308    2.221  41.9%  13.0%  12.8%  32.3%
+Grudger (k34r)                  63    2.328  12.7%   1.5%  27.2%  58.5%
+Grudger (k34r)                 308    2.120   4.4%   0.3%  25.9%  69.4%
+3428 s
