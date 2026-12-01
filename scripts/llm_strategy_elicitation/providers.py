@@ -52,6 +52,8 @@ class Reply:
     thinking_tokens: int | None = None
     stop_reason: str | None = None
     billed_usd: float | None = None  # actual charge when the API reports it (OpenRouter)
+    thinking_blocks: int | None = None   # Anthropic: thinking/redacted_thinking blocks in the reply (None = not recorded)
+    thinking_text: str | None = None     # Anthropic with --thinking-display summarized: the returned summary
 
 
 class Provider:
@@ -76,25 +78,36 @@ class Provider:
 class AnthropicProvider(Provider):
     name = "anthropic"
 
-    def __init__(self, model, effort=None, thinking=None, max_tokens=4000):
+    def __init__(self, model, effort=None, thinking=None, max_tokens=4000, thinking_display=None):
         import anthropic
         self.model, self.effort, self.thinking, self.max_tokens = model, effort, thinking, max_tokens
+        self.thinking_display = thinking_display
         self.client = anthropic.AsyncAnthropic(api_key=load_key("ANTHROPIC_API_KEY"), max_retries=6)
 
     def settings(self):
-        return {"provider": self.name, "model": self.model, "effort": self.effort, "thinking": self.thinking,
-                "max_tokens": self.max_tokens, "temperature": "default (not settable)"}
+        s = {"provider": self.name, "model": self.model, "effort": self.effort, "thinking": self.thinking,
+             "max_tokens": self.max_tokens, "temperature": "default (not settable)"}
+        if self.thinking_display:          # only when set, so older runs' saved settings still match
+            s["thinking_display"] = self.thinking_display
+        return s
 
     async def ask(self, system, prompt):
         kw = dict(model=self.model, max_tokens=self.max_tokens, system=system,
                   messages=[{"role": "user", "content": prompt}])
         if self.effort:
             kw["output_config"] = {"effort": self.effort}
-        if self.thinking:
-            kw["thinking"] = {"type": self.thinking}
+        if self.thinking or self.thinking_display:
+            # display changes only what is returned, not how the model thinks or what it is billed (Anthropic docs);
+            # the default for Sonnet 5.5 is "omitted": thinking blocks come back with empty text.
+            kw["thinking"] = {"type": self.thinking or "adaptive"}
+            if self.thinking_display:
+                kw["thinking"]["display"] = self.thinking_display
         m = await self.client.messages.create(**kw)
         text = "".join(b.text for b in m.content if b.type == "text")
-        return Reply(text, m.usage.input_tokens, m.usage.output_tokens, None, m.stop_reason)
+        think = [b for b in m.content if b.type in ("thinking", "redacted_thinking")]
+        summary = "\n".join(getattr(b, "thinking", "") or "" for b in think) or None
+        return Reply(text, m.usage.input_tokens, m.usage.output_tokens, None, m.stop_reason,
+                     thinking_blocks=len(think), thinking_text=summary)
 
 
 class GeminiProvider(Provider):
@@ -217,7 +230,8 @@ def make_provider(args) -> Provider:
     if args.provider == "fake":
         return FakeProvider(seed=args.seed or 0)
     if args.provider == "anthropic":
-        return AnthropicProvider(args.model, effort=args.effort, thinking=args.thinking)
+        return AnthropicProvider(args.model, effort=args.effort, thinking=args.thinking,
+                                 thinking_display=getattr(args, "thinking_display", None))
     if args.provider == "openai":
         return OpenAIProvider(args.model, effort=args.effort, temperature=args.temperature)
     if args.provider == "openrouter":
