@@ -84,6 +84,8 @@ async def main():
     ap.add_argument("--host", help="OpenRouter: pin one serving provider, e.g. deepinfra")
     ap.add_argument("--effort", help="Anthropic effort or OpenAI reasoning effort (e.g. none, low, high)")
     ap.add_argument("--thinking", help="Anthropic thinking type, e.g. adaptive or between_tools")
+    ap.add_argument("--thinking-display", choices=["summarized", "omitted"],
+                    help="Anthropic: what thinking blocks return (summarized = a readable summary, logged per reply)")
     ap.add_argument("--thinking-budget", type=int, help="Gemini thinking budget (0 = off where allowed)")
     ap.add_argument("--est-in", type=int, default=300, help="dry run: assumed input tokens per call")
     ap.add_argument("--est-out", type=int, default=2, help="dry run: assumed output (+thinking) tokens per call")
@@ -161,6 +163,9 @@ async def main():
                    "output_tokens": r.output_tokens, "thinking_tokens": r.thinking_tokens,
                    "stop_reason": r.stop_reason, "cost_usd": c, "settings": settings,
                    "prompt_sha256": sha}
+            if r.thinking_blocks is not None:              # Anthropic: did it think, and the summary if returned
+                rec["thinking_blocks"] = r.thinking_blocks
+                rec["thinking_summary"] = (r.thinking_text or "")[:4000] or None
             async with lock:
                 fh.write(json.dumps(rec) + "\n")
                 fh.flush()
