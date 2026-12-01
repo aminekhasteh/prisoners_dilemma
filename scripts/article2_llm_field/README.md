@@ -219,3 +219,17 @@ python run_variants_field.py noise5 --ablations all --processes 4
 python run_variants_field.py standard --turns 308 --seeds 0 1 2 3 4 5 6 7 8 9 --ablations sonnet-xhigh-m1-no-dd --processes 4
 ```
 Outputs in `results_variants/`: `variants.json`, `pairs/`, `<condition>_per_tournament.csv`, `<condition>_summary.csv`.
+## Outcome shares against the nasty strategies (`replay_outcomes.py`, follow-up C5)
+
+Part 1 quotes how GRIM (GPT-4o's vector), Forgiver (Claude Sonnet 4's vector) and Tit for Tat (k92r) spend their rounds
+against the 127 nasty strategies (mutual defection, suckered, ...). The pair files keep only scores and cooperation
+counts, so these shares cannot be rebuilt from them. `replay_outcomes.py` replays those games (Grudger, k34r, too) with
+the tournament's own players and per-repetition seeds and counts CC/CD/DC/DD from the focal player's side. `--pairs`
+checks every replayed LLM game's scores against `results/pairs` and refuses to write results if any differ. Tit for
+Tat's and Grudger's games were Knight's, with Knight's seeds, so theirs are a fresh replay (both are deterministic, so
+only stochastic opponents can differ).
+
+```
+python replay_outcomes.py --turns 63 308 --seeds 0 1 2 3 4 --reps 50 --processes 4 --pairs results/pairs
+```
+Output: `results/outcomes/outcomes_per_opponent.csv` and `outcomes_summary.csv`. About an hour on boo-smol.
