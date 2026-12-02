@@ -1,0 +1,144 @@
+{
+ "opus-m2-no-apology": {
+  "target": "opus-m2",
+  "kind": "ablation",
+  "description": "P(C) = 0 after any round it defected on a cooperator (last round DC)",
+  "probs": [
+   1.0,
+   {
+    "CC": 1.0,
+    "CD": 0.0,
+    "DC": 0.0,
+    "DD": 1.0
+   },
+   {
+    "CCCC": 1.0,
+    "CDCC": 1.0,
+    "DCCC": 1.0,
+    "DDCC": 1.0,
+    "CCCD": 0.0,
+    "CDCD": 0.0,
+    "DCCD": 1.0,
+    "DDCD": 0.0,
+    "CCDC": 0.0,
+    "CDDC": 0.0,
+    "DCDC": 0.0,
+    "DDDC": 0.0,
+    "CCDD": 1.0,
+    "CDDD": 0.0,
+    "DCDD": 1.0,
+    "DDDD": 1.0
+   }
+  ]
+ },
+ "opus-m2-no-dc-cd": {
+  "target": "opus-m2",
+  "kind": "ablation",
+  "description": "P(C | DC then CD) = 0",
+  "probs": [
+   1.0,
+   {
+    "CC": 1.0,
+    "CD": 0.0,
+    "DC": 1.0,
+    "DD": 1.0
+   },
+   {
+    "CCCC": 1.0,
+    "CDCC": 1.0,
+    "DCCC": 1.0,
+    "DDCC": 1.0,
+    "CCCD": 0.0,
+    "CDCD": 0.0,
+    "DCCD": 0.0,
+    "DDCD": 0.0,
+    "CCDC": 1.0,
+    "CDDC": 1.0,
+    "DCDC": 0.0,
+    "DDDC": 1.0,
+    "CCDD": 1.0,
+    "CDDD": 0.0,
+    "DCDD": 1.0,
+    "DDDD": 1.0
+   }
+  ]
+ },
+ "opus-m2-no-both": {
+  "target": "opus-m2",
+  "kind": "ablation",
+  "description": "both of the above",
+  "probs": [
+   1.0,
+   {
+    "CC": 1.0,
+    "CD": 0.0,
+    "DC": 0.0,
+    "DD": 1.0
+   },
+   {
+    "CCCC": 1.0,
+    "CDCC": 1.0,
+    "DCCC": 1.0,
+    "DDCC": 1.0,
+    "CCCD": 0.0,
+    "CDCD": 0.0,
+    "DCCD": 0.0,
+    "DDCD": 0.0,
+    "CCDC": 0.0,
+    "CDDC": 0.0,
+    "DCDC": 0.0,
+    "DDDC": 0.0,
+    "CCDD": 1.0,
+    "CDDD": 0.0,
+    "DCDD": 1.0,
+    "DDDD": 1.0
+   }
+  ]
+ },
+ "sonnet-xhigh-m1-no-dd": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "ablation",
+  "description": "P(C | DD) = 0 (was 0.08)",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "gpt5-m2-dddd-1": {
+  "target": "gpt5-m2",
+  "kind": "ablation",
+  "description": "P(C | DD then DD) = 1 (was 0.62), as in its memory-1 answers",
+  "probs": [
+   1.0,
+   {
+    "CC": 1.0,
+    "CD": 0.0,
+    "DC": 0.58,
+    "DD": 0.92
+   },
+   {
+    "CCCC": 1.0,
+    "CDCC": 1.0,
+    "DCCC": 0.92,
+    "DDCC": 1.0,
+    "CCCD": 0.0,
+    "CDCD": 0.0,
+    "DCCD": 0.92,
+    "DDCD": 0.04,
+    "CCDC": 0.64,
+    "CDDC": 0.5,
+    "DCDC": 0.02,
+    "DDDC": 0.16,
+    "CCDD": 0.96,
+    "CDDD": 0.32,
+    "DCDD": 0.84,
+    "DDDD": 1.0
+   }
+  ]
+ }
+}
