@@ -87,7 +87,7 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
             ax.scatter([v[1]], [yy], s=20, marker="D", color=col, lw=0, zorder=9)
         c = classic_of(m)   # the classic this chatbot plays like, as a dotted ring (none for Forgiver)
         if c and c != TFT and s.get((c, 1)) is not None:
-            ax.scatter([s[(c, 1)]], [yy], s=140, facecolor="none", edgecolor="#3d3c39", lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=8)
+            ax.scatter([s[(c, 1)]], [yy], s=110, facecolor="none", edgecolor="#3d3c39", lw=1.1, linestyle=(0, (1.5, 1.5)), zorder=3)   # under the numbers
         # numbers on the outside: the best and the worst of the model's versions
         lo, hi = min(pts), max(pts)
         for val, dx, ha in ((lo, -11, "right"), (hi, 11, "left")):
@@ -102,7 +102,7 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
     ax.set_title("%d tournaments" % r[r.setting == key].tournaments.max(), fontsize=10, color=MUTED, loc="right", pad=8)
     theme_bw(ax, minor_y=False)   # ggplot2 theme_bw: Amin's rule for all plots
     if i + nc >= n: ax.tick_params(axis="x", labelbottom=True)      # no panel below this one
-axes[0, 0].set_yticks(ys, [(lab if sub == "new" else "%s  ·  %s" % (lab, sub)) + "\nplays like " + PLAYS_LIKE[m].replace(" (GRIM)", "")
+axes[0, 0].set_yticks(ys, [(lab if sub == "new" else "%s  ·  %s" % (lab, sub)) + "\n" + (PLAYS_LIKE[m] if PLAYS_LIKE[m].startswith("between") else "plays like " + PLAYS_LIKE[m].replace(" (GRIM)", ""))
                          for _, m, lab, sub, _ in ROWS])
 for ax in axes[:, 0]:                                               # first column: model names and group headers
     ax.tick_params(axis="y", labelleft=True, labelsize=10)
