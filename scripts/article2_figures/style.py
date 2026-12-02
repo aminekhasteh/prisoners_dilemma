@@ -176,9 +176,10 @@ def classic_of(model):
 
 
 # On the line charts a known strategy is drawn next to a chatbot strategy only where the two are very similar: their
-# mean ranks stay within this many places at all five game lengths without noise. Every memory-1 pair the article
-# names outright passes (GPT-4o, Haiku and Grudger: within 1 place; Sonnet 5.5 and Always Defect: 1; Llama and
-# Generous Tit for Tat: 5; Gemini and Win-Stay Lose-Shift: 7). Of the memory-2 strategies only GPT-4o's still does.
+# mean ranks stay within this many places at all five game lengths without noise. Largest gaps, 307 players, memory-1:
+# GPT-4o or Haiku and Grudger 1, Sonnet 5.5 (high effort) and Always Defect 1, Llama (Pal et al.) and Generous Tit for
+# Tat 5, our Llama and Win-Stay Lose-Shift 5, Gemini and the same 7; too far: Luna 23, Sonnet 5.5 (xhigh) 46, Terra 58.
+# Memory-2: GPT-4o 1, Sonnet 5.5 (high effort) 1 and Haiku 10 pass; every other memory-2 strategy is 25 or more away.
 PARTNER_WITHIN = 10
 
 

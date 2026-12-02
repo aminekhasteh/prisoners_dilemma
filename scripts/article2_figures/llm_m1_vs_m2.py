@@ -1,6 +1,7 @@
 """Memory-1 vs memory-2: one row per model, its rank (out of the field size) when it remembers only the last round
-(filled diamond) and the last two rounds (hollow diamond), joined by a bar. Each rank is written above its diamond,
-the memory-2 one in bold; two numbers that would collide are nudged apart. One panel per setting found in
+(filled diamond) and the last two rounds (hollow diamond), joined by a bar; where the two are less than five places
+apart, the filled diamond is drawn small inside the hollow one, which would hide it. Each rank is written above its
+diamond, the memory-2 one in bold; two numbers that would collide are nudged apart. One panel per setting found in
 data/m2_ranks.csv, in this order: 63 turns; mean over the five lengths; 1% noise; 5% noise. Rows are in the order of
 the memory-2 ranks at 63 turns, as in the article's table.
 The dotted ring in a row's colour is the known strategy the model's memory-1 answers play like (style.PLAYS_LIKE; none
@@ -22,6 +23,7 @@ N = int(r.players.max()) if "players" in r else 282
 first = r[r.setting == SETTINGS[0][0]].set_index(["model", "memory"]).mean_rank
 MODELS = sorted(LLMS, key=lambda m: first[(m, 2)])
 HALO = [withStroke(linewidth=2.8, foreground="white")]   # keeps a number readable where a line runs behind it
+TIE = 5      # ranks: closer than this, the hollow diamond covers the filled one, so a small one is drawn inside it
 APART = 25   # ranks: two numbers closer than this are nudged apart, so they never overlap
 
 setup()
@@ -53,6 +55,8 @@ for ax, (key, head) in zip(axes, SETTINGS):
         ax.plot([a, b], [i, i], color=col, alpha=0.45, lw=2.6, zorder=2, solid_capstyle="round")
         diamonds(ax, [a], [i], col, memory=1, s=80, zorder=4)
         diamonds(ax, [b], [i], col, memory=2, s=80, zorder=5)
+        if abs(a - b) < TIE:
+            ax.scatter([a], [i], s=18, marker="D", color=col, lw=0, zorder=6)
         xa, xb = number_spots(a, b, APART, 1, N)   # side by side, in the order of their diamonds
         ax.annotate(rank_text(a), (xa, i), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
                     fontsize=9.5, color=INK2, path_effects=HALO, zorder=10)
