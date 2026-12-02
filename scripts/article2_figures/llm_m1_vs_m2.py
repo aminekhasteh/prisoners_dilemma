@@ -44,13 +44,13 @@ for ax, (key, head) in zip(axes, SETTINGS):
             ax.scatter([a], [i], s=22, marker="D", color=col, lw=0, zorder=6)
         c = classic_of(m)   # the classic this chatbot plays like, as a dotted ring (none for Forgiver)
         if c and s.get((c, 1)) is not None:
-            ax.scatter([s[(c, 1)]], [i], s=150, facecolor="none", edgecolor="#3d3c39", lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=7)
+            ax.scatter([s[(c, 1)]], [i], s=120, facecolor="none", edgecolor="#3d3c39", lw=1.1, linestyle=(0, (1.5, 1.5)), zorder=3)   # under the numbers
         # numbers beside each end, on the outside of the dumbbell so they never sit on the bar
         lo, hi = (a, b) if a <= b else (b, a)
         ax.text(lo - 9, i, rk(lo), ha="right", va="center", fontsize=9.5, color=INK2 if lo == a else INK,
-                fontweight="normal" if lo == a else "bold", path_effects=HALO)
+                fontweight="normal" if lo == a else "bold", path_effects=HALO, zorder=10)
         ax.text(hi + 9, i, rk(hi), ha="left", va="center", fontsize=9.5, color=INK2 if hi == a else INK,
-                fontweight="normal" if hi == a else "bold", path_effects=HALO)
+                fontweight="normal" if hi == a else "bold", path_effects=HALO, zorder=10)
     ax.set_xlim(-30, N + 18); ax.set_xticks([1, 100, 200, N])
     ax.set_ylim(len(MODELS) - 0.5, -1.0)
     head += " (%d tournaments)" % r[r.setting == key].tournaments.max()
