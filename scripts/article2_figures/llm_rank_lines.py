@@ -39,18 +39,21 @@ else:
            "One line per chatbot strategy. Dashed grey = Tit for Tat.")
 
 GRUDGER = "k34r" if "--grudger" in sys.argv else None
-if GRUDGER:
-    sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat, dotted dark = Grudger.")
-    if mode == "length":   # GPT-4o's strategy is GRIM, the same rule, so the two lines nearly coincide
-        sub = sub.replace("One line per chatbot strategy. Dashed grey = Tit for Tat, dotted dark = Grudger.",
-                          "Dashed grey = Tit for Tat. Dotted dark = Grudger, whose rule GPT-4o also plays: their lines nearly coincide.")
 if M2:
     title = {"noise": "With noise, the lead of the memory-2 strategies shrinks",
              "length": "With two rounds of memory, GPT-5 and Claude lead at every length"}[mode]
     sub = sub.replace("One line per chatbot strategy.", "Bold lines: memory-2 strategies (hollow diamonds); faded: memory-1.")
+if GRUDGER:
+    sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat, dotted dark = Grudger.")
+    if mode == "length":   # GPT-4o's strategy is GRIM, the same rule, so the two lines nearly coincide
+        if M2:
+            sub += "\nGPT-4o plays Grudger's rule, so their lines nearly coincide."
+        else:
+            sub = sub.replace("One line per chatbot strategy. Dashed grey = Tit for Tat, dotted dark = Grudger.",
+                              "Dashed grey = Tit for Tat. Dotted dark = Grudger, whose rule GPT-4o also plays: their lines nearly coincide.")
 setup()
 fig, ax = plt.subplots(figsize=(10.8, 6.6))
-fig.subplots_adjust(left=0.09, right=0.76, bottom=0.12, top=0.83)
+fig.subplots_adjust(left=0.09, right=0.76, bottom=0.12, top=0.83 - 0.035 * sub.count("\n") + 0.035)   # room for a third subtitle line
 xs = list(range(len(keys)))
 series = {}
 m2 = lambda n: n.replace("LLM: ", "LLM-m2: ")
