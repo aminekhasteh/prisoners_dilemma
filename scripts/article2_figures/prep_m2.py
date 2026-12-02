@@ -18,7 +18,8 @@ std = std if std.exists() else RES / "standard63_per_tournament.csv"
 parts = [pd.read_csv(std)] + [pd.read_csv(RES / f) for f in ("noise1_per_tournament.csv", "noise5_per_tournament.csv")
                               if (RES / f).exists()]
 d = pd.concat(parts)
-d = d[(d.llm == 1) | (d.Name == "k92r")].copy()
+from style import CLASSIC_NAMES
+d = d[(d.llm == 1) | d.Name.isin(CLASSIC_NAMES)].copy()
 d["model"] = d.Name.str.replace(r"^LLM(-m\d)?: ", "LLM: ", regex=True)
 d["memory"] = d.Name.str.extract(r"^LLM-m(\d):", expand=False).fillna(1).astype(int)
 N = int(pd.concat(parts).groupby(["condition", "turns", "seed"]).Name.count().max())
