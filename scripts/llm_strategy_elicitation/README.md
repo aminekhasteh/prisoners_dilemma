@@ -156,3 +156,16 @@ PD_PROMPT_VARIANT=clean python elicit.py --provider anthropic --model claude-son
 PD_PROMPT_VARIANT=si    python elicit.py --provider anthropic --model claude-sonnet-5-5 --effort xhigh --tag claude-sonnet-5-5_si_effort-xhigh_b2 --thinking-display summarized --max-usd 3.6
 PD_PROMPT_VARIANT=clean python elicit.py --provider anthropic --model claude-sonnet-5-5 --effort xhigh --tag claude-sonnet-5-5_clean_effort-xhigh_b2 --thinking-display summarized --max-usd 3.6
 ```
+
+Results (2026-12-01; 5,200 calls, $8.12 in all: $0.95 + $0.93 default, $3.18 + $3.07 xhigh):
+
+- **Thinking, measured directly:** at default effort, no reply in either wording had a thinking block. At xhigh, 95%
+  (paper wording) and 97% (clean) did. The old proxy (more than 5 output tokens) agreed with the thinking blocks on
+  every one of the 5,200 replies, so the batch-1 thinking shares stand.
+- **Default effort replicates:** memory-1 is still Always Defect (first move 0/50 in both wordings; P(C | CC) 11/50 ->
+  5/50 with the paper's wording, 0/50 -> 0/50 clean). Over the 26 cells per wording the largest change is 0.12 (paper)
+  and 0.14 (clean). One cell differs at p < 0.05, unadjusted: clean CC then DD, 43/50 -> 50/50.
+- **xhigh replicates as GRIM-like at memory 1:** paper wording 50/50, CC 50/50, CD 0, DC 0, DD 4/50 -> 1/50; clean (new
+  in batch 2) 49/50, 50/50, 0, 0, 0/50. So the "about 8%" DD->C is 5/100 (5%) over the two paper-wording batches and
+  0/50 with the clean wording.
+- **xhigh memory-2, clean:** 20 of 21 cells agree within 0.12; DC then DD moved from 7/50 to 34/50 (Fisher p < 0.001).
