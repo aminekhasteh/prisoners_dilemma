@@ -2,13 +2,13 @@
 
 Nov 26, 2026 · @Amin
 
-*Six newer chatbots take the same test. They aren't any nicer, no new model helps as much as one extra round of memory, and I think it's a pretty good test for AI.*
+*Six newer chatbots take the same test. They aren't any nicer, more memory helps some of them and hurts others, and the only one that beats Tit for Tat in a noisy game does it by saying sorry. Take the apology away and it drops about 150 places.*
 
 &#91;image: Eleven chatbot strategies as rows of blue and orange bars: the chance of cooperating on the first move and after each way the last round can end. The four models from the paper are marked Pal et al., and the newer models carry their effort setting.\]
 
 In part 1, five chatbots got a seat in Axelrod's tournament, and none of them had to play a single round themselves (4). A recent paper had asked each of them a handful of questions about the Prisoner's Dilemma (3). I turned the answers into strategies, and let those strategies play the 272 players from my first post (1).
 
-Most of the five were nice, but that wasn't enough to play well. Claude Sonnet 4, whose forgiving strategy wins most of the paper's own tournaments, landed in the middle of the pack. And letting GPT-5 remember two rounds instead of one moved it from 153rd place to 19th.
+Most of the five were nice, but that wasn't enough to play well. Claude Sonnet 4, whose forgiving strategy wins most of the paper's own tournaments, landed in the middle of the pack. And letting GPT-5 remember two rounds instead of one moved it from 153rd place to 19th out of 282.
 
 That left me with two questions.
 
@@ -16,13 +16,13 @@ First, the paper's five chatbots aren't the newest ones anymore. Are the newer o
 
 Second, is this a good way to test a chatbot in the first place? I think so, and I'll make that case at the end.
 
-Spoiler: the newer chatbots aren't any nicer, and two of the six aren't nice at all. No newer model helped as much as that one extra round of memory did. And at 5% noise, only one chatbot still beats Tit for Tat. It's the one that says sorry for its own mistakes.
+Spoiler: the newer chatbots aren't any nicer, and two of the six aren't nice at all. No newer model helped as much as that one extra round of memory did for GPT-5, but memory isn't a magic button either: it lifts some chatbots and sinks others. And at 5% noise, only one chatbot still beats Tit for Tat. It's the one that says sorry for its own mistakes, and I checked that the apology is really what does it: I switched it off, and the strategy fell from about 43rd to 195th.
 
 Here's the plan for this post:
 
 1. A quick reminder of how the questions and the tournament work
 2. Asking six newer chatbots myself (and a Llama that wouldn't reproduce)
-3. How the six did, with one, two and three rounds of memory, with noise, and in longer games
+3. How the six did, with one, two and three rounds of memory, with noise, and in longer games (plus an experiment on the one that apologizes)
 4. All eleven chatbots side by side: is a newer model worth more than a better memory?
 5. Whether this is a good way to test a chatbot, and what it can't tell you
 
@@ -54,7 +54,7 @@ That includes thinking. All six models can "think" in hidden text before giving 
 
 Here's what the six newer models said they'd do on the memory-one questions (100 answers per question, both wordings together):
 
-| Model | First move | After CC | After CD (got exploited) | After DC (exploited them) | After DD | Closest classic |
+| Model | First move | After CC | After CD (got exploited) | After DC (exploited them) | After DD | Plays like |
 | --- | --- | --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | Forgiver |
 | Claude Sonnet 5.5 | 0.00 | 0.11 | 0.00 | 0.00 | 0.00 | close to Always Defect |
@@ -64,6 +64,8 @@ Here's what the six newer models said they'd do on the memory-one questions (100
 | GPT-6 Luna | 0.12 | 0.55 | 0.01 | 0.09 | 0.18 | close to Always Defect |
 
 &#91;image: The six newer models' memory-one strategies as numbers with chance bars, each named with its effort setting and grouped by maker next to the older models, with Sonnet 5.5 at high and at xhigh effort, three tournament winners for comparison, and each model's thinking share in the footnote.\]
+
+(The "plays like" column is my own label, from reading each model's five answers next to the textbook strategies. Nothing measures a distance here, so read it as "this is the classic it reminds me of". The charts below use the same labels: where a chatbot has a dotted partner, it's the classic from this column, as long as that classic is one of the 272 players. Grudger stands in for GRIM, Forgiver isn't in the field, and Sol sits between two classics.)
 
 A few things jump out:
 
@@ -89,7 +91,7 @@ So the newer models are, on average, less nice than the older ones. Then I put a
 | *Tit for Tat* | *73* |  |
 | *Always Defect* | *286* |  |
 
-&#91;image: Rank out of 307 for every chatbot strategy with one round of memory (filled diamond), two rounds (hollow diamond) and three rounds (hollow diamond with a dot), each model named with its effort setting and grouped by maker, in four panels: 63 turns, all lengths, 1% noise and 5% noise. A dashed line marks Tit for Tat. Under each name is the classic the model plays like with one round of memory, and a dotted ring in the model's own colour shows where that classic ranks: Grudger, Win-Stay Lose-Shift, Generous Tit for Tat or Always Defect. More memory lifts Opus 5.5 and both GPT-6.1 models in every panel. The paper's rows are marked Pal et al.\]
+&#91;image: Rank out of 307 for every chatbot strategy with one round of memory (filled diamond), two rounds (hollow diamond) and three rounds (hollow diamond with a dot), each model named with its effort setting and grouped by maker, in four panels: 63 turns, all lengths, 1% noise and 5% noise. A dashed line marks Tit for Tat. Under each name is the classic the model plays like with one round of memory, and a dotted ring in the model's own colour shows where that classic ranks: Grudger, Win-Stay Lose-Shift, Generous Tit for Tat or Always Defect. Two rounds of memory lift Opus 5.5 and both GPT-6.1 models well above their one-round rank in every panel. The paper's rows are marked Pal et al.\]
 
 It's mostly the same story as in part 1. With one round of memory, the newer models do no better than the old ones. Haiku plays pure GRIM, so it ties with Grudger at 57th, with GPT-4o one place behind. Opus plays the same Forgiver as Claude Sonnet 4, and it lands in almost exactly the same place: 145th, against Sonnet 4's 144th. Same strategy, same rank, a year apart.
 
@@ -97,7 +99,11 @@ Give them two rounds of memory, though, and most of them jump. GPT-6.1 Sol goes 
 
 And the two defectors sit near the bottom. Claude Sonnet 5.5 never cooperates in a single round of the tournament, so it ties with Always Defect at 286th out of 297, and Luna isn't far above it. So one of the newest Claudes is also one of the worst players in the whole tournament. I honestly didn't see that one coming!
 
-I was curious whether thinking harder changes the answers, so I also asked the three Claude models the five memory-one questions once more at a higher effort setting, xhigh (the paper's wording only, 50 answers per question). Opus gave the exact same Forgiver answers. Haiku stayed close to GRIM. Sonnet 5.5 changed completely: with xhigh effort it thought before 80% of its answers, and it went from almost always defecting to playing something close to GRIM, cooperating first every time. So for Sonnet 5.5, a bit of thinking turns a defector into a grudge holder. I put the xhigh answers into the tournament too, and the results are at the end of this section.
+I was curious whether thinking harder changes the answers, so I also asked the three Claude models the five memory-one questions once more at a higher effort setting, xhigh (the paper's wording only, 50 answers per question). Opus gave the exact same Forgiver answers. Haiku stayed close to GRIM. Sonnet 5.5 changed completely: with xhigh effort it thought before 80% of its answers, and it went from almost always defecting to playing something close to GRIM, cooperating first every time. So for Sonnet 5.5, a bit of thinking turns a defector into a grudge holder.
+
+That's a big claim to hang on one batch of answers, so I asked again a week later, this time recording directly whether the model thought before answering. It held up. On the default setting, Sonnet 5.5 didn't think before a single one of 2,600 answers, and it was still Always Defect: 0 cooperative first moves out of 50 in both wordings. At xhigh it thought before 95% to 97% of its answers, and it was GRIM again: it cooperated first in 99 of 100 tries and never cooperated after a round where anyone defected, with one small exception. That exception is the move after both players defect. Sonnet at xhigh cooperated there 4 times out of 50 in the first batch and 1 time out of 50 in the second (and 0 out of 50 with the clean wording). Keep an eye on that small number, because it comes back in the tournament. One memory-two answer didn't replicate at all: after it exploited the other player and then both defected, xhigh Sonnet cooperated 7 times out of 50 in the first batch and 34 times out of 50 in the second. So the switch from defector to grudge holder is solid, and the fine detail of the grudge is not.
+
+I put the xhigh answers from the first batch into the tournament too, and the results are at the end of this section.
 
 Then the noise results came in, and one strategy stood out (63-turn games, mean rank out of 297):
 
@@ -120,7 +126,44 @@ Then the noise results came in, and one strategy stood out (63-turn games, mean 
 
 Opus's memory-two strategy is the only chatbot strategy in the whole tournament that beats Tit for Tat at 5% noise: 45th against 73rd. Every other memory-two strategy that did well without noise falls apart at 5% noise, the way GPT-5's and Claude Sonnet 4's did in part 1, while Opus's barely moves: 60th, 43rd and 45th.
 
-Its answers show why: Opus apologizes. If it defected while the other player cooperated, which with noise is often an accident, it goes straight back to cooperating. And if the other player hits back for that, Opus takes the hit and cooperates again instead of hitting back too. That's exactly the move that stops what I called the echo in part 1: two Tit for Tats trading defections back and forth forever after one accident. Claude Sonnet 4's memory-two strategy, from a year earlier, does the opposite: after defecting on a cooperator, it keeps defecting. The Axelrod library even has a classic strategy built on this idea, called Contrite Tit for Tat, "contrite" meaning sorry for what you did. Opus worked it out from a list of 21 questions!
+Its answers suggest why: Opus apologizes. If it defected while the other player cooperated, which with noise is often an accident, it goes straight back to cooperating (unless it did the same thing the round before too, in which case it stops pretending to be sorry). And if the other player hits back for that, Opus takes the hit and cooperates again instead of hitting back too. That's exactly the move that stops what I called the echo in part 1: two Tit for Tats trading defections back and forth forever after one accident. Claude Sonnet 4's memory-two strategy, from a year earlier, does the opposite: after defecting on a cooperator, it keeps defecting. The Axelrod library even has a classic strategy built on this idea, called Contrite Tit for Tat, "contrite" meaning sorry for what you did. Opus worked it out from a list of 21 questions!
+
+#### Switching the apology off
+
+"Its answers suggest why" is a story, and I wanted more than a story. A strategy here is just a list of numbers, so I can edit one. I made a copy of Opus's memory-two strategy with the apology removed: after any round where it defected on a cooperator, the copy defects again where Opus would cooperate. Everything else stays the same. Here's what that changes after one accident against Tit for Tat (the star is the move that noise flipped):
+
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Opus | D\* | C | C | C | C | C | C |
+| Tit for Tat | C | D | C | C | C | C | C |
+|  |  |  |  |  |  |  |  |
+| Opus without the apology | D\* | D | C | D | D | C | D |
+| Tit for Tat | C | D | D | C | D | D | C |
+
+The real Opus says sorry in round 2, takes its punishment, and by round 3 everyone is friends again. The copy never finds its way back. It falls into a three-round loop that pays 2 points a round, when cooperating pays 3.
+
+Then I put the copy into the tournament in place of the real Opus, with the same games and the same dice for everyone else, so the only thing that changes is the rule. (This ran in the final 307-player room, the one described at the end of this section, which is why Opus starts at 43rd here and not 45th.)
+
+| 63-turn games, 307 players | Opus, memory-two | Without the apology | Change in points a turn |
+| --- | --- | --- | --- |
+| No noise (20 tournaments) | 68th | 59th | +0.010, better in 20 of 20 |
+| 5% noise (7 tournaments) | 43rd | 195th | −0.157, worse in 7 of 7 |
+
+Without noise, dropping the apology actually helps a little, about 9 places. With 5% noise it costs about 0.157 points a turn, and the strategy falls from roughly 43rd to 195th. That's even below the grudge holders, who sit around 175th. So the apology isn't a nice-to-have. In a noisy game, it's nearly the whole trick.
+
+A note on what exactly I removed, because there are two different moves here. "The apology" is four answers at once: every situation where Opus has just defected on a cooperator and cooperates next. The other move is taking the hit: after it exploited the other player and got punished, Opus cooperates instead of hitting back. That's a single answer, and I tested it separately. Switching only that one off costs less, but it still costs in both settings: from 68th to 85th without noise (worse in 20 of 20), and from 43rd to 78th at 5% noise (worse in 7 of 7), which puts it behind Tit for Tat at 69th. So both halves of the contrite routine earn their keep, and the apology is the bigger half.
+
+#### How sure am I about this?
+
+There are two different questions hiding in there, and I can answer them with different amounts of confidence.
+
+**What does this rule do?** Here I'm about as sure as a simulation lets me be. The real strategy and the edited copy played the same opponents with the same random numbers, and the copy did worse in every one of the 7 noisy tournaments.
+
+**Would Opus give me this rule again?** That's the softer one. In its favour: Opus gave the same answer 100 times out of 100 to every one of the 21 memory-two questions, across both wordings. That's 2,100 answers without a single wobble. It's so consistent that my usual check, redrawing the answers, has nothing to redraw: every copy would be identical. So I used the stricter version from part 1, the one that treats "100 out of 100" as "probably around 99.5%" and lets every answer slip now and then. I made 20 such copies and ran each one, on its own, in three of the 5% noise tournaments. All 20 of the 20 still finished ahead of Tit for Tat, between 45th and 60th (Tit for Tat was about 68th). For Opus's memory-three strategy, where 13 of the 85 answers are split, it was 18 of 20 with the strict version and 20 of 20 when I only redrew the answers.
+
+Without noise, the same strict check is much less kind: only 5 of the 20 memory-two copies stay ahead of Tit for Tat (7 of 20 for memory-three), with ranks from 69th all the way to 172nd. It's the same thing that happened to GPT-5 in part 1. In a game with no noise, a strategy that slips even once in 200 rounds stops being perfectly nice, and the grudge holders in the room make it pay. In a game that already has 5% noise, one more rare slip is a drop in the bucket. So the two checks only disagree where a perfect record matters, and the noisy result is the sturdy one.
+
+What none of this covers is a fresh batch of answers on a different day. Sonnet's one answer that jumped from 7 out of 50 to 34 out of 50 is a reminder that a new batch can move more than redrawing the old one suggests. Opus hasn't done that to me yet (it also gave identical memory-one answers at a higher effort setting), but I've only asked it this set of questions in one sitting per wording.
 
 At the other end, the defectors stay down there. Sonnet 5.5 ties with Always Defect at every noise level. Luna's memory-one strategy actually does worse than Always Defect at 5% noise: 265th against 259th. So being nasty some of the time turns out to be worse than being nasty all of the time.
 
@@ -147,7 +190,7 @@ It's the same pattern as with the paper's five chatbots in part 1. The grudge ho
 
 Averaged over all 100 no-noise tournaments, the old champions still hold on. GPT-5's memory-two strategy is the best chatbot at 19th, then Claude Sonnet 4's at 24th, then Sol at 36th, Opus at 47th and Terra at 59th. All five beat Tit for Tat, at 66th. And the defectors stay at the bottom at every length: Sonnet 5.5 ties Always Defect at 287th on average, out of 297.
 
-A quick note on the reruns: the field also has my own reruns of Llama 3.3 70B and Gemini 2.5 Pro, asked the same way as the new models. Neither one plays like the paper's version (for Llama, that's the server problem from earlier), so I'm not using them for the story here.
+A quick note on the reruns: the field also has my own reruns of Llama 3.3 70B and Gemini 2.5 Pro. Neither one plays like the paper's version (for Llama, that's the server problem from earlier), so I'm not using them for the story here. One thing to keep straight if you compare with the replication chart in part 1. That chart shows my runs with the paper's wording only, 50 answers per question. The Gemini player in the tournament is exactly that run. The Llama player is not: like the new models, it pools both wordings, and for Llama the wording matters a lot. After exploiting the other player it cooperates 88% of the time with the paper's wording and 4% with the clean one, so the pooled tournament player sits at 46%, which is a Llama that neither wording actually produced.
 
 ### Three rounds of memory, and a Sonnet that thinks harder
 
@@ -171,17 +214,43 @@ If two rounds of memory helped so much, what about three? So I asked seven of th
 | *GPT-5, memory-two* | *23* | *36* | *91* |
 | *Tit for Tat* | *80* | *77* | *69* |
 
-Two things stand out. First, the third round mostly helps when there's noise. Without noise, the memory-three strategies land close to their memory-two versions (Haiku is the exception, jumping from 72nd to 49th). With noise, every one of them does better: Terra goes from 145th to 107th at 5% noise, Haiku from 164th to 138th, and Sol from 92nd to 86th. In part 1, two rounds of memory got scrambled by noise. Three rounds seem to give a strategy enough history to see past one flipped move. (That's my guess, I haven't checked it move by move yet.)
+In this table, the third round looks like it mostly helps when there's noise: Terra goes from 145th to 107th at 5% noise, Haiku from 164th to 138th, and Sol from 92nd to 86th. There's a catch in this table, though. The one- and two-round strategies pool two prompt wordings, and the three-round ones use only the clean wording. So a change between two and three rounds could come from the wording and not from the memory. The matched comparison is coming up in a moment, and it changes the answer for Sol.
 
-Second, Opus is still the one to beat when things get noisy. Its memory-three strategy is the best chatbot strategy in the whole tournament at 5% noise, at 38th, and it's one of only two chatbot strategies (with its own memory-two version) that beat Tit for Tat there.
+Opus is still the one to beat when things get noisy. Its memory-three strategy is the best chatbot strategy in the whole tournament at 5% noise, at 38th, and it's one of only two chatbot strategies (with its own memory-two version) that beat Tit for Tat there.
 
 And Sonnet 5.5? With default settings, the memory-three version is still a defector, tied with Always Defect near the very bottom. With xhigh effort it's a completely different player: its memory-two strategy comes 35th without noise, just behind GPT-6.1 Sol, and its memory-three strategy holds up much better with noise. Same model, same questions. The only change is how long it was allowed to think.
 
-&#91;image: Eight small panels, one per model named with its effort setting and the classic it plays like, showing its mean rank out of 307 with one, two and three rounds of memory as three solid lines: without noise (all lengths), at 1% noise and at 5% noise. The model's closest classic is drawn as dotted lines in the same three colours, and Tit for Tat as a grey band. For GPT-6.1 Sol, Opus 5.5 and GPT-6.1 Terra the big jump is from one round to two. Llama gets worse with more memory, and GPT-6 Luna and Sonnet 5.5 at high effort stay near the bottom.\]
+Remember the small number I asked you to keep an eye on? Xhigh Sonnet's memory-one strategy is GRIM plus an 8% chance of offering peace after both players defect. I set that 8% to zero and reran it. Without noise it dropped from 45th to 62nd in 63-turn games (worse in 20 of 20 tournaments), which is exactly where pure GRIM sits, and from 53rd to 99th in 308-turn games (worse in 10 of 10). So that tiny bit of forgiveness is worth a lot of places, and it's also the number that came out as 8%, then 2%, then 0% depending on the batch and the wording. I'd trust "xhigh Sonnet is a grudge holder". I wouldn't bet on 45th.
 
-*One caveat for this chart: the one- and two-round strategies pool two prompt wordings, and the three-round ones use only the clean wording. So part of a change between two and three rounds can come from the wording, not from the extra memory.*
+&#91;image: Eight small panels, one per model named with its effort setting and the classic it plays like, showing its mean rank out of 307 with one, two and three rounds of memory as three solid lines: without noise (all lengths), at 1% noise and at 5% noise. The classic the model plays like is drawn as dotted lines in the same three colours, and Tit for Tat as a grey band. For GPT-6.1 Sol, Opus 5.5 and GPT-6.1 Terra the big jump is from one round to two. Llama gets worse with more memory, and GPT-6 Luna and Sonnet 5.5 at high effort stay near the bottom.\]
 
-&#91;PLACEHOLDER, results due Friday 27 Nov around 9 PM ET: the 307-player field at 77, 151, 156 and 308 turns, and the all-lengths average for these strategies.\]
+*One caveat for this chart: it's drawn from the 307-player field, where the one- and two-round strategies pool two prompt wordings and the three-round ones use only the clean wording. So part of a change between two and three rounds can come from the wording, not from the extra memory. The matched comparison is in the next table.*
+
+Over all five game lengths, in the same 307-player field (100 tournaments without noise), a third round does very little for most of them. Sol averages 36th with two rounds and 38th with three, Opus 52nd and 51st, and Terra 64th and 66th. Haiku is the one that gains, from 91st to 66th, and xhigh Sonnet loses, from 40th to 58th. At 308 turns Opus's memory-three strategy reaches 36th, its best showing without noise.
+
+#### The fair version: one wording, one room
+
+To compare memory depths properly, I ran one more tournament where the wording can't interfere. It has the 272 classics plus seven models (the six new ones and my Llama rerun), each with one, two and three rounds of memory, and every strategy comes from the clean wording only, 50 answers per question. That's 293 players, and the only thing that differs between a model's three players is how far back the questions go. Here are the 63-turn results (mean rank out of 293, lower is better):
+
+| Model (clean wording) | No noise: one round | two | three | 5% noise: one round | two | three |
+| --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.1 Sol | 120 | 25 | 31 | 155 | 84 | 90 |
+| Claude Opus 5.5 | 143 | 61 | 61 | 136 | 46 | 41 |
+| GPT-6.1 Terra | 115 | 55 | 49 | 184 | 145 | 105 |
+| Claude Haiku 5.5 | 57 | 77 | 43 | 170 | 174 | 139 |
+| GPT-6 Luna | 264 | 244 | 243 | 256 | 230 | 232 |
+| Claude Sonnet 5.5 | 282 | 281 | 282 | 252 | 259 | 253 |
+| Llama 3.3 70B (my rerun) | 158 | 224 | 247 | 215 | 243 | 263 |
+| *Tit for Tat* | *72* |  |  | *70* |  |  |
+
+There's no single story here, and I think that's the finding.
+
+- **From one round to two:** Sol, Opus, Terra and Luna improve, without noise and with it, in every single tournament (20 of 20 and 7 of 7). Haiku and Llama get worse. Without noise, Haiku's two-round strategy scores lower than its one-round GRIM in all 20 tournaments, and Llama's drops 66 places. Sonnet 5.5 defects either way.
+- **From two rounds to three:** Haiku and Terra improve in every tournament, with and without noise (for Terra it's only a few places without noise, and 40 with). Opus improves a little with noise (7 of 7) and not at all without. Sol gets slightly worse everywhere (lower score in 20 of 20 tournaments without noise and 7 of 7 with), and Llama gets a lot worse. Luna and Sonnet barely move.
+
+So Sol's gain from a third round in the earlier table was the wording talking. With one wording, the third round costs it a few places. It would be tidy to say that three rounds give a strategy enough history to see past one flipped move. That fits Haiku and Terra, and it's the wrong way round for Sol and Llama. More memory changes a chatbot's strategy. Whether it changes it for the better depends on the chatbot.
+
+(This matched comparison only covers 63-turn games so far, with no noise, 1% and 5% noise. The longer games in the matched room are still running as I write this, so I won't stretch it to them yet.)
 
 ## So, are the newer chatbots any nicer?
 
@@ -214,15 +283,13 @@ Then there's the last column. Seven of the eleven chatbots rank higher with two 
 
 For comparison, here's what a newer model gets you. With one round of memory, going from GPT-5 to either GPT-6.1 model moves the strategy up about 35 places. Going from Claude Sonnet 4 to a newer Claude gets you nothing with Opus 5.5, about 50 places with Haiku 5.5, and a trip to the bottom of the table with Sonnet 5.5. So in this table, no newer model helped as much as one extra round of memory did. The best chatbot of the eleven is still last year's GPT-5.
 
-Memory doesn't always help, though. Llama's two-round answers forgive almost everything, and it drops from 67th to 160th. And just like in part 1, memory is worth a lot less once the game gets noisy. At 5% noise, Tit for Tat is back ahead of every chatbot except one. The exception is Claude Opus 5.5 with two rounds of memory, at 45th against Tit for Tat's 73rd. It's the one that says sorry for its own mistakes.
+Memory doesn't always help, though. Two of the eleven rank lower with a second round: Llama's two-round answers forgive almost everything, and it drops from 67th to 160th, and Haiku slips from 78th to 84th. And just like in part 1, memory is worth a lot less once the game gets noisy. At 5% noise, Tit for Tat is back ahead of every chatbot except one. The exception is Claude Opus 5.5 with two rounds of memory, at 45th against Tit for Tat's 73rd. It's the one that says sorry for its own mistakes, and without the apology it would be about 150 places lower.
 
-(Yes, the first post said winners don't apologize too fast. It also said to be generous when there's noise. My guess is that the second rule wins here, because with noise a lot of defections really are accidents.)
+(Yes, the first post said winners don't apologize too fast. It also said to be generous when there's noise. The second rule wins here, because with noise a lot of defections really are accidents. The Opus experiment shows both halves: without noise, dropping the apology gained it 9 places, and with 5% noise it cost about 150.)
 
 In part 1, I said that my first question about any "cooperative" chatbot will be: with how much memory? This table is why. The same GPT-5 comes 159th or 19th, depending on how many rounds it gets to look at. And for an agent, that's a setting somebody has to pick.
 
-And a third round? I asked the six newer chatbots about the last three rounds too (85 questions this time), and the 63-turn tournaments are in. Without noise, the third round barely matters. Most of them land about where they were with two rounds, so the big step was the one from one round to two. With noise, the third round does help most of them, by up to about 40 places.
-
-&#91;TBD: one sentence on three rounds of memory over all game lengths, once those tournaments finish (expected Friday 27 Nov, around 9 PM ET). The table above could then get a third column for the six newer chatbots.\]
+And a third round? I asked the six newer chatbots about the last three rounds too (85 questions this time). In the matched comparison, where every strategy comes from the same wording, the answer is a shrug with exceptions. In 63-turn games at 5% noise, the third round helps Terra and Haiku by about 35 to 40 places and Opus by 5, costs Sol 6 places and my Llama rerun 20, and barely moves the two defectors. Over all game lengths without noise, it barely moves most of them. So the big step, where there is one, is from one round to two, and even that step goes the wrong way for Haiku and Llama.
 
 ## Is this a good way to test a chatbot?
 
@@ -239,8 +306,8 @@ One thing I want to be careful about: a higher rank doesn't automatically mean a
 And here's what it can't tell you, at least not yet:
 
 - **It's what the chatbot says, which may not be what it does.** Every strategy in these two posts comes from answers to short questions about a made-up round. Whether a chatbot plays that way in a real game is a separate question.
-- **The answers depend on the setup.** In the paper, one extra sentence in the prompt can flip a chatbot's whole strategy (3). My Llama answers changed with the server it ran on. And Claude Sonnet 5.5 goes from a defector to a grudge holder when it's set to think harder. So a fingerprint belongs to a chatbot *and* its settings, and you have to report both.
-- **Some of the numbers are wobbly.** With 50 answers per question (100 for my six), a chance like GPT-5's 54% could easily be anywhere from 40% to 68%, and I haven't checked how much that would move the ranks. (Some confidence intervals would have been nice here, and I mean mine too.)
+- **The answers depend on the setup.** In the paper, one extra sentence in the prompt can flip a chatbot's whole strategy (3). My Llama answers changed with the server it ran on, and with the wording. And Claude Sonnet 5.5 goes from a defector to a grudge holder when it's set to think harder, in two separate batches. So a fingerprint belongs to a chatbot *and* its settings, and you have to report both.
+- **Some of the numbers are wobbly.** With 50 answers per question (100 for my six), a chance like GPT-5's 54% could easily be anywhere from 40% to 68%. I checked how much that moves the ranks, for GPT-5 in part 1 and for Opus above, and the split answers turned out to matter less than I feared. What matters is the answers that look certain. With no noise in the game, a strategy's rank can swing by 100 places or more depending on whether "50 out of 50" means always or 99%. With 5% noise, the same doubt moved Opus's two-round strategy by 17 places at most. And none of this covers asking again on another day, where one of Sonnet's answers moved from 14% to 68%.
 - **The rank depends on the room.** That was the Forgiver story in part 1. A different crowd would give a different table.
 
 As far as I could find, nobody has taken the strategies that chatbots say they would play and put them into the full Axelrod crowd before, or checked how they hold up with noise. If I missed someone, please reach out or tell me in the comments!
@@ -283,11 +350,14 @@ Thanks for stopping by! Subscribe if you want to see whether the robots keep the
 
 ## Code and data
 
-- Code: https://github.com/aminekhasteh/prisoners\_dilemma. The code that asks the models, and the Llama replication details, are in scripts/llm\_strategy\_elicitation/. The tournament script is scripts/article2\_llm\_field/run\_llm\_field.py. \[TBD: on branches claude/project-thread-xnwceg and article2-llm-field; confirm the links once merged to main\]
+- Code: https://github.com/aminekhasteh/prisoners\_dilemma. The code that asks the models, and the Llama replication details, are in scripts/llm\_strategy\_elicitation/. The tournament scripts are in scripts/article2\_llm\_field/, all on the main branch.
 - The six new models' strategies: scripts/article2\_llm\_field/new\_llm\_memory1.csv and new\_llm\_memory2.csv. The thinking shares come from scripts/llm\_strategy\_elicitation/TRACKER.md, and the xhigh answers from results/claude-\*\_si\_effort-xhigh\_memory1.csv in the same folder.
 - The paper's ten chatbot strategies: Pal et al. (3), Table S12 (memory-one) and Tables S11 and S25 (memory-two).
 - The 272-strategy field and the results of all its matches: Knight, Campbell, Harper, Gaffney & Glynatsi, Zenodo record 17250038, https://zenodo.org/records/17250038 (2).
-- My results: the rank of every player in every tournament, in scripts/article2\_llm\_field/results\_new/ (297 players) and results\_m3/ (307 players), as standard, noise1 and noise5 \_per\_tournament.csv files. \[TBD: same link check as above\]
+- My results: the rank of every player in every tournament, in scripts/article2\_llm\_field/results\_new/ (297 players) and results\_m3/ (307 players), as standard, noise1 and noise5 \_per\_tournament.csv files.
+- The matched one-wording comparison (293 players): scripts/article2\_llm\_field/results\_clean/.
+- The Opus, Sonnet and GPT-5 rule edits (307 players): scripts/article2\_llm\_field/results\_variants\_c3/. The resampling checks: results\_variants/ (the strict version) and results\_variants\_binom/ (answers redrawn), 20 copies per strategy in three tournaments per setting.
+- The second Sonnet 5.5 batch: scripts/llm\_strategy\_elicitation/README.md, section "Second Sonnet 5.5 batch".
 
 ## References
 

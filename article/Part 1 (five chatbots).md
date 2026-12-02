@@ -2,7 +2,7 @@
 
 Nov 26, 2026 · @Amin
 
-*Five chatbots said how they'd play the Prisoner's Dilemma. Here's how those answers did against 272 strategies, and how asking about two rounds instead of one moved* *GPT-5 from 153rd place to 19th.*
+*Five chatbots said how they'd play the Prisoner's Dilemma. Here's how those answers did against 272 strategies, and how asking about two rounds instead of one moved GPT-5 from 153rd place to 19th out of 282.*
 
 &#91;image: Five chatbot strategies as rows of blue and orange bars: the chance of cooperating on the first move and after each way the last round can end.\]
 
@@ -15,7 +15,7 @@ In previous studies, Axelrod and the researchers who followed him went through o
 \
 One of the main issues with pre-trained models is that they can easily tell they are playing the Iterated Prisoner's Dilemma, and then they simply play like the best-known player. Turns out, you can find out without playing a single round against it, which I think is a really neat trick. You ask the chatbot a handful of questions, turn its answers into a strategy, and let that strategy do the playing against the same 272 players from the last post. A recent paper already asked five big chatbots those questions (3). In this post, I take their answers and give them the seat I promised.
 
-TLDR: most of the five are nice, but that's not the same as playing well. Claude's forgiving strategy, the one that wins most of the paper's own mini-tournaments, lands in the middle of mine. And how well they play depends a lot on how much of the game they get to remember. When GPT-5 answered questions about the last two rounds instead of one, its strategy went from 153rd place to 19th.
+TLDR: most of the five are nice, but that's not the same as playing well. Claude's forgiving strategy, the one that wins most of the paper's own mini-tournaments, lands in the middle of mine. And how well they play depends a lot on how much of the game they get to remember. When GPT-5 answered questions about the last two rounds instead of one, its strategy went from 153rd place to 19th out of 282. That jump doesn't depend on GPT-5's coin-flip answers. It depends on its "always" answers really meaning always, and 50 answers per question can't quite promise that.
 
 ## Some background
 
@@ -72,6 +72,8 @@ What nobody picked is plain Tit for Tat. Claude switches to it only when coopera
 
 It's also important to note that small changes to the prompt can flip a chatbot's whole strategy(3).
 
+Pal and colleagues also let the five strategies play each other. They ran two kinds of five-player tournament in each of 15 versions of the game (they call the versions "disciplines"), so 30 small tournaments in all. Claude's Forgiver won 23 of them and finished in the top three every time (3). The basic version, the one whose strategies are in the chart above, is one of the few it didn't win: GPT-5 came first there, ahead of Claude by about 0.0001 points a round. I'd call that a tie, but a win is a win.
+
 ## Replicating the reference paper
 
 I tried to replicate the reference study's method on two of its LLMs, Llama 3.3 70B and Gemini 2.5 Pro (3). I used the prompts from the paper's appendix, asked each question 50 times per model, and calculated the chance that the LLM cooperates on the first move and after each way the previous round can end.&#32;
@@ -90,7 +92,7 @@ With 63-turn games and no noise, here's where the five chatbots land out of 277 
 
 &#91;image: One row per chatbot showing its mean rank out of 277 in 63-turn games without noise: GPT-4o 53rd, Llama 75th, Claude Sonnet 4 129th, GPT-5 149th and Gemini 150th. A dotted ring in the same colour marks the known strategy each one plays like: Grudger (53rd) for GPT-4o, Generous Tit for Tat (70th) for Llama, and Win-Stay Lose-Shift (146th) for GPT-5 and Gemini. Claude's Forgiver is not in the field. A dashed line marks Tit for Tat at 64th.\]
 
-Turns out the best performing LLM from the reference paper comes 129th in the larger tournament, and the one that holds grudges forever (GPT-4o) is the best of the five! Evolved FSM 16, a trained strategy from the last post, comes first. Tit for Tat comes 64th, ahead of every LLM except GPT-4o.&#32;
+Turns out Claude, the LLM that wins most of the reference paper's small tournaments, comes 129th in the larger one. GPT-5, which edged it out in the paper's basic version, comes 149th. And the one that holds grudges forever (GPT-4o) is the best of the five! Evolved FSM 16, a trained strategy from the last post, comes first. Tit for Tat comes 64th, ahead of every LLM except GPT-4o.&#32;
 
 ### How do the LLMs perform in a noisy game?
 
@@ -112,7 +114,7 @@ GRIM wins the short games but slides as the games get longer. Llama overtakes it
 
 My guess at why: in a long game, one grudge is very expensive. If GRIM locks into mutual defection at turn 20 of a 308-turn game, that's almost 300 rounds of 1 point each instead of 3. A forgiving strategy has time to rebuild cooperation and collect those 3s. In a 63-turn game there's less future to lose, so holding a grudge costs less.
 
-To check this, I replayed GRIM's games against the whole field. First, a surprise: against the 145 nice strategies, the ones that never defect first, GRIM, Forgiver and Tit for Tat all score exactly 3 points a round. Nobody ever defects, so there's nothing to tell them apart. The gaps between them are decided by the other 127 strategies, the nasty ones. Against those, GRIM spends 58% of its rounds in mutual defection in a 63-turn game, and 70% in a 308-turn game, and its score against them drops from 2.33 to 2.11 points a round. It's the same grudge, it just lasts longer.
+To check this, I replayed GRIM's games against the whole field. First, a surprise: against the 145 nice strategies, the ones that never defect first, GRIM, Forgiver and Tit for Tat all score exactly 3 points a round. Nobody ever defects, so there's nothing to tell them apart. The gaps between them are decided by the other 127 strategies, the nasty ones. Against those, GRIM spends 58% of its rounds in mutual defection in a 63-turn game, and 69% in a 308-turn game, and its score against them drops from 2.33 to 2.12 points a round. It's the same grudge, it just lasts longer.
 
 So the longer you expect to know someone, the less a grudge is worth. Maybe that's why old friends forgive each other so easily?
 
@@ -122,7 +124,7 @@ Next, I added Pal and colleagues' memory-two strategies, the answers to the 21-q
 
 &#91;image: Each model's rank out of 282 with one round of memory (filled diamond) and with two (hollow diamond), in four panels: 63 turns, all lengths, 1% noise and 5% noise. A dashed line marks Tit for Tat, and a dotted ring in the model's own colour marks the classic it plays like with one round of memory: Generous Tit for Tat for Llama, Grudger for GPT-4o, and Win-Stay Lose-Shift for GPT-5 and Gemini. Claude's Forgiver has no match in the field. GPT-5 and Claude Sonnet 4 jump towards the top with two rounds, and Llama drops.\]
 
-Same models, same game, and a very different picture! Given one more round to look at, GPT-5 jumps from 153rd to 19th, and Claude from 132nd to 27th. Both of them now beat Tit for Tat by a lot. GPT-4o doesn't move, because a grudge is a grudge no matter how far back you look. And Llama drops from 77th to 154th.
+Same models, same game, and a very different picture! Given one more round to look at, GPT-5 jumps from 153rd to 19th, and Claude from 132nd to 27th. In points, GPT-5 goes from about 2.570 to 2.756 a turn, and its two-round strategy finished ahead of its one-round strategy in all 20 tournaments. (Those numbers belong to this room: 282 players, 63 turns, no noise.) Both of them now beat Tit for Tat by a lot. GPT-4o doesn't move, because a grudge is a grudge no matter how far back you look. And Llama drops from 77th to 154th.
 
 The extra round lets a strategy tell an accident from a habit. GPT-5's memory-two answers show this clearly:
 
@@ -134,6 +136,26 @@ Claude does something similar. Its memory-one Forgiver offered peace right after
 Llama goes the other way. Its memory-two answers forgive almost everything: after being exploited once, it cooperates again 76% of the time, and it ends up cooperating 94% of the time overall. In a field with 127 nasty strategies, that's a lot of free points to give away.
 
 One caveat here. The memory-two strategy isn't a "zoomed in" version of the memory-one strategy. They're the model's answers to a different set of questions, and they don't always agree. For example, Llama's memory-one answer cooperates after mutual defection 56% of the time, while its memory-two answer always does. Same model, different questions, different personality. Pal and colleagues found the same thing: Claude is the one that really looks two rounds back (3).
+
+#### How much of GPT-5's jump is luck in the answers?
+
+Every number in GPT-5's strategy comes from only 50 answers per question. Ask again, and you'd get slightly different numbers. So would the jump survive a second asking? I didn't ask GPT-5 again, but I can do the next best thing: redraw its answers and replay the tournament.
+
+I ran this check in the bigger 307-player room from part 2, in three 63-turn tournaments without noise. In that room, GPT-5's two strategies start at 169th (one round) and 23rd (two rounds), so don't compare these ranks with the 282-player ones above. For each strategy I made 20 copies by redrawing its 50 answers to every question, and put each copy into the room in place of the original, one at a time, with everyone else unchanged.
+
+- All 20 one-round copies finished between 166th and 170th.
+- The 20 two-round copies finished between 10th and 35th, and all 20 beat Tit for Tat (about 81st in that room). None of the 20 one-round copies did.
+
+So the result doesn't hang on the coin-flip answers, like GPT-5's 54% after exploiting the other player. Nudge those and the strategy lands in about the same place.
+
+There's a catch, though. Redrawing answers can't change a question that GPT-5 answered the same way 50 times out of 50, and that includes what it does while both players are cooperating (it always keeps cooperating). Does 50 out of 50 mean "always", or could it be "99 times in 100"? So I ran a second version of the check that lets those answers wobble a little too (statisticians call it a Jeffreys prior: 50 out of 50 becomes "probably around 99%"). The picture gets a lot looser:
+
+- The 20 one-round copies finished between 168th and 223rd, and again none beat Tit for Tat.
+- The 20 two-round copies finished anywhere between 16th and 176th. 13 of the 20 beat Tit for Tat.
+
+The reason is niceness. A strategy that defects first in just 1% of its rounds will do it at some point in about half of its 63-turn games, and this room is full of players who never let that go. So here's my honest summary. GPT-5's split answers barely matter. Its "always" answers matter a lot. And 50 answers can't tell "always" from "almost always". The second check leans pessimistic on purpose, since a perfect record can only get worse, so I read it as a stress test and not as the most likely outcome.
+
+(One more thing for the careful reader. Each copy was tested on its own against the unchanged room, so these are ranges for each strategy separately. They aren't odds that two rounds beat one.)
 
 Here's how memory-two holds up with longer games and with noise (mean rank out of 282, lower is better):
 
@@ -149,7 +171,7 @@ So a good memory helps you a lot, but only when the world isn't too noisy to rem
 
 ## So why does Claude's Forgiver land in the middle?
 
-Let's go back to the first surprise. With one round of memory, the strategy that wins most of the paper's tournaments finished 129th out of 277. Why?
+Let's go back to the first surprise. With one round of memory, the strategy that wins most of the paper's small tournaments finished 129th out of 277. Why?
 
 On paper, Forgiver looks great. It's nice, it's retaliatory, and it forgives fast. It's basically Tit for Tat with one extra move: it also cooperates after both players defected.
 
@@ -164,9 +186,16 @@ And so on, for the whole game. Forgiver averages half a point per round. Tit for
 
 (If you made it through the mathy part of the last post, that move is the p₄ sitting alone at the end of the SSE formula. Tit for Tat has an SSE of 0. Forgiver is Tit for Tat with p₄ = 1, so its SSE is exactly 1. It's not even a little envious.)
 
-Always Defect is the extreme case, but a room of 272 strategies has plenty of players who defect often enough to take the same deal again and again. I replayed Forgiver's games too, and they back this up. Against the 145 nice strategies, Forgiver and Tit for Tat score exactly the same: 3 points a round, because nobody ever defects. The whole gap comes from the 127 nasty ones. Against those, in 63-turn games, Forgiver spends about half as many rounds in mutual defection as Tit for Tat (15% against 28%). But it gets suckered almost twice as often (about 27% of rounds against 14%), and it ends up with about 2.15 points a round against Tit for Tat's 2.29.
+Always Defect is the extreme case, but a room of 272 strategies has plenty of players who defect often enough to take the same deal again and again. I replayed Forgiver's games too (5 of the 20 tournaments, 50 games per pair, counting how every single round ended), and they back this up. Against the 145 nice strategies, Forgiver and Tit for Tat score exactly the same: 3 points a round, because nobody ever defects. The whole gap comes from the 127 nasty ones. Against those, in 63-turn games, here's how the two spend their rounds:
 
-So why does Forgiver win in Pal and colleagues' paper? Because their tournaments only have five players, and nearly everyone in that room is nice (3). When nobody is there to take advantage, forgiving everything costs nothing. It's the lesson about the crowd from the last post all over again: **there isn't one best strategy, only a best strategy for the room you're in.** Forgiver is a good answer for a room full of polite chatbots. It's a worse one for a room where some players are only there to take your points.
+| Against the 127 nasty strategies | Both cooperate (3 points) | Suckered (0) | Exploits them (5) | Both defect (1) | Points a round |
+| --- | --- | --- | --- | --- | --- |
+| Forgiver | 47% | 27% | 11% | 15% | 2.14 |
+| Tit for Tat | 44% | 14% | 13% | 28% | 2.29 |
+
+Forgiver spends about half as many rounds in mutual defection as Tit for Tat, which sounds like a win. But those rounds didn't turn into cooperation. Nearly all of them turned into rounds where Forgiver got suckered, and a suckered round pays 0 where a mutual defection pays 1. In points: the bit of extra cooperation earns Forgiver about 0.09 a round, the missing mutual defections cost it 0.13, and it also cashes in on the nasty players a little less often, which costs another 0.10. That adds up to about 0.15 points a round behind Tit for Tat, which is the gap in the last column.
+
+So why does Forgiver do so well in Pal and colleagues' paper? Because their tournaments only have five players, and in the basic version four of the five never defect first (3). When almost nobody is there to take advantage, forgiving everything costs almost nothing. It's the lesson about the crowd from the last post all over again: **there isn't one best strategy, only a best strategy for the room you're in.** Forgiver is a good answer for a room full of polite chatbots. It's a worse one for a room where some players are only there to take your points.
 
 That's also why the big tournament matters for this test. In a small, friendly room, you can't tell a good strategy from one that just hasn't met a shark yet.
 
@@ -190,7 +219,7 @@ That's the question I ended the last post with: if a chatbot only remembers the 
 
 With one round of memory, for GPT-4o the answer is yes, quite literally. It sees one defection and defects for the rest of the game. Claude has the opposite problem. It can't hold a grudge at all, even against a player who has earned one.
 
-Now give them one more round to remember. Three of the five rank higher with two rounds of memory than with one, GPT-4o doesn't move, and Llama ranks lower. The big jumps are GPT-5, from 153rd to 19th out of 282, and Claude, from 132nd to 27th. GPT-5 now finishes right up with the best entries from Axelrod's 1980 tournament, and Claude isn't far behind.
+Now give them one more round to remember. Three of the five rank higher with two rounds of memory than with one, GPT-4o doesn't move, and Llama ranks lower. The big jumps are GPT-5, from 153rd to 19th out of 282, and Claude, from 132nd to 27th. GPT-5 now finishes right up with the best entries from Axelrod's 1980 tournament, and Claude isn't far behind. (With the fine print from earlier: that holds as long as GPT-5's "always cooperate" answers really mean always.)
 
 The results above show why. With two rounds to look at, a strategy can tell an accident from a habit. GPT-5 makes up after one round of mutual defection, but not so easily after two in a row. Claude stops offering peace to a player who betrayed it two rounds ago. So maybe Forgiver's problem was less about forgiving and more about forgetting (that's my reading of the answers, not something I've proven). People even have a saying for it: forgive, but don't forget. It turns out to be pretty good game theory 🙂
 
@@ -235,10 +264,12 @@ Thanks for stopping by! Subscribe if you want to see how the newer robots do, an
 
 ## Code and data
 
-- Code: https://github.com/aminekhasteh/prisoners\_dilemma. The tournament scripts are scripts/article2\_llm\_field/run\_llm\_field.py (memory-one) and run\_m2\_field.py (memory-two). \[TBD: on the article2-llm-field branch; confirm the link once it's merged to main\]
+- Code: https://github.com/aminekhasteh/prisoners\_dilemma. The tournament scripts are scripts/article2\_llm\_field/run\_llm\_field.py (memory-one) and run\_m2\_field.py (memory-two), both on the main branch.
 - The five chatbot strategies: Pal et al. (3), Table S12 (memory-one) and Tables S11 and S25 (memory-two).
 - The 272-strategy field and the results of all its matches: Knight, Campbell, Harper, Gaffney & Glynatsi, Zenodo record 17250038, https://zenodo.org/records/17250038 (2).
-- My results: the rank of every player in every tournament, in scripts/article2\_llm\_field/results/ (277 players) and results\_m2/ (282 players), as standard, noise1 and noise5 \_per\_tournament.csv files. \[TBD: same link check as above\]
+- My results: the rank of every player in every tournament, in scripts/article2\_llm\_field/results/ (277 players) and results\_m2/ (282 players), as standard, noise1 and noise5 \_per\_tournament.csv files.
+- The round-by-round replay of GRIM, Forgiver and Tit for Tat against the nasty strategies: scripts/article2\_llm\_field/results/outcomes/outcomes\_summary.csv.
+- The GPT-5 resampling checks (307 players, three 63-turn tournaments, 20 copies per strategy): scripts/article2\_llm\_field/results\_variants\_binom/ (answers redrawn) and results\_variants/ (the version that lets unanimous answers wobble). Each folder has a variants.json with every copy's numbers.
 
 ## References
 
