@@ -102,7 +102,7 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
     ax.set_ylim(y - 0.4, -1.5)
     ax.set_title(head, fontsize=12, color=INK, fontweight="bold", loc="left", pad=8)
     ax.set_title("%d tournaments" % r[r.setting == key].tournaments.max(), fontsize=10, color=MUTED, loc="right", pad=8)
-    theme_bw(ax, minor_y=False)   # ggplot2 theme_bw: Amin's rule for all plots
+    theme_bw(ax, minor_x=False, minor_y=False)   # ggplot2 theme_bw: Amin's rule for all plots
     if i + nc >= n: ax.tick_params(axis="x", labelbottom=True)      # no panel below this one
 axes[0, 0].set_yticks(ys, [(lab if sub == "new" else "%s  ·  %s" % (lab, sub)) + "\n" + (PLAYS_LIKE[m] if PLAYS_LIKE[m].startswith("between") else "plays like " + PLAYS_LIKE[m].replace(" (GRIM)", ""))
                          for _, m, lab, sub, _ in ROWS])

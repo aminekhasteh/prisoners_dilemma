@@ -59,7 +59,7 @@ for ax, (key, head) in zip(axes, SETTINGS):
     head += " (%d tournaments)" % r[r.setting == key].tournaments.max()
     ax.set_title(head, fontsize=12, color=INK, fontweight="bold", loc="left", pad=8)
     if "--theme=plain" not in sys.argv:   # ggplot2 theme_bw: Amin's rule for all plots (2026-12-02)
-        theme_bw(ax, minor_y=False)
+        theme_bw(ax, minor_x=False, minor_y=False)
     else:
         axes_style(ax); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible("--theme=plain" not in sys.argv)

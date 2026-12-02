@@ -203,3 +203,70 @@ def swatch(ax, x0, x1, y, kind, colors, lw=2.2):
 def classic_of(model):
     """The field player a model plays like, or None (Forgiver, or Sol between Tit for Tat and GRIM)."""
     return CLASSIC_PLAYER.get(PLAYS_LIKE.get(model, ""))
+
+
+# Small panels (Amin, 2026-12-02: the charts were too crowded, so each chatbot is shown with only the one or two known
+# strategies closest to it). One panel per chatbot: the chatbot solid, its classic dotted in the same colour, and
+# Tit for Tat, the main reference, as a thin dashed grey line.
+def panel_lines(panels, ticks, N, xlabel, title, sub, out, dpi=200, note=None, m1_match=False):
+    """m1_match: the lines are memory-2 or -3, while PLAYS_LIKE matches memory-1 strategies, and the key says so.
+    panels: dicts with name, like (text under the name), color, lines [(values, marker kind, width)] for the chatbot,
+    classic (values or None), tft (values). Marker kinds: 'full', 'hollow', 'dot' (hollow with a dot)."""
+    nc = 3; nr = -(-len(panels) // nc)
+    W, H = 11, 2.3 + 2.95 * nr + (0.3 if note else 0)
+    fig, axes = plt.subplots(nr, nc, figsize=(W, H), sharex=True, sharey=True, squeeze=False)
+    bottom = (0.75 + (0.3 if note else 0)) / H
+    fig.subplots_adjust(left=0.075, right=0.985, top=1 - 2.05 / H, bottom=bottom, wspace=0.09, hspace=0.42)
+    lo = max([200] + [v + 10 for p in panels for s in [p["classic"] or [], p["tft"]] + [l[0] for l in p["lines"]] for v in s])
+    xs = list(range(len(ticks)))
+    rk = lambda v: "%d" % int(v + 0.5)
+    for ax, p in zip(axes.ravel(), panels):
+        col = p["color"]
+        ax.plot(xs, p["tft"], color=MUTED, lw=1.2, ls=(0, (4, 3)), zorder=2)
+        ends = []
+        for v, kind, lw in p["lines"]:
+            ax.plot(xs, v, color=col, lw=lw, zorder=3, solid_capstyle="round")
+            ax.scatter(xs, v, s=60, marker="D", facecolor=col if kind == "full" else "white",
+                       edgecolor="white" if kind == "full" else col, lw=1.2 if kind == "full" else 1.8, zorder=4)
+            if kind == "dot": ax.scatter(xs, v, s=9, color=col, lw=0, zorder=5)
+            ends.append([v[-1], True])
+        if p["classic"]:
+            dotted_line(ax, xs, p["classic"], [col], lw=3.4, zorder=6)
+            ends.append([p["classic"][-1], False])
+        # the last rank of each line, pushed apart where they would overlap
+        ends.sort(); gap = lo * 0.085; pos = []
+        for y, _ in ends: pos.append(max(y, pos[-1] + gap) if pos else y)
+        over = max(0, pos[-1] - (lo - gap / 2)); pos = [y - over for y in pos]
+        for (y, bot), yl in zip(ends, pos):
+            ax.text(xs[-1] + 0.13 * xs[-1] / 2, yl, rk(y), ha="left", va="center", fontsize=10.5, color=INK if bot else INK2,
+                    fontweight="bold" if bot else "normal", style="normal" if bot else "italic")
+        ax.set_title(p["name"], fontsize=11.5, color=INK, fontweight="bold", loc="left", pad=21)
+        ax.text(0, 1.03, p["like"], transform=ax.transAxes, fontsize=10, color=INK2, va="bottom")
+        ax.set_ylim(lo, 1); ax.set_yticks([1, 50, 100, 150, 200])
+        ax.set_xlim(-0.15 * xs[-1], xs[-1] * 1.22); ax.set_xticks(xs, ticks)
+        theme_bw(ax, minor_x=False, minor_y=False); ax.tick_params(labelsize=10)
+    for k, ax in enumerate(axes.ravel()):
+        if k >= len(panels): ax.set_visible(False)
+        elif k + nc >= len(panels): ax.tick_params(labelbottom=True)
+    from matplotlib.lines import Line2D
+    key = [Line2D([], [], color=INK2, lw=2.2, marker="D", ms=6, label="the chatbot (bold number)"),
+           Line2D([], [], color=INK2, lw=3.4, ls=(0, (0.01, 1.99)), dash_capstyle="round", label="the known strategy its memory-1 version plays like" if m1_match else "the known strategy it plays like"),
+           Line2D([], [], color=MUTED, lw=1.2, ls=(0, (4, 3)), label="Tit for Tat")]
+    fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.068, 1 - 1.05 / H), ncol=3, frameon=False, fontsize=10.5)
+    fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=11.5, color=INK2, x=0.008)
+    fig.supxlabel(xlabel, fontsize=11.5, color=INK2, y=(bottom * H - 0.62) / H)
+    if note: fig.text(0.075, 0.08 / H, note, fontsize=9.5, color=MUTED, va="bottom")
+    titles(fig, 0.075, 1 - 0.5 / H, title, sub, gap=0.08 / H)
+    fig.savefig(out, dpi=dpi)
+
+
+def plays_like(model):
+    """The line under a panel's name."""
+    like = PLAYS_LIKE[model]
+    if like.startswith("between"): return like
+    return "plays like " + like + (" (not in the field)" if like == "Forgiver" else "")
+
+
+def panel_classic(model):
+    """The player drawn dotted: the chatbot's classic, or Grudger for Sol, which sits between Tit for Tat and GRIM."""
+    return CLASSIC_PLAYER["Grudger (GRIM)"] if PLAYS_LIKE[model].startswith("between") else classic_of(model)
