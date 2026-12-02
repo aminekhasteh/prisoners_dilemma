@@ -7,7 +7,7 @@ import sys
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from style import classic_of, PLAYS_LIKE, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles
+from style import dotted_ring, ring_key, classic_of, PLAYS_LIKE, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -37,19 +37,22 @@ for ax, (key, head) in zip(axes, SETTINGS):
                 bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=3)
     for i, m in enumerate(MODELS):
         col = LLMS[m][2]; a, b = s.get((m, 1)), s.get((m, 2))
-        ax.plot([a, b], [i, i], color=LINE, lw=3, zorder=2, solid_capstyle="round")
+        ax.plot([a, b], [i, i], color=col, alpha=0.55, lw=3, zorder=2, solid_capstyle="round")
         ax.scatter([a], [i], s=110, marker="D", color=col, edgecolor="white", lw=1.4, zorder=4)
         ax.scatter([b], [i], s=100, marker="D", facecolor="white", edgecolor=col, lw=2.2, zorder=5)
         if abs(a - b) < TIE:
             ax.scatter([a], [i], s=22, marker="D", color=col, lw=0, zorder=6)
         c = classic_of(m)   # the classic this chatbot plays like, as a dotted ring (none for Forgiver)
         if c and s.get((c, 1)) is not None:
-            ax.scatter([s[(c, 1)]], [i], s=120, facecolor="none", edgecolor="#3d3c39", lw=1.1, linestyle=(0, (1.5, 1.5)), zorder=3)   # under the numbers
+            dotted_ring(ax, s[(c, 1)], i, 170, [col], zorder=3)   # under the numbers
         # numbers beside each end, on the outside of the dumbbell so they never sit on the bar
         lo, hi = (a, b) if a <= b else (b, a)
-        ax.text(lo - 9, i, rk(lo), ha="right", va="center", fontsize=9.5, color=INK2 if lo == a else INK,
+        cr = s.get((c, 1)) if c else None
+        # where the classic's ring is in the number's place, the number goes above its diamond
+        ul = cr is not None and 2 < lo - cr < 40; uh = cr is not None and 2 < cr - hi < 40
+        ax.text(lo if ul else lo - 9, i - 0.34 * ul, rk(lo), ha="center" if ul else "right", va="center", fontsize=9.5, color=INK2 if lo == a else INK,
                 fontweight="normal" if lo == a else "bold", path_effects=HALO, zorder=10)
-        ax.text(hi + 9, i, rk(hi), ha="left", va="center", fontsize=9.5, color=INK2 if hi == a else INK,
+        ax.text(hi if uh else hi + 9, i - 0.34 * uh, rk(hi), ha="center" if uh else "left", va="center", fontsize=9.5, color=INK2 if hi == a else INK,
                 fontweight="normal" if hi == a else "bold", path_effects=HALO, zorder=10)
     ax.set_xlim(-30, N + 18); ax.set_xticks([1, 100, 200, N])
     ax.set_ylim(len(MODELS) - 0.5, -1.0)
@@ -67,13 +70,14 @@ for ax in axes[:n]:
 fig.supxlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, y=0.01, x=0.57)
 key = [Line2D([], [], ls="", marker="D", ms=9, color=MUTED, mec="white", label="memory-1: looks at the last round"),
        Line2D([], [], ls="", marker="D", ms=9, mfc="white", mec=MUTED, mew=2, label="memory-2: last two rounds (bold number)"),
-       Line2D([], [], ls="", marker="o", ms=11, mfc="none", mec="#3d3c39", mew=1.2, label="the classic it plays like")]
+       ring_key(axes[0])]
+key[-1].set_label("the classic it plays like")
 fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.012, top + (0.12 if nr == 1 else 0.075)), ncol=3, frameon=False,
            fontsize=10, handletextpad=0.3, columnspacing=1.6)
 titles(fig, 0.02, 0.945 if nr == 1 else 0.965, "Give the chatbots a second round of memory, and some jump to the top",
        "Each model's strategy, asked for twice: from the last round only, and from the last two rounds (Pal et al. 2026).\n"
        "Both versions play in one %d-player field: Knight et al.'s 272 strategies plus %s. Dashed line = Tit for Tat.\n"
-       "Dotted ring: the classic each plays like (Forgiver has no match in the field)."
+       "Dotted ring, same colour: the classic each plays like (Forgiver has no match in the field)."
        % (N, "all ten" if N == 282 else "%d chatbot strategies" % (N - 272)))
 fig.savefig(out, dpi=DPI)
 print("ok", out, [k for k, _ in SETTINGS])
