@@ -7,10 +7,11 @@ with a dot); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and GPT-6.
 Pal et al., GPT-5 and Claude Sonnet 4, in their own colours; and Claude Haiku 5.5's memory-1 strategy (filled
 diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin dashed grey line.
 A known strategy is drawn, as a row of small dots in its chatbot's colour, only where the two are very similar
-(style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: no other strategy on this chart stays
-within ten places of a single known strategy.
-Claude Sonnet 5.5 and GPT-6 Luna mostly defect and rank below 240th in every setting, so they are left off the axis and
-named in a note (llm_new_rank.py shows them). What the titles claim is checked against the data first.
+(style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: Terra's memory-2 strategy is up to 26
+places from Grudger, and the other models on this chart have no single known strategy they play like.
+A note names every model that has no line here (llm_new_rank.py shows them all); it is checked against the data, as is
+what the titles claim. Two of those models, Claude Sonnet 5.5 (high effort) and GPT-6 Luna, mostly defect and stay
+below 240th in every setting.
 Usage: python3 llm_new_rank_lines.py data/new_ranks.csv noise|length out.png [--dpi=200]"""
 import sys
 import pandas as pd
@@ -37,7 +38,11 @@ at_lengths = lambda model, mem: [s[(k, model, mem)] for k in LENGTHS]
 PARTNER = {(m, mem): classic_of(m) for m, mem, *_ in SERIES
            if classic_of(m) and very_similar(at_lengths(m, mem), at_lengths(classic_of(m), 1))}
 HIDDEN = ("Claude Sonnet 5.5", "GPT-6 Luna")
-FLOOR = 240   # the hidden models stay below this rank in every setting (the note under the chart says so)
+FLOOR = 240   # these two stay below this rank in every setting (the note under the chart says so)
+OTHERS = {"GPT-4o", "Claude Sonnet 5.5 (effort xhigh)", "Gemini 2.5 Pro", "Gemini 2.5 Pro (2026 rerun)", "Llama 3.3 70B",
+          "Llama 3.3 70B (2026 rerun)"}   # the other models without a line, named in the same note
+missing = set(r[r.Name.str.startswith("LLM")].model) - {m for m, *_ in SERIES}
+assert missing == OTHERS | set(HIDDEN), f"the 'not shown' note no longer matches the data: {sorted(missing)}"
 if mode == "noise":
     keys = ["s63", "n1", "n5"]
     ticks = ["No noise", "1% noise", "5% noise"]
@@ -63,12 +68,12 @@ counts = [int(r[r.setting == k].tournaments.max()) for k in keys]
 ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ticks, counts, planned)]
 
 setup()
-fig, ax = plt.subplots(figsize=(10.4, 6.3))
+fig, ax = plt.subplots(figsize=(10.4, 6.5))
 LEFT = 0.082
 top = header(fig, LEFT, title, sub, [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
                                      ("twin", INK2, "the known strategy it plays like, in the same colour"),
                                      ("tft", GREY, "Tit for Tat")])
-fig.subplots_adjust(left=LEFT, right=0.655, bottom=0.165, top=top)
+fig.subplots_adjust(left=LEFT, right=0.655, bottom=0.188, top=top)
 xs = list(range(len(keys)))
 ax.set_xlim(-0.28, xs[-1] + 0.13)
 tft = [float(s[(k, TFT, 1)]) for k in keys]
@@ -97,7 +102,9 @@ ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
 bw(ax)
 ax.tick_params(labelsize=11.5)
 end_labels(ax, xs[-1], labels)
-fig.text(LEFT, 0.022, "Not shown: %s and %s, which stay below %dth." % (label(HIDDEN[0]), label(HIDDEN[1]), FLOOR),
-         ha="left", va="bottom", fontsize=10, color=MUTED)
+fig.text(LEFT, 0.02, "Not shown: GPT-4o, %s, Gemini 2.5 Pro and Llama 3.3 70B (the paper's and ours), the drawn models'\n"
+         "other memory versions, and %s and %s, which stay below %dth."
+         % (label("Claude Sonnet 5.5 (effort xhigh)"), label(HIDDEN[0]), label(HIDDEN[1]), FLOOR),
+         ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)
 fig.savefig(out, dpi=DPI)
 print("ok", out, counts)
