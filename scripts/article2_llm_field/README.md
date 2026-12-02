@@ -199,8 +199,8 @@ the field.
 - **C2, `--bootstrap B`:** B resampled copies of each target in `TARGETS` (GPT-5 memory 1 and 2, GPT-4o memory 1 as a
   control, Opus 5.5 memory 2 and 3, Sonnet 5.5 xhigh memory 1). Each cell is redrawn from its count k of n answers.
   The default `--method jeffreys` draws from Beta(k + 1/2, n - k + 1/2), so a cell answered 0/100 still varies a little;
-  `--method binomial` resamples answers, which leaves every 0/n and n/n cell fixed (for Opus, whose cells are all 0 or
-  1, every copy would be identical). The summary gives 5th-95th percentiles across copies of the mean rank and of the
+  `--method binomial` resamples answers, which leaves every 0/n and n/n cell fixed (for Opus
+  memory 2, whose cells are all 0 or 1, every copy would be identical; Opus memory 3 has 13 intermediate cells of 85). The summary gives 5th-95th percentiles across copies of the mean rank and of the
   median-score gap to Tit for Tat (k92r).
 - **C3, `--ablations`:** one copy per entry of `ABLATIONS` (Opus memory 2 without its apology cells, Sonnet xhigh
   without its 8% DD->C, GPT-5 memory 2 with DD,DD->C set to 1). The summary gives the mean change in rank and points per

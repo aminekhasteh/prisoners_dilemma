@@ -11,7 +11,7 @@ import sys
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from style import label, effort_note, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import label, effort_note, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles, classic_of, PLAYS_LIKE
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -55,7 +55,7 @@ nr = 1 if n <= 2 else 2; nc = -(-n // nr)
 W, LEFT, RIGHT, WGAP = 10.4, 3.1, 0.3, 0.3
 NOTE = effort_note([m for _, m, _, sub, _ in ROWS if sub == "new"], 140, pal=True)
 TOP, HGAP, BOTTOM = 1.85, 0.55, 0.75 + 0.19 * (NOTE.count("\n") + 1)
-PH = (0.37 if nr == 1 else 0.29) * (y + 1.1)            # one panel: the y axis runs from -1.5 to y - 0.4
+PH = (0.46 if nr == 1 else 0.37) * (y + 1.1)            # one panel: the y axis runs from -1.5 to y - 0.4
 H = TOP + nr * PH + (nr - 1) * HGAP + BOTTOM
 PW = (W - LEFT - RIGHT - (nc - 1) * WGAP) / nc
 fig, axes = plt.subplots(nr, nc, figsize=(W, H), sharey=True, sharex=True, squeeze=False)
@@ -85,6 +85,9 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
                     ax.scatter([v[k]], [yy], s=12, color=col, lw=0, zorder=9)
         if 1 in v and any(abs(v[1] - v[k]) < TIE for k in (2, 3) if k in v):
             ax.scatter([v[1]], [yy], s=20, marker="D", color=col, lw=0, zorder=9)
+        c = classic_of(m)   # the classic this chatbot plays like, as a dotted ring (none for Forgiver)
+        if c and c != TFT and s.get((c, 1)) is not None:
+            ax.scatter([s[(c, 1)]], [yy], s=110, facecolor="none", edgecolor="#3d3c39", lw=1.1, linestyle=(0, (1.5, 1.5)), zorder=3)   # under the numbers
         # numbers on the outside: the best and the worst of the model's versions
         lo, hi = min(pts), max(pts)
         for val, dx, ha in ((lo, -11, "right"), (hi, 11, "left")):
@@ -97,12 +100,12 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
     ax.set_ylim(y - 0.4, -1.5)
     ax.set_title(head, fontsize=12, color=INK, fontweight="bold", loc="left", pad=8)
     ax.set_title("%d tournaments" % r[r.setting == key].tournaments.max(), fontsize=10, color=MUTED, loc="right", pad=8)
-    axes_style(ax); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
+    theme_bw(ax, minor_y=False)   # ggplot2 theme_bw: Amin's rule for all plots
     if i + nc >= n: ax.tick_params(axis="x", labelbottom=True)      # no panel below this one
-axes[0, 0].set_yticks(ys, [lab if sub == "new" else "%s  ·  %s" % (lab, sub) for _, _, lab, sub, _ in ROWS])
+axes[0, 0].set_yticks(ys, [(lab if sub == "new" else "%s  ·  %s" % (lab, sub)) + "\n" + (PLAYS_LIKE[m] if PLAYS_LIKE[m].startswith("between") else "plays like " + PLAYS_LIKE[m].replace(" (GRIM)", ""))
+                         for _, m, lab, sub, _ in ROWS])
 for ax in axes[:, 0]:                                               # first column: model names and group headers
-    ax.tick_params(axis="y", labelleft=True, labelsize=10.5)
+    ax.tick_params(axis="y", labelleft=True, labelsize=10)
     for lab, (_, _, _, sub, _) in zip(ax.get_yticklabels(), ROWS):
         lab.set_color(INK if sub == "new" else INK2); lab.set_fontweight("bold" if sub == "new" else "normal")
     for gy, g in groups:
@@ -115,9 +118,10 @@ key = [Line2D([], [], ls="", marker="D", ms=9, color=MUTED, mec="white", label="
        Line2D([], [], ls="", marker="D", ms=9, mfc="white", mec=MUTED, mew=2, label="memory-2: last two rounds"),
        (Line2D([], [], ls="", marker="D", ms=9, mfc="white", mec=MUTED, mew=2),
         Line2D([], [], ls="", marker="o", ms=3, color=MUTED))]
-labels = ["memory-1: looks at the last round", "memory-2: last two rounds", "memory-3: last three rounds"]
+key.append(Line2D([], [], ls="", marker="o", ms=11, mfc="none", mec="#3d3c39", mew=1.2))
+labels = ["memory-1: looks at the last round", "memory-2: last two rounds", "memory-3: last three rounds", "the classic it plays like"]
 from matplotlib.legend_handler import HandlerTuple
-fig.legend(key, labels, handler_map={tuple: HandlerTuple(ndivide=1)}, loc="upper left", bbox_to_anchor=(0.012, 1 - 1.03 / H), ncol=3, frameon=False, fontsize=10.5,
+fig.legend(key, labels, handler_map={tuple: HandlerTuple(ndivide=1)}, loc="upper left", bbox_to_anchor=(0.012, 1 - 1.03 / H), ncol=4, frameon=False, fontsize=10,
            handletextpad=0.3, columnspacing=1.6)
 better = lambda m, k: all(r[(r.setting == st) & (r.model == m) & (r.memory == k)].mean_rank.iloc[0]
                          < r[(r.setting == st) & (r.model == m) & (r.memory == 1)].mean_rank.iloc[0] for st, _ in SETTINGS)
