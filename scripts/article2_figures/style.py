@@ -132,3 +132,26 @@ def theme_bw(ax, minor_x=True, minor_y=True):
     ax.set_axisbelow(True)
     ax.tick_params(which="major", length=4, width=0.8, color="#333333", labelcolor="#4d4d4d", labelsize=11)
     ax.tick_params(which="minor", length=0)
+
+
+# The classic strategy each chatbot strategy plays like (the article's "plays like" names), and the player that stands
+# for it in Knight et al.'s field. Tit for Tat (k92r) is the main reference on every chart and is drawn anyway.
+# Forgiver (1, 0, 1, 1) has no player in the field: the library's "Forgiver" is a different rule.
+CLASSIC_PLAYER = {"Grudger (GRIM)": "k34r", "GTFT": "GTFT: 0.33", "WSLS": "Win-Stay Lose-Shift",
+                  "Always Defect": "Defector", "Tit for Tat": "k92r"}
+CLASSIC_NAMES = list(CLASSIC_PLAYER.values())
+# keys: Pal et al.'s players by their results name; our models by their model name (without "LLM-mN: ")
+PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LLM: Claude Sonnet 4": "Forgiver",
+              "LLM: GPT-5": "WSLS", "LLM: Gemini 2.5 Pro": "WSLS",
+              "Llama 3.3 70B": "GTFT", "GPT-4o": "Grudger (GRIM)", "Claude Sonnet 4": "Forgiver", "GPT-5": "WSLS",
+              "Gemini 2.5 Pro": "WSLS",
+              "Claude Opus 5.5": "Forgiver", "Claude Sonnet 5.5": "Always Defect", "Claude Haiku 5.5": "Grudger (GRIM)",
+              "Claude Sonnet 5.5 (effort xhigh)": "Grudger (GRIM)", "GPT-6.1 Sol": "between Tit for Tat and GRIM",
+              "GPT-6.1 Terra": "Grudger (GRIM)", "GPT-6 Luna": "Always Defect",
+              "Llama 3.3 70B (2026 rerun)": "WSLS", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
+CLASSIC_STYLE = dict(color="#3d3c39", lw=1.5, ls=(0, (1, 1.6)))   # thin dotted dark: the matched classics
+
+
+def classic_of(model):
+    """The field player a model plays like, or None (Forgiver, or Sol between Tit for Tat and GRIM)."""
+    return CLASSIC_PLAYER.get(PLAYS_LIKE.get(model, ""))
