@@ -1,0 +1,333 @@
+Tue Dec 01 12:23 AM EST START standard --turns 63 --ablations all
+standard: 63 turns, seed 0: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1389 s
+  400/1530 pairs, 1418 s
+  600/1530 pairs, 1432 s
+  800/1530 pairs, 1453 s
+  1000/1530 pairs, 1473 s
+  1200/1530 pairs, 1487 s
+  1400/1530 pairs, 1511 s
+  1530/1530 pairs, 1528 s
+  done in 1533 s wall
+standard: 63 turns, seed 1: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1380 s
+  400/1530 pairs, 1407 s
+  600/1530 pairs, 1421 s
+  800/1530 pairs, 1442 s
+  1000/1530 pairs, 1462 s
+  1200/1530 pairs, 1476 s
+  1400/1530 pairs, 1499 s
+  1530/1530 pairs, 1516 s
+  done in 1521 s wall
+standard: 63 turns, seed 2: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1380 s
+  400/1530 pairs, 1405 s
+  600/1530 pairs, 1419 s
+  800/1530 pairs, 1440 s
+  1000/1530 pairs, 1461 s
+  1200/1530 pairs, 1474 s
+  1400/1530 pairs, 1498 s
+  1530/1530 pairs, 1515 s
+  done in 1520 s wall
+standard: 63 turns, seed 3: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1392 s
+  400/1530 pairs, 1415 s
+  600/1530 pairs, 1429 s
+  800/1530 pairs, 1450 s
+  1000/1530 pairs, 1470 s
+  1200/1530 pairs, 1484 s
+  1400/1530 pairs, 1508 s
+  1530/1530 pairs, 1525 s
+  done in 1530 s wall
+standard: 63 turns, seed 4: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1391 s
+  400/1530 pairs, 1414 s
+  600/1530 pairs, 1428 s
+  800/1530 pairs, 1449 s
+  1000/1530 pairs, 1470 s
+  1200/1530 pairs, 1484 s
+  1400/1530 pairs, 1508 s
+  1530/1530 pairs, 1525 s
+  done in 1530 s wall
+standard: 63 turns, seed 5: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1384 s
+  400/1530 pairs, 1416 s
+  600/1530 pairs, 1430 s
+  800/1530 pairs, 1451 s
+  1000/1530 pairs, 1471 s
+  1200/1530 pairs, 1485 s
+  1400/1530 pairs, 1509 s
+  1530/1530 pairs, 1526 s
+  done in 1531 s wall
+standard: 63 turns, seed 6: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1388 s
+  400/1530 pairs, 1413 s
+  600/1530 pairs, 1427 s
+  800/1530 pairs, 1449 s
+  1000/1530 pairs, 1469 s
+  1200/1530 pairs, 1483 s
+  1400/1530 pairs, 1507 s
+  1530/1530 pairs, 1524 s
+  done in 1529 s wall
+standard: 63 turns, seed 7: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1394 s
+  400/1530 pairs, 1416 s
+  600/1530 pairs, 1430 s
+  800/1530 pairs, 1451 s
+  1000/1530 pairs, 1472 s
+  1200/1530 pairs, 1486 s
+  1400/1530 pairs, 1509 s
+  1530/1530 pairs, 1527 s
+  done in 1532 s wall
+standard: 63 turns, seed 8: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1397 s
+  400/1530 pairs, 1421 s
+  600/1530 pairs, 1435 s
+  800/1530 pairs, 1456 s
+  1000/1530 pairs, 1477 s
+  1200/1530 pairs, 1491 s
+  1400/1530 pairs, 1514 s
+  1530/1530 pairs, 1532 s
+  done in 1537 s wall
+standard: 63 turns, seed 9: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1395 s
+  400/1530 pairs, 1418 s
+  600/1530 pairs, 1432 s
+  800/1530 pairs, 1454 s
+  1000/1530 pairs, 1474 s
+  1200/1530 pairs, 1488 s
+  1400/1530 pairs, 1512 s
+  1530/1530 pairs, 1529 s
+  done in 1534 s wall
+standard: 63 turns, seed 10: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1392 s
+  400/1530 pairs, 1415 s
+  600/1530 pairs, 1429 s
+  800/1530 pairs, 1450 s
+  1000/1530 pairs, 1470 s
+  1200/1530 pairs, 1485 s
+  1400/1530 pairs, 1508 s
+  1530/1530 pairs, 1525 s
+  done in 1530 s wall
+standard: 63 turns, seed 11: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1392 s
+  400/1530 pairs, 1415 s
+  600/1530 pairs, 1429 s
+  800/1530 pairs, 1451 s
+  1000/1530 pairs, 1471 s
+  1200/1530 pairs, 1485 s
+  1400/1530 pairs, 1509 s
+  1530/1530 pairs, 1526 s
+  done in 1531 s wall
+standard: 63 turns, seed 12: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1393 s
+  400/1530 pairs, 1417 s
+  600/1530 pairs, 1431 s
+  800/1530 pairs, 1452 s
+  1000/1530 pairs, 1472 s
+  1200/1530 pairs, 1487 s
+  1400/1530 pairs, 1511 s
+  1530/1530 pairs, 1528 s
+  done in 1533 s wall
+standard: 63 turns, seed 13: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1394 s
+  400/1530 pairs, 1418 s
+  600/1530 pairs, 1432 s
+  800/1530 pairs, 1453 s
+  1000/1530 pairs, 1474 s
+  1200/1530 pairs, 1488 s
+  1400/1530 pairs, 1512 s
+  1530/1530 pairs, 1529 s
+  done in 1534 s wall
+standard: 63 turns, seed 14: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1392 s
+  400/1530 pairs, 1416 s
+  600/1530 pairs, 1430 s
+  800/1530 pairs, 1451 s
+  1000/1530 pairs, 1472 s
+  1200/1530 pairs, 1486 s
+  1400/1530 pairs, 1509 s
+  1530/1530 pairs, 1527 s
+  done in 1532 s wall
+standard: 63 turns, seed 15: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1392 s
+  400/1530 pairs, 1415 s
+  600/1530 pairs, 1429 s
+  800/1530 pairs, 1450 s
+  1000/1530 pairs, 1471 s
+  1200/1530 pairs, 1485 s
+  1400/1530 pairs, 1508 s
+  1530/1530 pairs, 1526 s
+  done in 1531 s wall
+standard: 63 turns, seed 16: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1390 s
+  400/1530 pairs, 1415 s
+  600/1530 pairs, 1429 s
+  800/1530 pairs, 1451 s
+  1000/1530 pairs, 1471 s
+  1200/1530 pairs, 1485 s
+  1400/1530 pairs, 1509 s
+  1530/1530 pairs, 1526 s
+  done in 1531 s wall
+standard: 63 turns, seed 17: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1396 s
+  400/1530 pairs, 1418 s
+  600/1530 pairs, 1432 s
+  800/1530 pairs, 1453 s
+  1000/1530 pairs, 1474 s
+  1200/1530 pairs, 1488 s
+  1400/1530 pairs, 1512 s
+  1530/1530 pairs, 1529 s
+  done in 1534 s wall
+standard: 63 turns, seed 18: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1395 s
+  400/1530 pairs, 1417 s
+  600/1530 pairs, 1431 s
+  800/1530 pairs, 1453 s
+  1000/1530 pairs, 1473 s
+  1200/1530 pairs, 1487 s
+  1400/1530 pairs, 1511 s
+  1530/1530 pairs, 1528 s
+  done in 1533 s wall
+standard: 63 turns, seed 19: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1399 s
+  400/1530 pairs, 1421 s
+  600/1530 pairs, 1435 s
+  800/1530 pairs, 1456 s
+  1000/1530 pairs, 1477 s
+  1200/1530 pairs, 1491 s
+  1400/1530 pairs, 1514 s
+  1530/1530 pairs, 1532 s
+  done in 1537 s wall
+  standard 63t gpt5-m2-dddd-1           rank   22.8 ->   28.4  points/turn -0.0126 (better in 0, worse in 20 of 20)
+  standard 63t opus-m2-no-apology       rank   67.6 ->   59.0  points/turn +0.0098 (better in 20, worse in 0 of 20)
+  standard 63t opus-m2-no-dc-cd         rank   67.6 ->   85.4  points/turn -0.0283 (better in 0, worse in 20 of 20)
+  standard 63t opus-m2-no-both          rank   67.6 ->   59.0  points/turn +0.0098 (better in 20, worse in 0 of 20)
+  standard 63t sonnet-xhigh-m1-no-dd    rank   44.6 ->   62.2  points/turn -0.0161 (better in 0, worse in 20 of 20)
+Tue Dec 01 08:54 AM EST END rc=0 standard --turns 63 --ablations all
+Tue Dec 01 08:54 AM EST START noise5 --ablations all
+noise5: 63 turns, seed 2: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1397 s
+  400/1530 pairs, 1428 s
+  600/1530 pairs, 1445 s
+  800/1530 pairs, 1468 s
+  1000/1530 pairs, 1491 s
+  1200/1530 pairs, 1508 s
+  1400/1530 pairs, 1535 s
+  1530/1530 pairs, 1554 s
+  done in 1558 s wall
+noise5: 63 turns, seed 7: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1421 s
+  400/1530 pairs, 1450 s
+  600/1530 pairs, 1466 s
+  800/1530 pairs, 1490 s
+  1000/1530 pairs, 1513 s
+  1200/1530 pairs, 1530 s
+  1400/1530 pairs, 1557 s
+  1530/1530 pairs, 1576 s
+  done in 1581 s wall
+noise5: 63 turns, seed 10: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1404 s
+  400/1530 pairs, 1434 s
+  600/1530 pairs, 1451 s
+  800/1530 pairs, 1475 s
+  1000/1530 pairs, 1498 s
+  1200/1530 pairs, 1515 s
+  1400/1530 pairs, 1541 s
+  1530/1530 pairs, 1560 s
+  done in 1565 s wall
+noise5: 63 turns, seed 14: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1402 s
+  400/1530 pairs, 1434 s
+  600/1530 pairs, 1450 s
+  800/1530 pairs, 1474 s
+  1000/1530 pairs, 1497 s
+  1200/1530 pairs, 1514 s
+  1400/1530 pairs, 1541 s
+  1530/1530 pairs, 1560 s
+  done in 1565 s wall
+noise5: 63 turns, seed 15: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1408 s
+  400/1530 pairs, 1438 s
+  600/1530 pairs, 1454 s
+  800/1530 pairs, 1478 s
+  1000/1530 pairs, 1501 s
+  1200/1530 pairs, 1518 s
+  1400/1530 pairs, 1545 s
+  1530/1530 pairs, 1564 s
+  done in 1569 s wall
+noise5: 63 turns, seed 16: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1401 s
+  400/1530 pairs, 1434 s
+  600/1530 pairs, 1451 s
+  800/1530 pairs, 1475 s
+  1000/1530 pairs, 1498 s
+  1200/1530 pairs, 1515 s
+  1400/1530 pairs, 1542 s
+  1530/1530 pairs, 1561 s
+  done in 1566 s wall
+noise5: 63 turns, seed 18: 5 variants, 1530 of 1530 pairs to play x 250 reps
+  200/1530 pairs, 1405 s
+  400/1530 pairs, 1438 s
+  600/1530 pairs, 1454 s
+  800/1530 pairs, 1478 s
+  1000/1530 pairs, 1501 s
+  1200/1530 pairs, 1518 s
+  1400/1530 pairs, 1545 s
+  1530/1530 pairs, 1565 s
+  done in 1570 s wall
+  noise5 63t gpt5-m2-dddd-1           rank   91.4 ->   94.7  points/turn -0.0079 (better in 0, worse in 7 of 7)
+  noise5 63t opus-m2-no-apology       rank   42.9 ->  194.7  points/turn -0.1573 (better in 0, worse in 7 of 7)
+  noise5 63t opus-m2-no-dc-cd         rank   42.9 ->   78.0  points/turn -0.0338 (better in 0, worse in 7 of 7)
+  noise5 63t opus-m2-no-both          rank   42.9 ->  196.6  points/turn -0.1649 (better in 0, worse in 7 of 7)
+  noise5 63t sonnet-xhigh-m1-no-dd    rank  170.4 ->  175.9  points/turn -0.0063 (better in 0, worse in 7 of 7)
+Tue Dec 01 11:57 AM EST END rc=0 noise5 --ablations all
+Tue Dec 01 11:57 AM EST START standard --turns 308 --seeds 0 1 2 3 4 5 6 7 8 9 --ablations sonnet-xhigh-m1-no-dd
+standard: 308 turns, seed 0: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1360 s
+  306/306 pairs, 1467 s
+  done in 1468 s wall
+standard: 308 turns, seed 1: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1365 s
+  306/306 pairs, 1471 s
+  done in 1473 s wall
+standard: 308 turns, seed 2: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1362 s
+  306/306 pairs, 1464 s
+  done in 1466 s wall
+standard: 308 turns, seed 3: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1362 s
+  306/306 pairs, 1470 s
+  done in 1471 s wall
+standard: 308 turns, seed 4: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1362 s
+  306/306 pairs, 1465 s
+  done in 1466 s wall
+standard: 308 turns, seed 5: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1360 s
+  306/306 pairs, 1466 s
+  done in 1467 s wall
+standard: 308 turns, seed 6: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1363 s
+  306/306 pairs, 1467 s
+  done in 1468 s wall
+standard: 308 turns, seed 7: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1377 s
+  306/306 pairs, 1487 s
+  done in 1489 s wall
+standard: 308 turns, seed 8: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1364 s
+  306/306 pairs, 1470 s
+  done in 1471 s wall
+standard: 308 turns, seed 9: 1 variants, 306 of 306 pairs to play x 250 reps
+  200/306 pairs, 1362 s
+  306/306 pairs, 1468 s
+  done in 1469 s wall
+  standard 63t gpt5-m2-dddd-1           rank   22.8 ->   28.4  points/turn -0.0126 (better in 0, worse in 20 of 20)
+  standard 63t opus-m2-no-apology       rank   67.6 ->   59.0  points/turn +0.0098 (better in 20, worse in 0 of 20)
+  standard 63t opus-m2-no-dc-cd         rank   67.6 ->   85.4  points/turn -0.0283 (better in 0, worse in 20 of 20)
+  standard 63t opus-m2-no-both          rank   67.6 ->   59.0  points/turn +0.0098 (better in 20, worse in 0 of 20)
+  standard 63t sonnet-xhigh-m1-no-dd    rank   44.6 ->   62.2  points/turn -0.0161 (better in 0, worse in 20 of 20)
+  standard 308t sonnet-xhigh-m1-no-dd    rank   53.1 ->   99.2  points/turn -0.0481 (better in 0, worse in 10 of 10)
+Tue Dec 01 04:03 PM EST END rc=0 standard --turns 308 --seeds 0 1 2 3 4 5 6 7 8 9 --ablations sonnet-xhigh-m1-no-dd
+Tue Dec 01 04:03 PM EST ALL DONE
