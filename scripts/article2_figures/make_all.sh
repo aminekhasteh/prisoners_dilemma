@@ -22,7 +22,7 @@ $PY llm_rank_lines.py data/part1/ranks_by_setting.csv length "$OUT/llm_rank_by_l
 $PY llm_m1_vs_m2.py data/part1/m2_ranks.csv "$OUT/llm_m1_vs_m2.png"
 # the same lines with Pal et al.'s memory-2 strategies in front (282-player field)
 $PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv noise "$OUT/llm_rank_noise_m2.png" --m2
-$PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv length "$OUT/llm_rank_by_length_m2.png" --m2
+$PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv length "$OUT/llm_rank_by_length_m2.png" --m2 --grudger
 # New models: needs data/new_ranks.csv (prep_new.py RESULTS_DIR data)
 if [ -f data/new_ranks.csv ]; then
   $PY llm_new_rank.py data/new_ranks.csv "$OUT/llm_new_rank.png"
