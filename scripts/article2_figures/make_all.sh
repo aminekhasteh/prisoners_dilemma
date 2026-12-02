@@ -35,3 +35,5 @@ if [ -f data/new_ranks.csv ]; then
 fi
 # SSE of every chatbot strategy next to classic ones (needs data/sse_llm.csv and data/sse_field.csv from prep_sse.py)
 if [ -f data/sse_llm.csv ]; then $PY llm_sse.py data/sse_llm.csv data/sse_field.csv "$OUT/llm_sse.png"; fi
+# Part 1: the replication check (the paper's Llama and Gemini next to ours, with the paper's wording)
+$PY llm_replication.py ../article2_llm_field/pal2026_memory1_treatments.csv ../article2_llm_field/new_llm_memory1_by_wording.csv "$OUT/llm_replication.png"
