@@ -25,7 +25,7 @@ ax.scatter(field.mean_rank, field.mean_score, s=16, color=FIELD, lw=0, zorder=2)
 # label positions in data units (rank, score), placed by hand in the empty space around the curve: Llama, Claude and
 # Tit for Tat above it, so that no label or leader line touches the zoom box and its two connector lines. The third
 # value is where the leader line meets the label (0.5, 0.5 = its centre; 0, 0.5 = the middle of its left edge).
-POS = {"LLM: GPT-4o": (40, 2.50, (0.5, 0.5)), "LLM: Llama 3.3 70B": (110, 2.735, (0, 0.5)),
+POS = {"LLM: GPT-4o": (20, 2.55, (0.5, 0.5)), "LLM: Llama 3.3 70B": (110, 2.735, (0, 0.5)),
        "LLM: Claude Sonnet 4": (164, 2.682, (0, 0.5))}
 PAIR = ("LLM: GPT-5", "LLM: Gemini 2.5 Pro")   # 149th and 150th: drawn apart in the zoom
 for name, (short, classic, col) in LLMS.items():
@@ -42,7 +42,7 @@ ax.annotate(f"Tit for Tat\n{nth(t.mean_rank)}", (t.mean_rank, t.mean_score), xyt
             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=9))
 # the classic strategy each chatbot plays like (style.PLAYS_LIKE), ringed like Tit for Tat but dotted; WSLS (GPT-5's
 # and Gemini's) is named in the zoom. Claude Sonnet 4's Forgiver has no player in the field.
-for name, lab, xy, ha in (("k34r", "Grudger (GPT-4o's classic)", (3, 2.585), "left"), ("GTFT: 0.33", "GTFT (Llama's classic)", (101, 2.56), "center")):
+for name, lab, xy, ha in (("k34r", "Grudger (GPT-4o's classic)", (3, 2.465), "left"), ("GTFT: 0.33", "GTFT (Llama's classic)", (100, 2.56), "center")):
     c = f[f.Name == name].iloc[0]
     ax.scatter([c.mean_rank], [c.mean_score], s=230, facecolor="none", edgecolor=INK2, lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=5)
     ax.annotate(f"{lab}, {nth(c.mean_rank)}", (c.mean_rank, c.mean_score), xytext=xy, textcoords="data", ha=ha,
