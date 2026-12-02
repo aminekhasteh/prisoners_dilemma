@@ -18,7 +18,7 @@ llm = pd.read_csv(sys.argv[1]); field = pd.read_csv(sys.argv[2]); out = sys.argv
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N, XMAX = 307, 1.6
 
-CLASSICS = [("EvolvedLookerUp2_2_2", "Evolved Lookup table (winner)"), ("DBS", "DBS"), ("k92r", "Tit for Tat"),
+CLASSICS = [("EvolvedLookerUp2_2_2", "Evolved Lookup table (winner)"), ("DBS", "DBS"), ("k92r", "Tit for Tat"), ("k34r", "Grudger (GRIM)"),
             ("GTFT", "Generous Tit for Tat"), ("Forgiver", "Forgiver (library version)"),
             ("Two Tits For Tat", "Two Tits for Tat"), ("Win-Stay Lose-Shift", "Win-Stay Lose-Shift"),
             ("Cooperator", "Always Cooperate"), ("Suspicious Tit For Tat", "Suspicious Tit for Tat"),

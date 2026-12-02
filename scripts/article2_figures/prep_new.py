@@ -10,6 +10,7 @@ length weighted equally, as in prep_m2.py); n1 / n5 = 63 turns at 1% / 5% noise.
 import sys
 from pathlib import Path
 import pandas as pd
+from style import CLASSIC_NAMES   # Tit for Tat and the classics the chatbots play like
 
 RES, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 std = RES / "standard_per_tournament.csv"
@@ -22,7 +23,7 @@ for f, key in (("noise1_per_tournament.csv", "n1"), ("noise5_per_tournament.csv"
 rows = []
 for key, d in parts:
     n = int(d.groupby("seed").Name.count().max())
-    d = d[(d.llm == 1) | (d.Name == "k92r")].copy()
+    d = d[(d.llm == 1) | d.Name.isin(CLASSIC_NAMES)].copy()
     d["model"] = d.Name.str.replace(r"^LLM(-m\d)?: ", "", regex=True)
     d["memory"] = d.Name.str.extract(r"^LLM-m(\d):", expand=False).fillna(1).astype(int)
     g = (d.groupby(["Name", "model", "memory"], dropna=False)
