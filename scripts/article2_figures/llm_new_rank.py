@@ -1,6 +1,7 @@
 """The newer models' rank among all players, next to the Pal et al. models and Tit for Tat (dashed grey line).
 One row per model, grouped by maker; a bar joins its memory-1 rank (filled diamond), memory-2 rank (hollow diamond)
-and memory-3 rank (hollow diamond with a dot), where the model has them. Two numbers per row, above their diamonds:
+and memory-3 rank (hollow diamond with a dot), where the model has them; where a hollow diamond less than five
+places away would hide the filled one, it is drawn small on top. Two numbers per row, above their diamonds:
 the best and the worst rank of the model's versions (bold when that is a memory-2 or memory-3 strategy); numbers that
 would collide are nudged apart. The dotted ring in a row's colour is the known strategy the model's memory-1 answers
 play like (style.PLAYS_LIKE; none where no single strategy in the field matches).
@@ -30,6 +31,7 @@ ROWS = [("ANTHROPIC", "Claude Sonnet 4", False), ("ANTHROPIC", "Claude Opus 5.5"
         ("GOOGLE AND META", "Llama 3.3 70B", False), ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", True)]
 HALO = [withStroke(linewidth=2.8, foreground="white")]   # keeps a number readable where a line runs behind it
 N = int(r.players.max())
+TIE = 5      # ranks: closer than this, a hollow diamond covers the filled one, so a small one is drawn on top
 APART = 30   # ranks: two numbers closer than this are nudged apart, so they never overlap
 
 # y positions with a gap before each group
@@ -84,9 +86,11 @@ for i, (ax, (key, head)) in enumerate(zip(axes.ravel(), SETTINGS)):
             ax.plot([min(pts), max(pts)], [yy, yy], color=col, alpha=0.45, lw=2.4, zorder=2, solid_capstyle="round")
         for k, x in v.items():
             diamonds(ax, [x], [yy], col, memory=k, s=70, zorder=4 + k)
+        if 1 in v and any(abs(v[1] - v[k]) < TIE for k in (2, 3) if k in v):
+            ax.scatter([v[1]], [yy], s=16, marker="D", color=col, lw=0, zorder=9)
         # the best and the worst of the model's versions, each above its diamond
         lo, hi = min(pts), max(pts)
-        xl, xh = number_spots(lo, hi, APART, 3, N - 7)
+        xl, xh = number_spots(lo, hi, APART, 3, N - 7) if len(pts) > 1 else (lo, hi)
         for val, x in ((lo, xl), (hi, xh)) if len(pts) > 1 else ((lo, xl),):
             mem = min(k for k, q in v.items() if q == val)
             ax.annotate(rank_text(val), (x, yy), xytext=(0, 8), textcoords="offset points", ha="center", va="bottom",
