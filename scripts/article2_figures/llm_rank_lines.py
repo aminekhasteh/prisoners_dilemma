@@ -6,13 +6,14 @@ Lengths are spaced evenly (they are the five fixed lengths of Axelrod's second t
 If a setting has fewer tournaments than planned, the x label says so.
 With --m2 it draws the memory-2 players ("LLM-m2: ...") as the main lines,
 with hollow diamonds, and the memory-1 players as thin faded lines behind them for reference.
-Every chart also draws, as thin dotted dark lines, the classic strategy each chatbot plays like (style.PLAYS_LIKE):
-GTFT for Llama, Grudger (GRIM, James W Friedman's 1980 entry) for GPT-4o, WSLS for GPT-5 and Gemini, each once.
+Every chart also draws, as a dotted line in its chatbot's colour, the classic strategy each chatbot plays like (style.PLAYS_LIKE):
+GTFT for Llama, Grudger (GRIM, James W Friedman's 1980 entry) for GPT-4o, WSLS for GPT-5 and Gemini
+(its dots take turns between their two colours), each once.
 Claude Sonnet 4 plays Forgiver, which has no player in the field. Tit for Tat stays the main (dashed) reference.
 Usage: python3 llm_rank_lines.py data/ranks_by_setting.csv noise|length out.png [--m2] [--theme=plain] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles, classic_of, CLASSIC_PLAYER, CLASSIC_STYLE
+from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles, classic_of, CLASSIC_PLAYER, color_of, dotted_line, swatch
 
 r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -50,12 +51,13 @@ if M2:
     title = {"noise": "With noise, the lead of the memory-2 strategies shrinks",
              "length": "With two rounds of memory, GPT-5 and Claude lead at every length"}[mode]
     sub = sub.replace("One line per chatbot strategy.", "Bold lines: memory-2 strategies (hollow diamonds); faded: memory-1.")
+PAIRS = {c: [color_of(n) for n in LLMS if classic_of(n) == c] for c in CLASSICS}
 who = {c: [LLMS[n][0].replace(" 3.3 70B", "").replace(" 2.5 Pro", "") for n in LLMS if classic_of(n) == c] for c in CLASSICS}
-sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat.\nDotted dark = the classic each chatbot plays like (chatbots in brackets); "
+sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat.\nDotted, same colour = the classic each chatbot plays like (chatbots in brackets); "
                   "Claude's Forgiver has no match.")
 setup()
 fig, ax = plt.subplots(figsize=(10.8, 6.6))
-fig.subplots_adjust(left=0.09, right=0.76, bottom=0.12, top=0.83 - 0.035 * sub.count("\n") + 0.035)   # room for a third subtitle line
+fig.subplots_adjust(left=0.09, right=0.725, bottom=0.12, top=0.83 - 0.035 * sub.count("\n") + 0.035)   # room for a third subtitle line
 xs = list(range(len(keys)))
 series = {}
 m2 = lambda n: n.replace("LLM: ", "LLM-m2: ")
@@ -67,7 +69,7 @@ ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ti
 
 ax.plot(xs, series[TFT], color=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
 for c in CLASSICS:   # on top: Grudger sits right on GPT-4o's line
-    ax.plot(xs, series[c], zorder=5, **CLASSIC_STYLE)
+    dotted_line(ax, xs, series[c], PAIRS[c], zorder=5)
 for name, (short, _, col) in LLMS.items():
     if M2:   # memory-1 faded behind, memory-2 in front with hollow diamonds
         ax.plot(xs, series[name], color=col, lw=1.4, alpha=0.35, zorder=2, solid_capstyle="round")
@@ -96,13 +98,21 @@ def spread(vals):
     return placed
 
 
+PX = (xs[-1] + 0.47) / (10.8 * (0.725 - 0.09))   # x units per inch; the two x margins set below add up to 0.47
+X0 = xs[-1] + max(0.24 * PX, 0.12 + 0.1 * PX)   # clear of the panel border
+X_SW = (X0, X0 + 0.38 * PX); X_TXT = X0 + 0.46 * PX   # line sample, then the label
 ends = sorted([(series[LAB[n]][-1], n) for n in list(LLMS) + REFS])
 for (y, n), y_lab in zip(ends, spread([e[0] for e in ends])):
     short = REFNAME[n] if n in REFNAME else LLMS[n][0]
-    ax.annotate(f"{short}, {rk(y)}", (xs[-1], y), xytext=(xs[-1] + 0.18, y_lab), textcoords="data",
+    ax.annotate(f"{short}, {rk(y)}", (xs[-1], y), xytext=(X_TXT, y_lab), textcoords="data",
                 ha="left", va="center", fontsize=11, color=INK2 if n in REFNAME else INK,
                 fontweight="normal" if n in REFNAME else "bold", annotation_clip=False,
-                arrowprops=dict(arrowstyle="-", color=LINE, lw=0.8, shrinkA=0, shrinkB=6) if abs(y_lab - y) > 2 else None)
+                )
+    if abs(y_lab - y) > 2:
+        ax.annotate("", (xs[-1], y), xytext=(X_SW[0], y_lab), annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color=LINE, lw=0.8, shrinkA=0, shrinkB=6))
+    kind = "dashed" if n == TFT else "dotted" if n in PAIRS else "solid"
+    swatch(ax, *X_SW, y_lab, kind, [MUTED] if n == TFT else PAIRS.get(n) or [LLMS[n][2]])
 # start values, small and muted, so the first column can be read without the table
 starts = sorted([(series[LAB[n]][0], n) for n in LLMS])
 for (y, n), y_lab in zip(starts, spread([s_[0] for s_ in starts])):
