@@ -108,3 +108,14 @@ def effort_note(models, width=150, pal=False):
     if pal:
         text += " Pal et al.'s rows: the paper's settings (temperature 0, except GPT-5 at reasoning effort high; their Table S1)."
     return "\n".join(textwrap.wrap(text, width))
+
+
+def theme_minimal(ax):
+    """ggplot2's theme_minimal: no panel border, axis lines or tick marks; major and minor gridlines in grey92
+    (minor ones half as wide); axis text in grey30."""
+    from matplotlib.ticker import AutoMinorLocator
+    for s in ax.spines.values(): s.set_visible(False)
+    ax.xaxis.set_minor_locator(AutoMinorLocator(2)); ax.yaxis.set_minor_locator(AutoMinorLocator(2))
+    ax.grid(which="major", color="#ebebeb", lw=1.0); ax.grid(which="minor", color="#ebebeb", lw=0.5)
+    ax.set_axisbelow(True)
+    ax.tick_params(which="both", length=0, colors="#4d4d4d", labelsize=11)
