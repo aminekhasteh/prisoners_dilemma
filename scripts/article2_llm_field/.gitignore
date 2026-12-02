@@ -4,3 +4,5 @@ __pycache__/
 results_m2/pairs/
 results_clean/pairs/
 results_si/pairs/
+results_variants/pairs/
+results_variants_c3/pairs/
