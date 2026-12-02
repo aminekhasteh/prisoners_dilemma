@@ -5,7 +5,7 @@ Tit for Tat (k92r) gets an ink ring.
 Usage: python3 llm_rank_63.py data/field_63.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, FIELD, LLMS, TFT, axes_style, titles
+from style import setup, plt, INK, INK2, MUTED, FIELD, LLMS, TFT, axes_style, theme_minimal, titles
 
 f = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -62,13 +62,13 @@ ins.annotate(f"Win-Stay Lose-Shift, {nth(w.mean_rank)}", (w.mean_rank, w.mean_sc
              arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=3, shrinkB=5))
 ins.set_xlim(X0, X1); ins.set_ylim(Y0, Y1)
 ins.set_xticks([142, 146, 150, 154]); ins.set_yticks([2.54, 2.56, 2.58])
-axes_style(ins); ins.grid(False); ins.tick_params(labelsize=9.5)
+theme_minimal(ins); ins.tick_params(labelsize=9.5)
 for s_ in ins.spines.values(): s_.set_visible(True); s_.set_color(MUTED)
 ax.indicate_inset_zoom(ins, edgecolor=MUTED, alpha=0.8, lw=0.8)
 ax.set_xticks([1, 50, 100, 150, 200, 250, 277])
 ax.set_xlabel("Mean rank out of 277 (1 = best)", fontsize=12, color=INK2)
 ax.set_ylabel("Mean score per turn", fontsize=12, color=INK2)
-axes_style(ax)
+theme_minimal(ax)   # Amin asked for ggplot2's theme_minimal look on this chart
 titles(fig, 0.09, 0.925, "In short games, the grudge-holder is the best chatbot",
        "63-turn games, no noise: each point is one of 277 players, averaged over 20 tournaments.\n"
        "Grey = Knight et al.'s 272 strategies, diamonds = the five chatbot strategies.")
