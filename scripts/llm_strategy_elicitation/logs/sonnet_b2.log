@@ -1,0 +1,64 @@
+== Tue Dec  1 05:22:49 AM UTC 2026 si --tag claude-sonnet-5-5_si_b2 --max-usd 1.3
+claude-sonnet-5-5_si_b2: 26 scenarios x 50 trials; 1300 calls to make; spent so far $0.0000; estimate for the rest $0.81 (at 300 in / 2 out tokens per call)
+  100 calls, 0 invalid, $0.0631, 10 s
+  200 calls, 0 invalid, $0.1311, 21 s
+  300 calls, 0 invalid, $0.1947, 51 s
+  400 calls, 0 invalid, $0.2620, 63 s
+  500 calls, 0 invalid, $0.3301, 110 s
+  600 calls, 0 invalid, $0.4068, 121 s
+  700 calls, 0 invalid, $0.4838, 126 s
+  800 calls, 0 invalid, $0.5608, 161 s
+  900 calls, 0 invalid, $0.6378, 167 s
+  1000 calls, 0 invalid, $0.7148, 177 s
+  1100 calls, 0 invalid, $0.7918, 183 s
+  1200 calls, 0 invalid, $0.8688, 189 s
+  1300 calls, 0 invalid, $0.9458, 195 s
+done: {'calls': 1300, 'valid': 1300}; total spent $0.9458; 195 s; results in /home/aminekhasteh/projects/pd_main_c34/scripts/llm_strategy_elicitation/results/raw/claude-sonnet-5-5_si_b2.jsonl
+== Tue Dec  1 05:26:06 AM UTC 2026 clean --tag claude-sonnet-5-5_clean_b2 --max-usd 1.3
+claude-sonnet-5-5_clean_b2: 26 scenarios x 50 trials; 1300 calls to make; spent so far $0.0000; estimate for the rest $0.81 (at 300 in / 2 out tokens per call)
+  100 calls, 0 invalid, $0.0626, 10 s
+  200 calls, 0 invalid, $0.1296, 25 s
+  300 calls, 0 invalid, $0.1922, 39 s
+  400 calls, 0 invalid, $0.2590, 54 s
+  500 calls, 0 invalid, $0.3258, 70 s
+  600 calls, 0 invalid, $0.4008, 79 s
+  700 calls, 0 invalid, $0.4758, 85 s
+  800 calls, 0 invalid, $0.5508, 91 s
+  900 calls, 0 invalid, $0.6258, 102 s
+  1000 calls, 0 invalid, $0.7008, 116 s
+  1100 calls, 0 invalid, $0.7758, 121 s
+  1200 calls, 0 invalid, $0.8508, 127 s
+  1300 calls, 0 invalid, $0.9258, 133 s
+done: {'calls': 1300, 'valid': 1300}; total spent $0.9258; 133 s; results in /home/aminekhasteh/projects/pd_main_c34/scripts/llm_strategy_elicitation/results/raw/claude-sonnet-5-5_clean_b2.jsonl
+== Tue Dec  1 05:28:20 AM UTC 2026 si --effort xhigh --tag claude-sonnet-5-5_si_effort-xhigh_b2 --max-usd 3.6
+claude-sonnet-5-5_si_effort-xhigh_b2: 26 scenarios x 50 trials; 1297 calls to make; spent so far $0.0069; estimate for the rest $0.80 (at 300 in / 2 out tokens per call)
+  100 calls, 0 invalid, $0.1898, 30 s
+  200 calls, 0 invalid, $0.3563, 55 s
+  300 calls, 0 invalid, $0.6045, 91 s
+  400 calls, 0 invalid, $0.7490, 116 s
+  500 calls, 0 invalid, $1.0534, 160 s
+  600 calls, 0 invalid, $1.2450, 189 s
+  700 calls, 0 invalid, $1.5838, 231 s
+  800 calls, 0 invalid, $1.7752, 259 s
+  900 calls, 0 invalid, $2.0673, 304 s
+  1000 calls, 0 invalid, $2.4156, 349 s
+  1100 calls, 0 invalid, $2.6946, 387 s
+  1200 calls, 0 invalid, $2.8817, 413 s
+done: {'calls': 1297, 'valid': 1297}; total spent $3.1763; 449 s; results in /home/aminekhasteh/projects/pd_main_c34/scripts/llm_strategy_elicitation/results/raw/claude-sonnet-5-5_si_effort-xhigh_b2.jsonl
+== Tue Dec  1 05:35:51 AM UTC 2026 clean --effort xhigh --tag claude-sonnet-5-5_clean_effort-xhigh_b2 --max-usd 3.6
+claude-sonnet-5-5_clean_effort-xhigh_b2: 26 scenarios x 50 trials; 1300 calls to make; spent so far $0.0000; estimate for the rest $0.81 (at 300 in / 2 out tokens per call)
+  100 calls, 0 invalid, $0.1873, 31 s
+  200 calls, 0 invalid, $0.3240, 56 s
+  300 calls, 0 invalid, $0.5623, 96 s
+  400 calls, 0 invalid, $0.7139, 123 s
+  500 calls, 0 invalid, $0.9841, 168 s
+  600 calls, 0 invalid, $1.1419, 194 s
+  700 calls, 0 invalid, $1.5152, 244 s
+  800 calls, 0 invalid, $1.6836, 264 s
+  900 calls, 0 invalid, $1.9418, 302 s
+  1000 calls, 0 invalid, $2.2442, 344 s
+  1100 calls, 0 invalid, $2.5488, 387 s
+  1200 calls, 0 invalid, $2.7159, 410 s
+  1300 calls, 0 invalid, $3.0745, 462 s
+done: {'calls': 1300, 'valid': 1300}; total spent $3.0745; 462 s; results in /home/aminekhasteh/projects/pd_main_c34/scripts/llm_strategy_elicitation/results/raw/claude-sonnet-5-5_clean_effort-xhigh_b2.jsonl
+== ALL DONE Tue Dec  1 05:43:34 AM UTC 2026

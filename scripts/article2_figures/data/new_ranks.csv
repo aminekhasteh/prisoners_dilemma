@@ -1,4 +1,6 @@
 setting,Name,model,memory,source,mean_rank,tournaments,players
+s63,Defector,Defector,1,,293.8500,20,307
+s63,GTFT: 0.33,GTFT: 0.33,1,,87.6000,20,307
 s63,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,72.3500,20,307
 s63,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,67.6000,20,307
 s63,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,29.9500,20,307
@@ -34,7 +36,11 @@ s63,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,171.9500,20,307
 s63,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,127.1500,20,307
 s63,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,92.3000,20,307
 s63,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,170.0000,20,307
+s63,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,164.6000,20,307
+s63,k34r,k34r,1,,62.8500,20,307
 s63,k92r,k92r,1,,80.2000,20,307
+s77,Defector,Defector,1,,294.0500,20,307
+s77,GTFT: 0.33,GTFT: 0.33,1,,85.0000,20,307
 s77,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,78.0000,20,307
 s77,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,61.4000,20,307
 s77,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,27.7000,20,307
@@ -70,7 +76,11 @@ s77,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,171.0000,20,307
 s77,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,122.9000,20,307
 s77,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,88.7000,20,307
 s77,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,168.0000,20,307
+s77,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,164.5000,20,307
+s77,k34r,k34r,1,,69.3500,20,307
 s77,k92r,k92r,1,,79.6000,20,307
+s151,Defector,Defector,1,,294.7500,20,307
+s151,GTFT: 0.33,GTFT: 0.33,1,,64.0000,20,307
 s151,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,97.1500,20,307
 s151,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,46.8500,20,307
 s151,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,23.0000,20,307
@@ -106,7 +116,11 @@ s151,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,168.0000,20,307
 s151,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,107.0500,20,307
 s151,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,68.8500,20,307
 s151,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,166.0500,20,307
+s151,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,163.4500,20,307
+s151,k34r,k34r,1,,89.1500,20,307
 s151,k92r,k92r,1,,70.7500,20,307
+s156,Defector,Defector,1,,294.7500,20,307
+s156,GTFT: 0.33,GTFT: 0.33,1,,63.2500,20,307
 s156,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,97.7500,20,307
 s156,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,44.6500,20,307
 s156,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,23.0000,20,307
@@ -142,7 +156,11 @@ s156,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,168.0000,20,307
 s156,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,106.6000,20,307
 s156,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,68.0000,20,307
 s156,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,166.1000,20,307
+s156,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,163.5500,20,307
+s156,k34r,k34r,1,,90.6000,20,307
 s156,k92r,k92r,1,,69.2000,20,307
+s308,Defector,Defector,1,,294.2500,20,307
+s308,GTFT: 0.33,GTFT: 0.33,1,,48.0000,20,307
 s308,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,107.4500,20,307
 s308,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,38.7000,20,307
 s308,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,19.2000,20,307
@@ -178,7 +196,11 @@ s308,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,168.0000,20,307
 s308,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,102.8000,20,307
 s308,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,52.1500,20,307
 s308,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,161.8000,20,307
+s308,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,161.0000,20,307
+s308,k34r,k34r,1,,98.9000,20,307
 s308,k92r,k92r,1,,60.3000,20,307
+n1,Defector,Defector,1,,291.3077,13,307
+n1,GTFT: 0.33,GTFT: 0.33,1,,57.6154,13,307
 n1,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,133.6923,13,307
 n1,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,42.3846,13,307
 n1,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,50.0000,13,307
@@ -214,7 +236,11 @@ n1,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,176.3077,13,307
 n1,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,141.0000,13,307
 n1,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,70.4615,13,307
 n1,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,174.1538,13,307
+n1,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,179.6923,13,307
+n1,k34r,k34r,1,,117.0769,13,307
 n1,k92r,k92r,1,,77.2308,13,307
+n5,Defector,Defector,1,,267.2857,7,307
+n5,GTFT: 0.33,GTFT: 0.33,1,,72.1429,7,307
 n5,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,164.0000,7,307
 n5,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,42.8571,7,307
 n5,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,103.2857,7,307
@@ -250,7 +276,11 @@ n5,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,205.4286,7,307
 n5,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,149.4286,7,307
 n5,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,83.8571,7,307
 n5,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,206.2857,7,307
+n5,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,226.7143,7,307
+n5,k34r,k34r,1,,113.8571,7,307
 n5,k92r,k92r,1,,69.2857,7,307
+slen,Defector,Defector,1,,294.3300,100,307
+slen,GTFT: 0.33,GTFT: 0.33,1,,69.5700,100,307
 slen,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,90.5400,100,307
 slen,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,51.8400,100,307
 slen,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,24.5700,100,307
@@ -286,4 +316,6 @@ slen,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,169.3900,100,307
 slen,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,113.3000,100,307
 slen,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,74.0000,100,307
 slen,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,166.3900,100,307
+slen,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,163.4200,100,307
+slen,k34r,k34r,1,,82.1700,100,307
 slen,k92r,k92r,1,,72.0100,100,307

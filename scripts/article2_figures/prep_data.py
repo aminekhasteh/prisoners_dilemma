@@ -14,7 +14,8 @@ import pandas as pd
 RES, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 SUF = sys.argv[3] if len(sys.argv) > 3 else ""
 d = pd.concat([pd.read_csv(RES / f"{c}_per_tournament.csv") for c in ("standard", "noise1", "noise5")])
-keep = d[(d.llm == 1) | (d.Name == "k92r")]
+from style import CLASSIC_NAMES   # Tit for Tat (k92r), Grudger (k34r, Friedman 1980), GTFT, WSLS, Always Defect
+keep = d[(d.llm == 1) | d.Name.isin(CLASSIC_NAMES)]
 r = (keep.groupby(["condition", "noise", "turns", "Name"])
      .agg(mean_rank=("rank", "mean"), min_rank=("rank", "min"), max_rank=("rank", "max"),
           tournaments=("seed", "nunique"), cooperation_rate=("cooperation_rate", "mean")).reset_index())

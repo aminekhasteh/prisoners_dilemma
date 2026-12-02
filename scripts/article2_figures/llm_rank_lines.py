@@ -6,10 +6,13 @@ Lengths are spaced evenly (they are the five fixed lengths of Axelrod's second t
 If a setting has fewer tournaments than planned, the x label says so.
 With --m2 it draws the memory-2 players ("LLM-m2: ...") as the main lines,
 with hollow diamonds, and the memory-1 players as thin faded lines behind them for reference.
-Usage: python3 llm_rank_lines.py data/ranks_by_setting.csv noise|length out.png [--m2] [--dpi=200]"""
+Every chart also draws, as thin dotted dark lines, the classic strategy each chatbot plays like (style.PLAYS_LIKE):
+GTFT for Llama, Grudger (GRIM, James W Friedman's 1980 entry) for GPT-4o, WSLS for GPT-5 and Gemini, each once.
+Claude Sonnet 4 plays Forgiver, which has no player in the field. Tit for Tat stays the main (dashed) reference.
+Usage: python3 llm_rank_lines.py data/ranks_by_setting.csv noise|length out.png [--m2] [--theme=plain] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles, classic_of, CLASSIC_PLAYER, CLASSIC_STYLE
 
 r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -36,22 +39,35 @@ else:
     sub = (f"Mean rank out of {N} (1 = best) over 20 tournaments at each of the five game lengths, no noise.\n"
            "One line per chatbot strategy. Dashed grey = Tit for Tat.")
 
+# the classics the five chatbots play like, each drawn once (Forgiver has no player in the field)
+CLASSICS = []
+for n in LLMS:
+    c = classic_of(n)
+    if c and c != TFT and c not in CLASSICS:
+        CLASSICS.append(c)
+PLAYER_LABEL = {p: lab for lab, p in CLASSIC_PLAYER.items()}
 if M2:
     title = {"noise": "With noise, the lead of the memory-2 strategies shrinks",
              "length": "With two rounds of memory, GPT-5 and Claude lead at every length"}[mode]
     sub = sub.replace("One line per chatbot strategy.", "Bold lines: memory-2 strategies (hollow diamonds); faded: memory-1.")
+who = {c: [LLMS[n][0].replace(" 3.3 70B", "").replace(" 2.5 Pro", "") for n in LLMS if classic_of(n) == c] for c in CLASSICS}
+sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat.\nDotted dark = the classic each chatbot plays like (chatbots in brackets); "
+                  "Claude's Forgiver has no match.")
 setup()
 fig, ax = plt.subplots(figsize=(10.8, 6.6))
-fig.subplots_adjust(left=0.09, right=0.76, bottom=0.12, top=0.83)
+fig.subplots_adjust(left=0.09, right=0.76, bottom=0.12, top=0.83 - 0.035 * sub.count("\n") + 0.035)   # room for a third subtitle line
 xs = list(range(len(keys)))
 series = {}
 m2 = lambda n: n.replace("LLM: ", "LLM-m2: ")
-for name in list(LLMS) + [TFT] + ([m2(n) for n in LLMS] if M2 else []):
+REFS = [TFT] + CLASSICS
+for name in list(LLMS) + REFS + ([m2(n) for n in LLMS] if M2 else []):
     series[name] = [float(sel(*k).set_index("Name").loc[name, "mean_rank"]) for k in keys]
 counts = [int(sel(*k).tournaments.max()) for k in keys]
 ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ticks, counts, planned)]
 
 ax.plot(xs, series[TFT], color=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
+for c in CLASSICS:   # on top: Grudger sits right on GPT-4o's line
+    ax.plot(xs, series[c], zorder=5, **CLASSIC_STYLE)
 for name, (short, _, col) in LLMS.items():
     if M2:   # memory-1 faded behind, memory-2 in front with hollow diamonds
         ax.plot(xs, series[name], color=col, lw=1.4, alpha=0.35, zorder=2, solid_capstyle="round")
@@ -61,7 +77,8 @@ for name, (short, _, col) in LLMS.items():
     else:
         ax.plot(xs, series[name], color=col, lw=2.2, zorder=3, solid_capstyle="round")
         ax.scatter(xs, series[name], s=90, marker="D", color=col, edgecolor="white", lw=1.4, zorder=4)
-LAB = {n: n for n in list(LLMS) + [TFT]} if not M2 else {**{n: m2(n) for n in LLMS}, TFT: TFT}
+LAB = {**({n: n for n in LLMS} if not M2 else {n: m2(n) for n in LLMS}), **{r: r for r in REFS}}
+REFNAME = {TFT: "Tit for Tat", **{c: "%s (%s)" % (PLAYER_LABEL[c].replace(" (GRIM)", ""), ", ".join(who[c])) for c in CLASSICS}}
 
 def rk(v):
     """Rank as a whole number, halves rounded up (100.5 -> 101), as in the article's tables."""
@@ -79,12 +96,12 @@ def spread(vals):
     return placed
 
 
-ends = sorted([(series[LAB[n]][-1], n) for n in list(LLMS) + [TFT]])
+ends = sorted([(series[LAB[n]][-1], n) for n in list(LLMS) + REFS])
 for (y, n), y_lab in zip(ends, spread([e[0] for e in ends])):
-    short = "Tit for Tat" if n == TFT else LLMS[n][0]
+    short = REFNAME[n] if n in REFNAME else LLMS[n][0]
     ax.annotate(f"{short}, {rk(y)}", (xs[-1], y), xytext=(xs[-1] + 0.18, y_lab), textcoords="data",
-                ha="left", va="center", fontsize=11, color=INK2 if n == TFT else INK,
-                fontweight="normal" if n == TFT else "bold", annotation_clip=False,
+                ha="left", va="center", fontsize=11, color=INK2 if n in REFNAME else INK,
+                fontweight="normal" if n in REFNAME else "bold", annotation_clip=False,
                 arrowprops=dict(arrowstyle="-", color=LINE, lw=0.8, shrinkA=0, shrinkB=6) if abs(y_lab - y) > 2 else None)
 # start values, small and muted, so the first column can be read without the table
 starts = sorted([(series[LAB[n]][0], n) for n in LLMS])
@@ -96,7 +113,10 @@ ax.set_ylim(lo, 1); ax.set_yticks([1, 50, 100, 150, 200] + ([250] if lo > 250 el
 ax.set_xlim(-0.35, xs[-1] + 0.12); ax.set_xticks(xs, ticks)
 ax.set_xlabel(xlabel, fontsize=12, color=INK2)
 ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
-axes_style(ax); ax.grid(axis="x", visible=False)
+if "--theme=plain" not in sys.argv:   # ggplot2 theme_bw: Amin's rule for all plots (2026-12-02)
+    theme_bw(ax, minor_x=False)
+else:
+    axes_style(ax); ax.grid(axis="x", visible=False)
 titles(fig, 0.09, 0.925, title, sub)
 fig.savefig(out, dpi=DPI)
 print("ok", out, counts)
