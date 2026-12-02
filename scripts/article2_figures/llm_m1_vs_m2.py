@@ -2,12 +2,12 @@
 diamond) and the last two rounds (hollow diamond); where the two ranks are less than five places apart, the filled
 diamond is drawn small inside the hollow one. One panel per setting found in data/m2_ranks.csv, in this order:
 63 turns; mean over the five lengths; 1% noise; 5% noise. The dashed line is Tit for Tat in the same field.
-Usage: python3 llm_m1_vs_m2.py data/m2_ranks.csv out.png [--dpi=200]"""
+Usage: python3 llm_m1_vs_m2.py data/m2_ranks.csv out.png [--theme=plain] [--dpi=200]"""
 import sys
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -52,8 +52,11 @@ for ax, (key, head) in zip(axes, SETTINGS):
     ax.set_ylim(len(MODELS) - 0.5, -1.0)
     head += " (%d tournaments)" % r[r.setting == key].tournaments.max()
     ax.set_title(head, fontsize=12, color=INK, fontweight="bold", loc="left", pad=8)
-    axes_style(ax); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
+    if "--theme=plain" not in sys.argv:   # ggplot2 theme_bw: Amin's rule for all plots (2026-12-02)
+        theme_bw(ax, minor_y=False)
+    else:
+        axes_style(ax); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible("--theme=plain" not in sys.argv)
 axes[0].set_yticks(range(len(MODELS)), [LLMS[m][0] for m in MODELS], fontsize=11.5, color=INK)
 for ax in axes[:n]:
     ax.tick_params(axis="y", labelleft=True, labelsize=11.5, labelcolor=INK) if ax.get_subplotspec().colspan.start == 0 else None

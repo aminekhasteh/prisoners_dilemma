@@ -121,12 +121,13 @@ def theme_minimal(ax):
     ax.tick_params(which="both", length=0, colors="#4d4d4d", labelsize=11)
 
 
-def theme_bw(ax):
+def theme_bw(ax, minor_x=True, minor_y=True):
     """ggplot2's theme_bw: white panel with a thin grey20 border all round, grey92 major and minor gridlines (minor
     ones half as wide), short grey20 tick marks, axis text in grey30."""
     from matplotlib.ticker import AutoMinorLocator
     for s in ax.spines.values(): s.set_visible(True); s.set_color("#333333"); s.set_linewidth(0.8)
-    ax.xaxis.set_minor_locator(AutoMinorLocator(2)); ax.yaxis.set_minor_locator(AutoMinorLocator(2))
+    if minor_x: ax.xaxis.set_minor_locator(AutoMinorLocator(2))     # a discrete axis has no minor gridlines in ggplot
+    if minor_y: ax.yaxis.set_minor_locator(AutoMinorLocator(2))
     ax.grid(which="major", color="#ebebeb", lw=1.0); ax.grid(which="minor", color="#ebebeb", lw=0.5)
     ax.set_axisbelow(True)
     ax.tick_params(which="major", length=4, width=0.8, color="#333333", labelcolor="#4d4d4d", labelsize=11)
