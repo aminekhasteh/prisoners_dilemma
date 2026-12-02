@@ -40,6 +40,14 @@ ax.scatter([t.mean_rank], [t.mean_score], s=130, facecolor="none", edgecolor=INK
 ax.annotate(f"Tit for Tat\n{nth(t.mean_rank)}", (t.mean_rank, t.mean_score), xytext=(74, 2.805), textcoords="data",
             ha="center", va="center", fontsize=10.5, color=INK2, linespacing=1.15,
             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=9))
+# the classic strategy each chatbot plays like (style.PLAYS_LIKE), ringed like Tit for Tat but dotted; WSLS (GPT-5's
+# and Gemini's) is named in the zoom. Claude Sonnet 4's Forgiver has no player in the field.
+for name, lab, xy, ha in (("k34r", "Grudger (GPT-4o's classic)", (3, 2.585), "left"), ("GTFT: 0.33", "GTFT (Llama's classic)", (101, 2.56), "center")):
+    c = f[f.Name == name].iloc[0]
+    ax.scatter([c.mean_rank], [c.mean_score], s=230, facecolor="none", edgecolor=INK2, lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=5)
+    ax.annotate(f"{lab}, {nth(c.mean_rank)}", (c.mean_rank, c.mean_score), xytext=xy, textcoords="data", ha=ha,
+                va="center", fontsize=10, color=INK2, style="italic",
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=10))
 top = f.iloc[0]
 ax.annotate(f"{top.Name}, 1st", (top.mean_rank, top.mean_score), xytext=(10, 4), textcoords="offset points",
             ha="left", va="center", fontsize=10.5, color=INK2)
@@ -57,8 +65,9 @@ for name, xy, ha in ((PAIR[0], (147.6, 2.566), "right"), (PAIR[1], (148.8, 2.541
                  va="center", fontsize=10.5, color=INK, fontweight="bold", linespacing=1.15,
                  arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=3, shrinkB=7))
 w = f[f.Name == "Win-Stay Lose-Shift"].iloc[0]
-ins.annotate(f"Win-Stay Lose-Shift, {nth(w.mean_rank)}", (w.mean_rank, w.mean_score), xytext=(147.0, 2.587), textcoords="data",
-             ha="left", va="center", fontsize=10, color=INK2,
+ins.scatter([w.mean_rank], [w.mean_score], s=200, facecolor="none", edgecolor=INK2, lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=5)
+ins.annotate(f"WSLS (GPT-5's and Gemini's classic), {nth(w.mean_rank)}", (w.mean_rank, w.mean_score), xytext=(142.2, 2.5875), textcoords="data",
+             ha="left", va="center", fontsize=9.5, color=INK2, style="italic",
              arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=3, shrinkB=5))
 ins.set_xlim(X0, X1); ins.set_ylim(Y0, Y1)
 ins.set_xticks([142, 146, 150, 154]); ins.set_yticks([2.54, 2.56, 2.58])
@@ -71,6 +80,6 @@ ax.set_ylabel("Mean score per turn", fontsize=12, color=INK2)
 theme_bw(ax)   # Amin asked for ggplot2's theme_bw look on this chart
 titles(fig, 0.09, 0.925, "In short games, the grudge-holder is the best chatbot",
        "63-turn games, no noise: each point is one of 277 players, averaged over 20 tournaments.\n"
-       "Grey = Knight et al.'s 272 strategies, diamonds = the five chatbot strategies.")
+       "Grey: Knight et al.'s 272 strategies. Diamonds: the five chatbots. Dotted rings: the classic each plays like.")
 fig.savefig(out, dpi=DPI)
 print("ok", out)

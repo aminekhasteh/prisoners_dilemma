@@ -11,7 +11,7 @@ What the titles claim is checked against the data first.
 Usage: python3 llm_new_rank_lines.py data/new_ranks.csv noise|length out.png [--dpi=200]"""
 import sys
 import pandas as pd
-from style import label, label_short, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, titles
+from style import label, label_short, setup, plt, INK, INK2, MUTED, LINE, LLMS, TFT, axes_style, theme_bw, titles, classic_of, CLASSIC_PLAYER, CLASSIC_STYLE
 
 r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -49,7 +49,20 @@ else:
     sub = f"Mean rank out of {N} (1 = best) over 20 tournaments at each of the five game lengths, no noise.\n"
     move = lambda m: s[(keys[-1], m, 2)] - s[(keys[0], m, 2)]
     assert move(HERO) < 0 < min(move("GPT-6.1 Sol"), move("GPT-6.1 Terra")), "title no longer true"
-sub += "Hollow diamonds: memory-2 (with a dot: memory-3). Small filled diamonds: memory-1. Dashed grey: Tit for Tat."
+sub += "Hollow diamonds: memory-2 (with a dot: memory-3). Small filled diamonds: memory-1. Dashed grey: Tit for Tat.\n"
+sub += "Dotted dark: the classic each chatbot plays like (chatbots in brackets); Opus's and Claude Sonnet 4's Forgiver has no match."
+# the classics the shown chatbots play like, each once (Sol plays between Tit for Tat and GRIM, both drawn)
+PLAYER_LABEL = {p: lab.replace(" (GRIM)", "") for lab, p in CLASSIC_PLAYER.items()}
+CLASSICS, WHO = [], {}
+for model, mem, lab, kind in SERIES:
+    c = classic_of(model)
+    if c and c != TFT:
+        if c not in CLASSICS:
+            CLASSICS.append(c)
+        short = model.replace("Claude ", "").replace(" 5.5", "").replace("GPT-6.1 ", "")
+        WHO.setdefault(c, [])
+        if short not in WHO[c]:
+            WHO[c].append(short)
 for m in HIDDEN:   # the note under the lines says so
     assert min(s[(k, m, mem)] for k in keys for mem in (1, 2, 3) if (k, m, mem) in s) > FLOOR, f"{m} is no longer below {FLOOR}th"
 
@@ -65,13 +78,18 @@ TEXT = {"hero": dict(fontsize=11.5, color=INK, fontweight="bold"), "hero3": dict
 setup()
 FIGW, LEFT, RIGHT = 11.6, 0.085, 0.68
 fig, ax = plt.subplots(figsize=(FIGW, 6.6))
-fig.subplots_adjust(left=LEFT, right=RIGHT, bottom=0.12, top=0.83)
+fig.subplots_adjust(left=LEFT, right=RIGHT, bottom=0.15, top=0.80)
 xs = list(range(len(keys)))
 counts = [int(r[r.setting == k].tournaments.max()) for k in keys]
 ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ticks, counts, planned)]
 tft = [float(s[(k, TFT, 1)]) for k in keys]
 ax.plot(xs, tft, color=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
 ends = [(tft[-1], "Tit for Tat", "tft")]
+for c in CLASSICS:
+    v = [float(s[(k, c, 1)]) for k in keys]
+    ax.plot(xs, v, zorder=5, **CLASSIC_STYLE)
+    ends.append((v[-1], "%s (%s)" % (PLAYER_LABEL[c], ", ".join(WHO[c])), "tft"))
+CLASSIC_TOP = max([0.0] + [float(s[(k, c, 1)]) for c in CLASSICS for k in keys])
 top = 0.0
 for model, mem, lab, kind in SERIES:
     v = [float(s[(k, model, mem)]) for k in keys]
@@ -123,14 +141,14 @@ for (y, lab, kind), y_lab in zip(ends, spread([e[0] for e in ends])):
                 va="center", annotation_clip=False, **TEXT[kind],
                 arrowprops=dict(arrowstyle="-", color=LINE, lw=0.8, shrinkA=0, shrinkB=6) if abs(y_lab - y) > 2.5 else None)
 
-lo = max(200, top + 8)
+lo = max(200, max(top, CLASSIC_TOP) + 8)
 ax.set_ylim(lo, 1); ax.set_yticks([1, 50, 100, 150, 200] + ([250] if lo > 250 else []))
 ax.set_xlim(-0.35, xs[-1] + 0.12); ax.set_xticks(xs, ticks)
-ax.text(0.012, 0.025, "Not shown: %s and %s, which stay below %dth." % (label(HIDDEN[0]), label(HIDDEN[1]), FLOOR), transform=ax.transAxes, ha="left",
-        va="bottom", fontsize=10, color=MUTED)
+fig.text(LEFT, 0.012, "Not shown: %s and %s, which stay below %dth." % (label(HIDDEN[0]), label(HIDDEN[1]), FLOOR), ha="left",
+         va="bottom", fontsize=10, color=MUTED)   # under the axis: the classics' lines can run along the bottom of the plot
 ax.set_xlabel(xlabel, fontsize=12, color=INK2)
 ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
-axes_style(ax); ax.grid(axis="x", visible=False)
+theme_bw(ax, minor_x=False)   # ggplot2 theme_bw: Amin's rule for all plots
 titles(fig, LEFT, 0.925, title, sub)
 fig.savefig(out, dpi=DPI)
 print("ok", out, counts)
