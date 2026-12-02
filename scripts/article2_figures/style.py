@@ -149,7 +149,55 @@ PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LL
               "Claude Sonnet 5.5 (effort xhigh)": "Grudger (GRIM)", "GPT-6.1 Sol": "between Tit for Tat and GRIM",
               "GPT-6.1 Terra": "Grudger (GRIM)", "GPT-6 Luna": "Always Defect",
               "Llama 3.3 70B (2026 rerun)": "WSLS", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
-CLASSIC_STYLE = dict(color="#3d3c39", lw=1.5, ls=(0, (1, 1.6)))   # thin dotted dark: the matched classics
+
+# Paired colours (Amin, 2026-12-02): a chatbot and the classic it plays like share a colour; the chatbot is a solid line
+# (or filled diamond), the classic is dotted. Pal et al.'s five keep their LLMS colours. The newer models take a colour
+# from their classic's family (GRIM: ambers, Always Defect: maroon); Haiku is a darker amber than Terra because both
+# are lines on the same chart. Models with no single classic in the field (Forgiver, Sol) stay dark grey or ink.
+NEW_COLOR = "#3d3c39"
+PAIR_COLOR = {"Claude Haiku 5.5": "#8f5b00", "GPT-6.1 Terra": "#eda100", "Claude Sonnet 5.5 (effort xhigh)": "#eda100",
+              "Claude Sonnet 5.5": "#8c1d40", "GPT-6 Luna": "#8c1d40",
+              "Llama 3.3 70B (2026 rerun)": "#1baf7a", "Gemini 2.5 Pro (2026 rerun)": "#008300"}
+
+
+def color_of(model):
+    """A chatbot's colour, which its classic shares."""
+    if model in LLMS: return LLMS[model][2]
+    if "LLM: " + model in LLMS: return LLMS["LLM: " + model][2]
+    return PAIR_COLOR.get(model, NEW_COLOR)
+
+
+def dotted_line(ax, xs, ys, colors, lw=4.0, turn=None, **kw):
+    """A classic's line: round dots in its chatbot's colour. Shared by several chatbots, the dots take turns between
+    their colours. Each dot has a white edge, so it shows as a bead where it runs along the chatbot's own line. turn=(i, n) draws one colour only, in the i-th of n turns, so that the dots
+    of separate lines that nearly coincide fall between each other."""
+    from matplotlib.patheffects import withStroke
+    n = turn[1] if turn else len(colors)
+    for i, c in enumerate(colors, start=turn[0] if turn else 0):
+        ax.plot(xs, ys, color=c, lw=lw, ls=(2 * i, (0.01, 2 * n - 0.01)), dash_capstyle="round",
+                path_effects=[withStroke(linewidth=lw + 1.8, foreground="white")], **kw)
+
+
+def dotted_ring(ax, x, y, s, colors, lw=1.8, **kw):
+    """A classic's mark on the charts without lines: a dotted ring in its chatbot's colour (or colours, in turns)."""
+    n = len(colors)
+    for i, c in enumerate(colors):
+        ax.scatter([x], [y], s=s, facecolor="none", edgecolor=c, lw=lw,
+                   linestyle=(1.8 * i, (1.0, 1.8 * n - 1.0)), **kw)
+
+
+def ring_key(ax):
+    """The legend entry for dotted_ring."""
+    return ax.scatter([], [], s=130, facecolor="none", edgecolor=INK2, lw=1.6, linestyle=(0, (1.0, 0.8)))
+
+
+def swatch(ax, x0, x1, y, kind, colors, lw=2.2):
+    """The short line sample in front of an end label: solid (chatbot), dotted (classic) or dashed (Tit for Tat)."""
+    if kind == "dotted":
+        dotted_line(ax, [x0, x1], [y, y], colors, lw=3.2, clip_on=False, zorder=8)
+    else:
+        ax.plot([x0, x1], [y, y], color=colors[0], lw=lw, ls=(0, (4, 2)) if kind == "dashed" else "-",
+                clip_on=False, zorder=8)
 
 
 def classic_of(model):

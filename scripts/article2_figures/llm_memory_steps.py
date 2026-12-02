@@ -1,20 +1,20 @@
 """One, two or three rounds of memory: for every model with all three strategies, its mean rank (out of the field size,
 1 = best) as memory-1, memory-2 and memory-3, in three settings: no noise (mean over the five game lengths),
-1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank; the dotted lines are Tit for
-Tat in each setting.
+1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank; the dashed grey lines are
+Tit for Tat in each setting; dotted = the classic the model plays like, in the colour of its setting.
 Usage: python3 llm_memory_steps.py data/new_ranks.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
 from matplotlib.lines import Line2D
-from style import theme_bw, classic_of, PLAYS_LIKE, label, EFFORT, effort_note, setup, plt, INK, INK2, MUTED, LINE, GRID, TFT, LLMS, titles
+from style import theme_bw, dotted_line, classic_of, PLAYS_LIKE, label, EFFORT, effort_note, setup, plt, INK, INK2, MUTED, LINE, GRID, TFT, LLMS, titles
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
 # three settings, three hues (validate_palette.js --pairs all: passes; aqua and yellow are under 3:1 contrast, so the
-# lines also differ in width and dash, and the legend names them)
+# lines also differ in width, and the legend names them)
 NO, N1, N5 = "#6250d6", "#1baf7a", "#eda100"
-SET = [("slen", "no noise (all lengths)", NO, "-"), ("n1", "1% noise", N1, "-"), ("n5", "5% noise", N5, (0, (3, 2)))]
+SET = [("slen", "no noise (all lengths)", NO, "-"), ("n1", "1% noise", N1, "-"), ("n5", "5% noise", N5, "-")]
 NAMES = {m: label(m, "\n") for m in EFFORT}
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
@@ -34,13 +34,13 @@ HH = 3.45 * nr + 2.5 + 0.19 * NL
 fig, axes = plt.subplots(nr, nc, figsize=(11, HH), sharex=True, sharey=True, squeeze=False)
 fig.subplots_adjust(left=0.07, right=0.98, bottom=(0.45 + 0.19 * NL) / HH, top=1 - 2.35 / HH, wspace=0.12, hspace=0.5)
 for ax, m in zip(axes.ravel(), models):
-    # Tit for Tat, the main reference: one dashed line per setting, in that setting's colour (69th to 80th, close together)
+    # Tit for Tat, the main reference: one dashed grey line per setting (69th to 80th, close together)
     for (key, _, col, _), t in zip(SET, tft):
-        ax.axhline(t, color=col, lw=1.4, ls=(0, (4, 2.5)), zorder=1)
+        ax.axhline(t, color=MUTED, lw=1.2, ls=(0, (4, 2.5)), zorder=1)
     c = classic_of(m)   # the classic this model plays like: dotted, same colours (none for Forgiver)
     if c and c != TFT:
-        for key, _, col, _ in SET:
-            ax.axhline(s[(key, c, 1)], color=col, lw=1.4, ls=(0, (1, 1.5)), zorder=1)
+        for i, (key, _, col, _) in enumerate(SET):   # dots take turns, as two settings can be a few ranks apart
+            dotted_line(ax, [0.7, 3.3], [s[(key, c, 1)]] * 2, [col], lw=2.8, turn=(i % 2, 2), zorder=2)
     vals = [s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)]
     if min(vals) > max(tft) + 40:   # name the lines only where no data is near them
         ax.text(3.28, min(tft) - 5, "Tit for Tat", ha="right", va="bottom", fontsize=9, color=INK2, zorder=4)
@@ -63,9 +63,9 @@ for ax in axes.ravel()[len(models):]:
 fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=11.5, color=INK2, x=0.01)
 key = [Line2D([], [], color=NO, lw=2.4, marker="D", ms=6, label="no noise, all lengths (its rank m1 → m3 is top right)"),
        Line2D([], [], color=N1, lw=1.9, marker="D", ms=5, mfc="white", mew=1.6, label="1% noise"),
-       Line2D([], [], color=N5, lw=1.9, ls=(0, (3, 2)), marker="D", ms=5, mfc="white", mew=1.6, label="5% noise"),
-       Line2D([], [], color=INK2, lw=1.4, ls=(0, (4, 2.5)), label="Tit for Tat (dashed)"),
-       Line2D([], [], color=INK2, lw=1.4, ls=(0, (1, 1.5)), label="the classic it plays like (dotted)")]
+       Line2D([], [], color=N5, lw=1.9, marker="D", ms=5, mfc="white", mew=1.6, label="5% noise"),
+       Line2D([], [], color=MUTED, lw=1.2, ls=(0, (4, 2.5)), label="Tit for Tat (dashed)"),
+       Line2D([], [], color=INK2, lw=2.8, ls=(0, (0.01, 1.99)), dash_capstyle="round", label="the classic it plays like (same colour, dotted)")]
 H = HH
 fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.06, 1 - 1.12 / H), ncol=3, frameon=False, fontsize=9.5,
            handletextpad=0.4, columnspacing=1.5)
