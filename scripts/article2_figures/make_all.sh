@@ -18,7 +18,7 @@ $PY llm_strategies.py data/llm_strategies.csv "$OUT/llm_strategies.png" --winner
 $PY llm_strategies.py data/llm_strategies.csv "$OUT/new_llm_strategies.png" --new=data/new_llm_memory1.csv --winners=data/winners.csv
 $PY llm_rank_63.py data/part1/field_63.csv "$OUT/llm_rank_63.png"
 $PY llm_rank_lines.py data/part1/ranks_by_setting.csv noise "$OUT/llm_rank_noise.png" --grudger
-$PY llm_rank_lines.py data/part1/ranks_by_setting.csv length "$OUT/llm_rank_by_length.png"
+$PY llm_rank_lines.py data/part1/ranks_by_setting.csv length "$OUT/llm_rank_by_length.png" --grudger
 $PY llm_m1_vs_m2.py data/part1/m2_ranks.csv "$OUT/llm_m1_vs_m2.png"
 # the same lines with Pal et al.'s memory-2 strategies in front (282-player field)
 $PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv noise "$OUT/llm_rank_noise_m2.png" --m2

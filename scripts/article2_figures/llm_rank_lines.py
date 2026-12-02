@@ -40,7 +40,10 @@ else:
 
 GRUDGER = "k34r" if "--grudger" in sys.argv else None
 if GRUDGER:
-    sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat, dotted grey = Grudger.")
+    sub = sub.replace("Dashed grey = Tit for Tat.", "Dashed grey = Tit for Tat, dotted dark = Grudger.")
+    if mode == "length":   # GPT-4o's strategy is GRIM, the same rule, so the two lines nearly coincide
+        sub = sub.replace("One line per chatbot strategy. Dashed grey = Tit for Tat, dotted dark = Grudger.",
+                          "Dashed grey = Tit for Tat. Dotted dark = Grudger, whose rule GPT-4o also plays: their lines nearly coincide.")
 if M2:
     title = {"noise": "With noise, the lead of the memory-2 strategies shrinks",
              "length": "With two rounds of memory, GPT-5 and Claude lead at every length"}[mode]
@@ -59,7 +62,7 @@ ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ti
 
 ax.plot(xs, series[TFT], color=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
 if GRUDGER:
-    ax.plot(xs, series[GRUDGER], color=INK2, lw=1.8, ls=(0, (1, 2)), zorder=2)
+    ax.plot(xs, series[GRUDGER], color=INK, lw=2.0, ls=(0, (1, 1.6)), zorder=5)   # on top: it can sit right on GPT-4o's line
 for name, (short, _, col) in LLMS.items():
     if M2:   # memory-1 faded behind, memory-2 in front with hollow diamonds
         ax.plot(xs, series[name], color=col, lw=1.4, alpha=0.35, zorder=2, solid_capstyle="round")
