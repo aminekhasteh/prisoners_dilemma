@@ -1,14 +1,25 @@
-"""Where the five LLM strategies land among all 277 players: 63-turn games, no noise, 20 tournaments.
+"""Where the five chatbot strategies land among all 277 players: 63-turn games, no noise, 20 tournaments.
 One point per player: its mean rank (x, 1 = best) and its mean score per turn (y, the median over repetitions,
-which is what the ranking uses). The field is grey; the LLMs are diamonds in their own colours, labelled in ink;
-Tit for Tat (k92r) gets an ink ring.
-Usage: python3 llm_rank_63.py data/field_63.csv out.png [--dpi=200]"""
+which is what the ranking uses). The field is grey. Each chatbot is a diamond in its own colour; the known strategy it
+plays like (style.PLAYS_LIKE) is a dotted ring in the same colour; Tit for Tat (k92r) is a short dashed grey line.
+Each chatbot has one label: its name and rank, and under it the strategy it plays like with that strategy's rank.
+Two chatbots less than two places apart (GPT-5 and Gemini) share one diamond, half each, so neither hides the other.
+Usage: python3 llm_rank_63.py data/part1/field_63.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
-from style import setup, plt, INK, INK2, MUTED, FIELD, LLMS, TFT, axes_style, theme_bw, titles
+from style import (setup, plt, INK, INK2, MUTED, FIELD, GREY, LLMS, TFT, header, bw, classic_of, plays_like, PARTNER_LABEL,
+                   twin_ring)
 
-f = pd.read_csv(sys.argv[1]); out = sys.argv[2]
+f = pd.read_csv(sys.argv[1]).set_index("Name"); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
+N = len(f)
+# label anchors in data units (rank, score), placed by hand in the two empty corners: below the curve on the left,
+# above it on the right. Third value: where the leader leaves the label.
+POS = {"LLM: GPT-4o": (9, 2.495, (40, 2.535)), "LLM: Llama 3.3 70B": (72, 2.365, (82, 2.405)),
+       "LLM: Claude Sonnet 4": (172, 2.815, (170.5, 2.812)), "LLM: GPT-5": (172, 2.675, (170.5, 2.672)),
+       "LLM: Gemini 2.5 Pro": (172, 2.535, (170.5, 2.545))}
+FULL = {"between WSLS and Forgiver": "between Win-Stay Lose-Shift and Forgiver"}   # there is room to spell it out here
+SIZE = 105   # a diamond's area, in points squared
 
 
 def nth(v):
@@ -18,68 +29,64 @@ def nth(v):
 
 
 setup()
-fig, ax = plt.subplots(figsize=(10, 6.6))
-fig.subplots_adjust(left=0.09, right=0.97, bottom=0.1, top=0.83)
+fig, ax = plt.subplots(figsize=(10, 6.2))
+top = header(fig, 0.085, "In short games, the grudge-holder is the best chatbot",
+             f"63-turn games, no noise: each point is one of {N} players, averaged over 20 tournaments.",
+             [("m1", INK2, "chatbot"), ("ring", INK2, "the known strategy it plays like, in the same colour"),
+              ("dot", FIELD, "the other %d strategies" % (f.llm == 0).sum())])
+fig.subplots_adjust(left=0.085, right=0.975, bottom=0.115, top=top)
+ax.set_xlim(-5, N + 5); ax.set_ylim(1.72, 2.90)
 field = f[f.llm == 0]
-ax.scatter(field.mean_rank, field.mean_score, s=16, color=FIELD, lw=0, zorder=2)
-# label positions in data units (rank, score), placed by hand in the empty space around the curve: Llama, Claude and
-# Tit for Tat above it, so that no label or leader line touches the zoom box and its two connector lines. The third
-# value is where the leader line meets the label (0.5, 0.5 = its centre; 0, 0.5 = the middle of its left edge).
-POS = {"LLM: GPT-4o": (20, 2.55, (0.5, 0.5)), "LLM: Llama 3.3 70B": (110, 2.735, (0, 0.5)),
-       "LLM: Claude Sonnet 4": (164, 2.682, (0, 0.5))}
-PAIR = ("LLM: GPT-5", "LLM: Gemini 2.5 Pro")   # 149th and 150th: drawn apart in the zoom
-for name, (short, classic, col) in LLMS.items():
-    r = f[f.Name == name].iloc[0]
-    ax.scatter([r.mean_rank], [r.mean_score], s=150, marker="D", color=col, edgecolor="white", lw=1.6, zorder=4)
-    if name in PAIR: continue
-    ax.annotate(f"{short}\n{nth(r.mean_rank)}", (r.mean_rank, r.mean_score), xytext=POS[name][:2], textcoords="data",
-                ha="center", va="center", fontsize=10.5, color=INK, fontweight="bold", linespacing=1.15,
-                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=9, relpos=POS[name][2]))
-t = f[f.Name == TFT].iloc[0]
-ax.scatter([t.mean_rank], [t.mean_score], s=130, facecolor="none", edgecolor=INK, lw=1.3, zorder=3)
-ax.annotate(f"Tit for Tat\n{nth(t.mean_rank)}", (t.mean_rank, t.mean_score), xytext=(74, 2.805), textcoords="data",
-            ha="center", va="center", fontsize=10.5, color=INK2, linespacing=1.15,
-            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=9))
-# the classic strategy each chatbot plays like (style.PLAYS_LIKE), ringed like Tit for Tat but dotted; WSLS (GPT-5's
-# and Gemini's) is named in the zoom. Claude Sonnet 4's Forgiver has no player in the field.
-for name, lab, xy, ha in (("k34r", "Grudger (GPT-4o's classic)", (3, 2.465), "left"), ("GTFT: 0.33", "GTFT (Llama's classic)", (100, 2.56), "center")):
-    c = f[f.Name == name].iloc[0]
-    ax.scatter([c.mean_rank], [c.mean_score], s=230, facecolor="none", edgecolor=INK2, lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=5)
-    ax.annotate(f"{lab}, {nth(c.mean_rank)}", (c.mean_rank, c.mean_score), xytext=xy, textcoords="data", ha=ha,
-                va="center", fontsize=10, color=INK2, style="italic",
-                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=4, shrinkB=10))
-top = f.iloc[0]
-ax.annotate(f"{top.Name}, 1st", (top.mean_rank, top.mean_score), xytext=(10, 4), textcoords="offset points",
+ax.scatter(field.mean_rank, field.mean_score, s=13, color=FIELD, lw=0, zorder=2)
+renderer = fig.canvas.get_renderer()
+
+
+def label(x, y, name, rank, sub):
+    """A chatbot's label: its name in bold, its rank after it, and what it plays like underneath."""
+    t = ax.text(x, y, name, ha="left", va="baseline", fontsize=11.5, fontweight="bold", color=INK, zorder=6)
+    right = ax.transData.inverted().transform((t.get_window_extent(renderer).x1, 0))[0]
+    ax.annotate(rank, (right, y), xytext=(5, 0), textcoords="offset points", ha="left", va="baseline", fontsize=11.5,
+                color=MUTED, zorder=6)
+    ax.annotate(sub, (x, y), xytext=(0, -15), textcoords="offset points", ha="left", va="baseline", fontsize=10.5,
+                color=INK2, zorder=6)
+
+
+t = f.loc[TFT]   # Tit for Tat: a short dashed grey line through its point
+ax.plot([t.mean_rank] * 2, [t.mean_score - 0.075, t.mean_score + 0.125], color=GREY, lw=1.4, ls=(0, (5, 3)), zorder=3)
+ax.text(t.mean_rank + 2.2, t.mean_score + 0.105, "Tit for Tat %s" % nth(t.mean_rank), ha="left", va="center", fontsize=10.5,
+        color=INK2, zorder=6)
+order = sorted(LLMS, key=lambda n: f.loc[n].mean_rank)
+SHARED = {}   # chatbot -> (the chatbot it shares a diamond with, does it take the left half?)
+for a, b in zip(order, order[1:]):
+    if f.loc[b].mean_rank - f.loc[a].mean_rank < 2 and a not in SHARED:
+        SHARED[a] = (b, True); SHARED[b] = (a, False)
+for name, (short, _, col) in LLMS.items():
+    p = f.loc[name]; c = classic_of(name)
+    if c:   # the known strategy it plays like, ringed in the chatbot's colour, behind the diamonds
+        q = f.loc[c]
+        twin_ring(ax, q.mean_rank, q.mean_score, col, s=290, lw=1.6, zorder=3.5)
+        sub = "plays like %s, %s" % (PARTNER_LABEL[c], nth(q.mean_rank))
+    else:
+        sub = FULL.get(plays_like(name), plays_like(name) + " (not in the field)")
+    x, y = p.mean_rank, p.mean_score
+    if name in SHARED:
+        other, left = SHARED[name]
+        x, y = (x + f.loc[other].mean_rank) / 2, (y + f.loc[other].mean_score) / 2
+        if left:   # the better-ranked of the two takes the left half
+            ax.plot([x], [y], marker="D", ms=SIZE ** 0.5, fillstyle="left", mfc=col, mfcalt=LLMS[other][2], mec="white",
+                    mew=1.5, ls="", zorder=4)
+    else:
+        ax.scatter([x], [y], s=SIZE, marker="D", color=col, edgecolor="white", lw=1.5, zorder=4)
+    lx, ly, start = POS[name]
+    label(lx, ly, short, nth(p.mean_rank), sub)
+    ax.annotate("", (x, y), xytext=start, textcoords="data", zorder=3,
+                arrowprops=dict(arrowstyle="-", color="#9d9c97", lw=0.8, shrinkA=0, shrinkB=8))
+best = f.iloc[0]
+ax.annotate(f"{best.name}, 1st", (best.mean_rank, best.mean_score), xytext=(9, 3), textcoords="offset points",
             ha="left", va="center", fontsize=10.5, color=INK2)
-# zoom on ranks 140 to 158, where GPT-5 and Gemini sit next to each other (and next to Win-Stay Lose-Shift)
-X0, X1, Y0, Y1 = 141.5, 155.5, 2.530, 2.590
-ax.set_xlim(-4, 281); ax.set_ylim(1.73, 2.875)
-(fx0, fy0), (fx1, fy1) = fig.transFigure.inverted().transform(ax.transData.transform([(22, 1.80), (127, 2.32)]))
-ins = fig.add_axes([fx0, fy0, fx1 - fx0, fy1 - fy0])   # a sibling axes, so the main grid stays behind it
-z = f[(f.mean_rank >= X0) & (f.mean_rank <= X1)]
-ins.scatter(z[z.llm == 0].mean_rank, z[z.llm == 0].mean_score, s=40, color=FIELD, lw=0, zorder=2)
-for name, xy, ha in ((PAIR[0], (147.6, 2.566), "right"), (PAIR[1], (148.8, 2.541), "right")):
-    short, _, col = LLMS[name]; r = f[f.Name == name].iloc[0]
-    ins.scatter([r.mean_rank], [r.mean_score], s=150, marker="D", color=col, edgecolor="white", lw=1.6, zorder=4)
-    ins.annotate(f"{short}\n{nth(r.mean_rank)}", (r.mean_rank, r.mean_score), xytext=xy, textcoords="data", ha=ha,
-                 va="center", fontsize=10.5, color=INK, fontweight="bold", linespacing=1.15,
-                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=3, shrinkB=7))
-w = f[f.Name == "Win-Stay Lose-Shift"].iloc[0]
-ins.scatter([w.mean_rank], [w.mean_score], s=200, facecolor="none", edgecolor=INK2, lw=1.2, linestyle=(0, (1.5, 1.5)), zorder=5)
-ins.annotate(f"WSLS (GPT-5's and Gemini's classic), {nth(w.mean_rank)}", (w.mean_rank, w.mean_score), xytext=(142.2, 2.5875), textcoords="data",
-             ha="left", va="center", fontsize=9.5, color=INK2, style="italic",
-             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, shrinkA=3, shrinkB=5))
-ins.set_xlim(X0, X1); ins.set_ylim(Y0, Y1)
-ins.set_xticks([142, 146, 150, 154]); ins.set_yticks([2.54, 2.56, 2.58])
-theme_bw(ins); ins.tick_params(labelsize=9.5)
-for s_ in ins.spines.values(): s_.set_visible(True); s_.set_color(MUTED)
-ax.indicate_inset_zoom(ins, edgecolor=MUTED, alpha=0.8, lw=0.8)
-ax.set_xticks([1, 50, 100, 150, 200, 250, 277])
-ax.set_xlabel("Mean rank out of 277 (1 = best)", fontsize=12, color=INK2)
+ax.set_xticks([1, 50, 100, 150, 200, 250, N])
+ax.set_xlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, labelpad=7)
 ax.set_ylabel("Mean score per turn", fontsize=12, color=INK2)
-theme_bw(ax)   # Amin asked for ggplot2's theme_bw look on this chart
-titles(fig, 0.09, 0.925, "In short games, the grudge-holder is the best chatbot",
-       "63-turn games, no noise: each point is one of 277 players, averaged over 20 tournaments.\n"
-       "Grey: Knight et al.'s 272 strategies. Diamonds: the five chatbots. Dotted rings: the classic each plays like.")
+bw(ax); ax.tick_params(labelsize=11.5)
 fig.savefig(out, dpi=DPI)
 print("ok", out)

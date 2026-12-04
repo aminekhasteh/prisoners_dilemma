@@ -43,7 +43,12 @@ TARGETS = {"gpt5-m1": ("LLM: GPT-5", 50),                                       
            "gpt4o-m1": ("LLM: GPT-4o", 50),                                       # control: a clean GRIM
            "opus-m2": ("LLM-m2: Claude Opus 5.5", 100),                           # pooled wordings
            "opus-m3": ("LLM-m3: Claude Opus 5.5", 50),
-           "sonnet-xhigh-m1": ("LLM: Claude Sonnet 5.5 (effort xhigh)", 50)}
+           "sonnet-xhigh-m1": ("LLM: Claude Sonnet 5.5 (effort xhigh)", 50),
+           # The rest of Pal et al.'s five. Append only: a target's position sets its resampling seed.
+           "sonnet4-m1": ("LLM: Claude Sonnet 4", 50), "sonnet4-m2": ("LLM-m2: Claude Sonnet 4", 50),
+           "gemini-m1": ("LLM: Gemini 2.5 Pro", 50), "gemini-m2": ("LLM-m2: Gemini 2.5 Pro", 50),
+           "llama-m1": ("LLM: Llama 3.3 70B", 50), "llama-m2": ("LLM-m2: Llama 3.3 70B", 50),
+           "gpt4o-m2": ("LLM-m2: GPT-4o", 50)}
 
 
 def _set_last(v, last, p):
