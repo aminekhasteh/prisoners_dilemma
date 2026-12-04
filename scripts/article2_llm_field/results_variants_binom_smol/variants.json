@@ -1,0 +1,282 @@
+{
+ "sonnet-xhigh-m1#boot00": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 0",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.06
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot01": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 1",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot02": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 2",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.06
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot03": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 3",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.06
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot04": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 4",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.14
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot05": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 5",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.1
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot06": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 6",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot07": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 7",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot08": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 8",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.12
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot09": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 9",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot10": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 10",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot11": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 11",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot12": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 12",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot13": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 13",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot14": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 14",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.1
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot15": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 15",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.06
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot16": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 16",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.12
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot17": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 17",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot18": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 18",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.1
+   ]
+  ]
+ },
+ "sonnet-xhigh-m1#boot19": {
+  "target": "sonnet-xhigh-m1",
+  "kind": "bootstrap",
+  "description": "binomial resample 19",
+  "probs": [
+   1.0,
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.08
+   ]
+  ]
+ }
+}
