@@ -1,0 +1,2 @@
+condition,turns,target,variant,resamples,tournaments,original_rank,rank,rank_p05,rank_p95,original_gap_vs_tft,gap_vs_tft,gap_p05,gap_p95,share_ahead_of_tft
+standard,308,sonnet-xhigh-m1,bootstrap,20,3,53.0,52.91666666666667,48.0,61.0,0.010804826981297625,0.010132487338369776,-0.000882423676541233,0.016679752709164497,0.9
