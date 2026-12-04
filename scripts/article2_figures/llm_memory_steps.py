@@ -1,77 +1,74 @@
 """One, two or three rounds of memory: for every model with all three strategies, its mean rank (out of the field size,
 1 = best) as memory-1, memory-2 and memory-3, in three settings: no noise (mean over the five game lengths),
-1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank; the dotted lines are Tit for
-Tat in each setting.
+1% noise and 5% noise (63-turn games). One small panel per model, sorted by its best rank.
+Colour is the setting here, and the no-noise line is the main one: its three ranks are written under the panel, below
+the ticks. The two references belong to that line as well: the dotted line in its colour is the known strategy the
+model's memory-1 answers play like (style.PLAYS_LIKE; none where no single strategy matches), and the dashed grey line
+is Tit for Tat, both at their no-noise rank.
 Usage: python3 llm_memory_steps.py data/new_ranks.csv out.png [--dpi=200]"""
 import sys
 import pandas as pd
-from matplotlib.lines import Line2D
-from style import theme_bw, classic_of, PLAYS_LIKE, label, EFFORT, effort_note, setup, plt, INK, INK2, MUTED, LINE, GRID, TFT, LLMS, titles
+from style import (setup, plt, INK, INK2, MUTED, GREY, TFT, SHORTNAME, EFFORT, header, bw, classic_of, plays_like,
+                   twin_line, rank_text)
 
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
 # three settings, three hues (validate_palette.js --pairs all: passes; aqua and yellow are under 3:1 contrast, so the
-# lines also differ in width and dash, and the legend names them)
+# lines also differ in width and marker, and the key names them)
 NO, N1, N5 = "#6250d6", "#1baf7a", "#eda100"
-SET = [("slen", "no noise (all lengths)", NO, "-"), ("n1", "1% noise", N1, "-"), ("n5", "5% noise", N5, (0, (3, 2)))]
-NAMES = {m: label(m, "\n") for m in EFFORT}
+NO_TEXT = "#4a3aa7"   # the no-noise ranks under each panel: the line's violet, a step darker so the digits read well
+SET = [("slen", "no noise, all lengths", NO), ("n1", "1% noise", N1), ("n5", "5% noise", N5)]
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: min(s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)))
-tft = [s[(k, TFT, 1)] for k, *_ in SET]
-rk = lambda v: "%d" % int(v + 0.5)
+tft = s[("slen", TFT, 1)]
 
 setup()
 nc = 4; nr = -(-len(models) // nc)
-FOOTNOTE = ("Caveat: memory-1 and memory-2 strategies pool two prompt wordings; memory-3 used one. Sonnet 5.5 (xhigh effort) "
-            "used one wording at each depth, but not the same one for memory-1 as for memory-2 and -3. So part of a change "
-            "between depths can come from the wording rather than the extra memory. " + effort_note(models, 10 ** 6))
-import textwrap
-FOOTNOTE = textwrap.fill(FOOTNOTE, 132)
-NL = FOOTNOTE.count("\n") + 1
-HH = 3.45 * nr + 2.5 + 0.19 * NL
-fig, axes = plt.subplots(nr, nc, figsize=(11, HH), sharex=True, sharey=True, squeeze=False)
-fig.subplots_adjust(left=0.07, right=0.98, bottom=(0.45 + 0.19 * NL) / HH, top=1 - 2.35 / HH, wspace=0.12, hspace=0.5)
+W, PH, GAP, BOTTOM = 11, 2.55, 1.3, 1.52
+fig = plt.figure(figsize=(W, 4))
+HEAD = 2.52   # title, two subtitle lines, the key and the first row of panel titles
+H = HEAD + nr * PH + (nr - 1) * GAP + BOTTOM
+fig.set_size_inches(W, H)
+LEFT = 0.07
+header(fig, LEFT, "The second round of memory does most of the work",
+       f"Every model with memory-1, -2 and -3 strategies: its mean rank out of {N} with one, two and three rounds of memory.\n"
+       "Numbers under each panel: its ranks without noise. The dotted and dashed lines are no-noise ranks too.",
+       [("llm", NO, SET[0][1]), ("llm2", N1, SET[1][1]), ("llm2", N5, SET[2][1]),
+        ("twin", NO, "the known strategy it plays like"), ("tft", GREY, "Tit for Tat")])
+axes = fig.subplots(nr, nc, sharey=True, squeeze=False)
+fig.subplots_adjust(left=LEFT, right=0.985, bottom=BOTTOM / H, top=1 - HEAD / H, wspace=0.1, hspace=GAP / PH)
 for ax, m in zip(axes.ravel(), models):
-    # Tit for Tat, the main reference: one dashed line per setting, in that setting's colour (69th to 80th, close together)
-    for (key, _, col, _), t in zip(SET, tft):
-        ax.axhline(t, color=col, lw=1.4, ls=(0, (4, 2.5)), zorder=1)
-    c = classic_of(m)   # the classic this model plays like: dotted, same colours (none for Forgiver)
+    ax.axhline(tft, color=GREY, lw=1.3, ls=(0, (5, 3)), zorder=1)
+    c = classic_of(m)   # the known strategy this model's memory-1 answers play like, at its no-noise rank
     if c and c != TFT:
-        for key, _, col, _ in SET:
-            ax.axhline(s[(key, c, 1)], color=col, lw=1.4, ls=(0, (1, 1.5)), zorder=1)
-    vals = [s[(k, m, mem)] for k, *_ in SET for mem in (1, 2, 3)]
-    if min(vals) > max(tft) + 40:   # name the lines only where no data is near them
-        ax.text(3.28, min(tft) - 5, "Tit for Tat", ha="right", va="bottom", fontsize=9, color=INK2, zorder=4)
-    for key, lab, col, ls in SET:
+        twin_line(ax, [0.6, 3.4], [s[("slen", c, 1)]] * 2, NO, lw=2.1, zorder=2)
+    for key, lab, col in reversed(SET):   # the no-noise line last, on top
         v = [s[(key, m, mem)] for mem in (1, 2, 3)]
-        ax.plot([1, 2, 3], v, color=col, lw=2.4 if key == "slen" else 1.9, ls=ls, zorder=3, marker="D",
-                ms=6 if key == "slen" else 5, mfc=col if key == "slen" else "white", mec=col, mew=1.6)
-    a, b = s[("slen", m, 1)], s[("slen", m, 3)]
-    ax.set_title("%s → %s" % (rk(a), rk(b)), fontsize=9, color=MUTED, loc="right", pad=19)
-    ax.set_title(NAMES.get(m, m), fontsize=10.5, color=INK, fontweight="bold", loc="left", pad=19)
-    like = PLAYS_LIKE[m].replace(" (GRIM)", "").replace("between Tit for Tat and GRIM", "between TFT and GRIM")
-    ax.text(0.0, 1.03, (like if like.startswith("between") else "plays like " + like) + (" (no match)" if like == "Forgiver" else ""), transform=ax.transAxes, fontsize=9,
-            color=INK2, style="italic", va="bottom")
-    ax.set_ylim(N + 8, -8); ax.set_yticks([1, 100, 200, N]); ax.set_xlim(0.7, 3.3)
-    ax.set_xticks([1, 2, 3], ["m1", "m2", "m3"])
-    theme_bw(ax, minor_x=False)   # ggplot2 theme_bw: Amin's rule for all plots
-    ax.tick_params(labelsize=10)
+        main = key == "slen"
+        ax.plot([1, 2, 3], v, color=col, lw=2.6 if main else 1.8, zorder=4 if main else 3, marker="D",
+                ms=6.2 if main else 5.2, mfc=col if main else "white", mec="white" if main else col,
+                mew=1.0 if main else 1.6, solid_capstyle="round")
+    ax.text(0, 1.115, "%s\n(%s)" % (SHORTNAME.get(m, m), EFFORT[m]), transform=ax.transAxes, fontsize=10.5, color=INK,
+            fontweight="bold", va="bottom", linespacing=1.25)
+    ax.text(0, 1.035, plays_like(m), transform=ax.transAxes, fontsize=9.5, color=MUTED, va="bottom")
+    ax.set_ylim(N + 8, -8); ax.set_yticks([1, 100, 200, N]); ax.set_xlim(0.6, 3.4)
+    ax.set_xticks([1, 2, 3])
+    bw(ax)
+    ax.tick_params(labelsize=10.5)
+    for mem in (1, 2, 3):   # the main line's ranks, under the ticks
+        ax.annotate(rank_text(s[("slen", m, mem)]), (mem, 0), xycoords=ax.get_xaxis_transform(), xytext=(0, -24),
+                    textcoords="offset points", ha="center", va="top", fontsize=10, color=NO_TEXT, fontweight="bold")
 for ax in axes.ravel()[len(models):]:
     ax.set_visible(False)
-fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=11.5, color=INK2, x=0.01)
-key = [Line2D([], [], color=NO, lw=2.4, marker="D", ms=6, label="no noise, all lengths (its rank m1 → m3 is top right)"),
-       Line2D([], [], color=N1, lw=1.9, marker="D", ms=5, mfc="white", mew=1.6, label="1% noise"),
-       Line2D([], [], color=N5, lw=1.9, ls=(0, (3, 2)), marker="D", ms=5, mfc="white", mew=1.6, label="5% noise"),
-       Line2D([], [], color=INK2, lw=1.4, ls=(0, (4, 2.5)), label="Tit for Tat (dashed)"),
-       Line2D([], [], color=INK2, lw=1.4, ls=(0, (1, 1.5)), label="the classic it plays like (dotted)")]
-H = HH
-fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.06, 1 - 1.12 / H), ncol=3, frameon=False, fontsize=9.5,
-           handletextpad=0.4, columnspacing=1.5)
-titles(fig, 0.07, 1 - 0.42 / H, "The second round of memory does most of the work",
-       f"Every model with memory-1, -2 and -3 strategies, ranked in the {N}-player field.\nm1, m2, m3 = how many past rounds it looks at.",
-       gap=0.06 / H)
-fig.text(0.07, 0.1 / H, FOOTNOTE, fontsize=9, color=MUTED, va="bottom", linespacing=1.4)
+fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, x=0.012,
+              y=(BOTTOM + (H - HEAD - BOTTOM) / 2) / H)
+fig.supxlabel("Rounds of memory the strategy looks at", fontsize=12, color=INK2, y=(BOTTOM - 0.84) / H,
+              x=(LEFT + 0.985) / 2)
+fig.text(LEFT, 0.12 / H, "Caveat: memory-1 and -2 strategies pool two prompt wordings and memory-3 used one; "
+         "Sonnet 5.5 (xhigh effort) used one wording\nfor memory-1 and another for memory-2 and -3. "
+         "So part of a change between depths can come from the wording.",
+         fontsize=9.5, color=MUTED, va="bottom", linespacing=1.4)
 fig.savefig(out, dpi=DPI)
 print("ok", out, models)
