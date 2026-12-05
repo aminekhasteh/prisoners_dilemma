@@ -23,8 +23,8 @@ $PY llm_m1_vs_m2.py data/part1/m2_ranks.csv "$OUT/llm_m1_vs_m2.png"
 # the same two charts for Pal et al.'s memory-2 strategies (282-player field)
 $PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv noise "$OUT/llm_rank_noise_m2.png" --m2
 $PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv length "$OUT/llm_rank_by_length_m2.png" --m2
-# the same two in one plot, the shared 63-turn no-noise point in the middle (Amin, 2026-12-04)
-$PY llm_rank_lines.py data/part1/ranks_by_setting_m2.csv both "$OUT/llm_m2_length_noise.png" --m2
+# the same two in one figure: a circular bar chart, one group of bars per setting (Amin, 2026-12-04)
+$PY llm_m2_circular.py data/part1/ranks_by_setting_m2.csv "$OUT/llm_m2_circular.png"
 # New models: needs data/new_ranks.csv (prep_new.py RESULTS_DIR data)
 if [ -f data/new_ranks.csv ]; then
   $PY llm_new_rank.py data/new_ranks.csv "$OUT/llm_new_rank.png"
