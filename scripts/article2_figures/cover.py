@@ -27,9 +27,14 @@ if NEW:   # all eleven, one group per maker, a model's predecessor first
               [old("GPT-4o"), old("GPT-5"), new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")],
               [old("Gemini 2.5 Pro"), new("Llama 3.3 70B (2026 rerun)", LLMS["LLM: Llama 3.3 70B"][2])]]   # Part 2: our Llama, the paper's Gemini
     COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Eleven chatbots", 6.9, 3.4, 4.4, 21, 2.1, 91.5
+    BAR_KEY, NOTE = "chance of cooperating", COUNT + " said how they'd play.\nThen they played 272 strategies."
 else:
     GROUPS = [[(LLMS[n][0], SHORT[n], LLMS[n][2], d.loc[n, OUTCOMES]) for n in ORDER]]
     COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Chatbots", 17.5, 0.0, 7.0, 22, 2.6, 87.0
+    # Part 1 cover: says what the picture is and that the bars are probabilities (Amin's doc comment, 7 Dec 2026)
+    BAR_KEY = "probability of cooperating"
+    NOTE = ("How each LLM would play the\nIterated Prisoner's Dilemma.\n"
+            "Each bar shows how likely it is to\ncooperate (blue) or defect (orange).")
 
 setup()
 W, H = 220.0, 124.0
@@ -44,8 +49,8 @@ ax.text(KX + 15, 72, "cooperate, defect", ha="left", va="center", fontsize=21, c
 bw = 11
 ax.add_patch(Rectangle((KX, 60.2), bw, 3.2, facecolor=DEFECT, edgecolor="none"))
 ax.add_patch(Rectangle((KX, 60.2), bw * 0.7, 3.2, facecolor=COOP, edgecolor="none"))
-ax.text(KX + 15, 61.8, "chance of cooperating", ha="left", va="center", fontsize=21, color=INK2)
-ax.text(KX, 47, COUNT + " said how they'd play.\nThen they played 272 strategies.",
+ax.text(KX + 15, 61.8, BAR_KEY, ha="left", va="center", fontsize=21, color=INK2)
+ax.text(KX, 47, NOTE,
         ha="left", va="center", fontsize=18, color=MUTED, linespacing=1.5)
 
 # the grid of bars on the right
