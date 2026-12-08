@@ -1,5 +1,11 @@
 # Prisoner's Dilemma Analysis
 
+## Posts
+This repo holds the code behind my Substack series on the Iterated Prisoner's Dilemma and LLMs:
+
+1. [How Nice Should You Be According To Game Theory?](https://upsidedownmonkeys.substack.com/p/how-nice-should-you-be-game-theory) (13 Nov 2026). Code: `scripts/` (v2 analysis below) and `scripts/article1_figures/`.
+2. [Can Game Theory Tell Us Something About AI Agents Going Rogue?](https://upsidedownmonkeys.substack.com/p/can-game-theory-tell-us-something) (7 Dec 2026). Code: `scripts/llm_strategy_elicitation/` (asking the LLMs for their strategies), `scripts/article2_llm_field/` (the tournaments) and `scripts/article2_figures/` (the charts).
+
 ## Overview
 This project explores the Prisoner's Dilemma in game theory, focusing on the Iterated Prisoner's Dilemma (IPD) and recent tournament results. It aims to:
 
