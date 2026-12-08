@@ -27,6 +27,7 @@ bash make_all.sh OUT_DIR RESULTS_DIR     # refresh Part 2's data/ from the final
 | `llm_rank_lines.py ... length` | `llm_rank_by_length.png` (the same at 63, 77, 151, 156 and 308 turns, no noise) | `data/part1/ranks_by_setting.csv` |
 | `llm_m1_vs_m2.py` | `llm_m1_vs_m2.png` (one row per model, in the order of the memory-2 ranks at 63 turns: rank out of 282 as memory-1 and as memory-2, each number above its diamond, and a small filled diamond inside the hollow one where the two ranks are within five places; no known strategies on this chart; one panel per setting in the data: 63 turns, mean over the five lengths, 1% and 5% noise) | `data/part1/m2_ranks.csv` |
 | `llm_rank_lines.py data/part1/ranks_by_setting_m2.csv noise\|length --m2` | `llm_rank_noise_m2.png`, `llm_rank_by_length_m2.png` (282 players: the memory-2 strategies only, as lines with hollow diamonds; Grudger dotted for GPT-4o, the only one of the five whose memory-2 strategy still ranks with its known strategy) | `data/part1/ranks_by_setting_m2.csv` |
+| `llm_m2_circular.py` | `llm_m2_circular.png` (the two memory-2 charts in one figure, a circular bar chart in the layout of Article 1's `sse_circular.py`: one group of bars per setting, clockwise from the top, 63, 77, 151, 156 and 308 turns without noise, then 1% and 5% noise at 63 turns; in every group the five chatbots in the same order, Grudger as a dotted outline after GPT-4o, Tit for Tat as a dashed arc at its rank; a longer bar is a better rank, and each bar's mean rank is written outside the ring; its title and subtitle are checked against the data) | `data/part1/ranks_by_setting_m2.csv` |
 | `llm_new_rank.py` | `llm_new_rank.png` (one row per model grouped by maker, a bar through its memory-1, memory-2 and memory-3 ranks, its best and worst rank written above their diamonds, a dotted ring for the known strategy it plays like; one panel per setting in the data, two by two: 63 turns, mean over the five lengths, 1% and 5% noise) | `data/new_ranks.csv` |
 | `llm_memory_steps.py` | `llm_memory_steps.png` (every model with memory-1, -2 and -3 strategies, one small panel each: its rank with one, two and three rounds of memory, with no noise over all lengths, at 1% and at 5% noise; the no-noise ranks are written under each panel, and the dotted and dashed lines are the known strategy it plays like and Tit for Tat without noise) | `data/new_ranks.csv` |
 | `llm_new_rank_lines.py ... noise\|length` | `new_llm_rank_noise.png`, `new_llm_rank_by_length.png` (one panel: Claude Opus 5.5's memory-2 and memory-3 strategies in bold ink; the memory-2 strategies of GPT-6.1 Sol, GPT-6.1 Terra, GPT-5 and Claude Sonnet 4; Haiku 5.5's memory-1 GRIM with Grudger dotted in its colour; Tit for Tat dashed; a note, checked against the data, names every model without a line) | `data/new_ranks.csv` |
@@ -38,9 +39,10 @@ bash make_all.sh OUT_DIR RESULTS_DIR     # refresh Part 2's data/ from the final
 If a setting has fewer tournaments than planned (for example 308 turns while the run is still going), the length chart
 says so under its x label.
 
-Claims are checked before they are drawn: `prep_winners.py` recounts the winners' first places, and
-`llm_new_rank_lines.py` checks what its two titles say against `data/new_ranks.csv`. Either stops with a message if
-the data no longer supports the wording.
+Claims are checked before they are drawn: `prep_winners.py` recounts the winners' first places,
+`llm_new_rank_lines.py` checks what its two titles say against `data/new_ranks.csv`, and `llm_m2_circular.py` checks
+its title and the tournament counts in its subtitle. Each stops with a message if the data no longer supports the
+wording.
 
 Visual code (`style.py`), shared with Article 1: DejaVu Sans, blue = cooperate, orange = defect, circle = cooperate,
 square = defect, filled = the player, outline = the other player, a bar's blue share = chance of cooperating.
@@ -53,4 +55,6 @@ strategy it plays like (`PLAYS_LIKE`) is dotted in the same colour, a row of dot
 Tit for Tat is a dashed grey line; nothing else is drawn (`llm_m1_vs_m2` leaves the known strategies out too). On the line charts a known strategy is drawn only where it is
 very similar to the chatbot strategy on that chart: their mean ranks stay within ten places at all five game lengths
 without noise (`very_similar`). Each chart has one title, one subtitle line or two, and a key drawn with the marks
-themselves (`header`, `key_row`); lines are labelled at their right end (`end_labels`).
+themselves (`header`, `key_row`); lines are labelled at their right end (`end_labels`). The circular bar chart
+(`llm_m2_circular`) keeps the same grammar with bars: a chatbot is a filled bar, the known strategy a dotted outline in
+the same colour, Tit for Tat a dashed grey arc, and the key sits in the middle of the ring.
