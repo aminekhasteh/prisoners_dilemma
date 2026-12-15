@@ -1,25 +1,22 @@
-Data/10246247/*
-Data/combined_dataset.csv
-Data/combined_dataset.parquet
-Data/10246247/*.part
-Data/knight2026/
-Models/v2/
+data/external/
+Data/
+Models/
 .venv/
 __pycache__/
+*.pyc
 .DS_Store
 *.log
 .self-eval-scores.jsonl
 .render/
 
-# reference PDFs (tracked index lives in Studies/STUDIES_INDEX.md)
-Studies/*.pdf
+# reference PDFs (tracked index lives in studies/STUDIES_INDEX.md)
+studies/*.pdf
 notes/*.pdf
 
-# intermediate tournament pair archives and rendered article PNGs
-scripts/article2_llm_field/results*/pairs/
-scripts/article2_figures/figures/
+# intermediate tournament pair archives
+results/**/pairs/
 
 # secrets and fake test runs
 .env
 *.env
-scripts/llm_strategy_elicitation/results/raw/fake*
+data/elicitation/raw/fake*

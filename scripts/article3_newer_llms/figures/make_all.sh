@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Render all Article 3 (Newer LLMs, Memory-3, and Nash Exploitability) figures into OUT_DIR.
+# Optional 2nd argument RESULTS_DIR refreshes data/article3_newer_llms/figure_inputs/new_ranks.csv first.
+# Usage: bash make_all.sh [OUT_DIR] [RESULTS_DIR]
+set -euo pipefail
+cd "$(dirname "$0")"
+PY=${PY:-python3}
+OUT=${1:-../../../plots/article3_newer_llms}
+mkdir -p "$OUT"
+
+IN2=../../../data/article2_ai_agents_going_rogue/figure_inputs
+IN3=../../../data/article3_newer_llms/figure_inputs
+DATA3=../../../data/article3_newer_llms
+SHARED=../../shared/figures
+
+if [ -n "${2:-}" ]; then
+  $PY prep_new.py "$2" "$IN3"
+fi
+
+$PY "$SHARED/cover.py" "$IN2/llm_strategies.csv" "$OUT/article3_cover.png" --new="$DATA3/new_llm_memory1.csv" --dpi=180
+$PY "$SHARED/llm_strategies.py" "$IN2/llm_strategies.csv" "$OUT/new_llm_strategies.png" --new="$DATA3/new_llm_memory1.csv" --winners="$IN3/winners.csv"
+$PY llm_new_rank.py "$IN3/new_ranks.csv" "$OUT/llm_new_rank.png"
+$PY llm_memory_steps.py "$IN3/new_ranks.csv" "$OUT/llm_memory_steps.png"
+$PY llm_new_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/new_llm_rank_noise.png"
+if grep -q '^s308,' "$IN3/new_ranks.csv"; then
+  $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" length "$OUT/new_llm_rank_by_length.png"
+fi
+if [ -f "$IN3/sse_llm.csv" ]; then
+  $PY llm_sse.py "$IN3/sse_llm.csv" "$IN3/sse_field.csv" "$OUT/llm_sse.png"
+fi
+$PY ../nash/plot_nash.py "$OUT/nash_exploitability.png"
