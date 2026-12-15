@@ -43,8 +43,9 @@ if NEW:
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     TITLE = "Newer LLMs, different personalities"
     FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
-            "New models used 100 calls per question across two wordings (50 calls in one wording for Sonnet 5.5 xhigh). Older ones are from Pal et al. 2026 (Table S12).\n"
-            + effort_note(["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-6 Luna"], 125, pal=True))
+            "New models used 100 calls per question across two wordings (50 in one wording for Sonnet 5.5 xhigh).\n"
+            "Older ones are from Pal et al. 2026 (Table S12).\n"
+            + effort_note(["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-6 Luna"], 120, pal=True))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"

@@ -64,17 +64,17 @@ for y, d in zip(ys, rows):
             ax.scatter([x], [y], s=10, color=col, lw=0, zorder=6)
     # name and rank in the left margin, in axes-fraction x so they line up
     tag = "" if d["classic"] else "   m%d" % d["mem"]
-    ax.text(-0.04, y, d["label"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.6,
+    ax.text(-0.075, y, d["label"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.6,
             color=INK2 if d["classic"] else INK, style="italic" if d["classic"] else "normal",
             fontweight="normal" if d["classic"] else "bold")
     if tag:
-        ax.text(-0.025, y, "m%d" % d["mem"], transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=8.5,
+        ax.text(-0.055, y, "m%d" % d["mem"], transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=8.5,
                 color=MUTED)
-    ax.text(-0.56, y, rk(d["rank"]), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.6,
+    ax.text(-0.60, y, rk(d["rank"]), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.6,
             color=INK2 if d["classic"] else INK)
-ax.text(-0.56, -1.6, "rank", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=MUTED,
+ax.text(-0.60, -1.6, "rank", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=MUTED,
         fontweight="bold")
-ax.text(-0.04, -1.6, "strategy", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=MUTED,
+ax.text(-0.075, -1.6, "strategy", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=MUTED,
         fontweight="bold")
 ax.set_ylim(n - 0.4, -2.3); ax.set_yticks([])
 ax.set_xlim(-0.05, XMAX + 0.05); ax.set_xticks([0, 0.4, 0.8, 1.2, 1.6])
