@@ -12,7 +12,7 @@ from style import (label, setup, plt, INK, INK2, MUTED, GREY, TFT, header, bw, c
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
-SET = [("slen", "No noise, all lengths"), ("n1", "63 turns, 1% noise"), ("n5", "63 turns, 5% noise")]
+SET = [("slen", "No noise, all lengths"), ("n1", "1% noise, 63 turns"), ("n5", "5% noise, 63 turns")]
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: s[("n5", m, 3)])
@@ -21,9 +21,9 @@ PAIRED = [("k34r", "Grudger (GRIM)", color_of("Claude Haiku 5.5")),
           ("Defector", "Always Defect", color_of("Claude Sonnet 5.5"))]
 
 setup()
-W, H = 13.8, 6.8
+W, H = 14.4, 6.8
 fig = plt.figure(figsize=(W, H))
-LEFT, RIGHT, WGAP, BOTTOM = 0.055, 0.725, 0.12, 0.145
+LEFT, RIGHT, WGAP, BOTTOM = 0.055, 0.725, 0.14, 0.145
 top = header(fig, LEFT, "The second round of memory does most of the work",
              f"Every model with memory-1, -2 and -3 strategies, showing mean rank out of {N} across one, two and three rounds of memory.",
              [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
@@ -57,8 +57,9 @@ for idx, (ax, (key, head)) in enumerate(zip(axes, SET)):
     ax.set_xticks([1, 2, 3])
     ax.set_ylim(N + 8, -4)
     ax.set_yticks([1, 50, 100, 150, 200, 250, N])
-    ax.set_title(head, fontsize=11.5, fontweight="bold", color=INK, loc="left", pad=7)
-    ax.set_title("%d tournaments" % r[r.setting == key].tournaments.max(), fontsize=9.5, color=MUTED, loc="right", pad=7)
+    ax.set_title(head, fontsize=11.0, fontweight="bold", color=INK, loc="left", pad=18)
+    ax.text(0, 1.012, "%d tournaments" % r[r.setting == key].tournaments.max(), transform=ax.transAxes,
+            fontsize=9.2, color=MUTED, ha="left", va="bottom")
     bw(ax)
     ax.tick_params(labelsize=10.5)
 
