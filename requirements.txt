@@ -1,10 +1,13 @@
-# Python 3.12. On macOS, xgboost also needs: brew install libomp
+# Analysis, plotting, and elicitation environment (Python 3.12+; tournament replay scripts need axelrod==4.14.0 + gfortran in a separate venv).
+# On macOS, xgboost also needs: brew install libomp
 matplotlib==3.11.2
 numpy==2.5.3
 pandas==3.0.6
 polars==1.44.2
 pyarrow==25.0.1
+pypdf>=5.0
 scikit-learn==1.9.1
+scipy>=1.14
 shap==0.52.0
 xgboost==3.4.1
 anthropic>=2.13

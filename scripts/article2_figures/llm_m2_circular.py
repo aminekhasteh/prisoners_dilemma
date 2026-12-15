@@ -68,13 +68,13 @@ HEAD, ABOVE, BELOW, FOOT = 1.39, 0.30, 0.82, 0.62
 FH = HEAD + ABOVE + D + BELOW + FOOT
 fig = plt.figure(figsize=(FW, FH))
 top = header(fig, X0 / FW, "GPT-5 and Claude lead at every game length, but not at 5% noise",
-             f"Mean rank of each chatbot's memory-2 strategy, out of {N} players. A longer bar is a better rank.\n"
-             "No noise: 20 tournaments at each game length. Noise in 63-turn games: 13 tournaments at 1%, 7 at 5%.")
+             f"Mean rank of each LLM's memory-2 strategy, out of {N} players. A longer bar is a better rank.\n"
+             "No noise has 20 tournaments at each game length; noise in 63-turn games has 13 tournaments at 1% and 7 at 5%.")
 pairs = [(BARS[i - 1][1], label) for i, (_, label, _, kind) in enumerate(BARS) if kind == "partner"]
 fig.text(X0 / FW, 0.14 / FH,
          "In every group the bars stand in the order of the key, clockwise. A bar that reaches past the dashed arc ranked\n"
          "above Tit for Tat in that setting."
-         + "".join(f" {p} is the known strategy {c} plays like: same colour, dotted." for c, p in pairs),
+         + "".join(f" {p} is the known strategy {c} plays like, in the same colour and dotted." for c, p in pairs),
          ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)
 R = D / 2
 cx, cy = FW / 2, top * FH - ABOVE - R        # the ring's centre

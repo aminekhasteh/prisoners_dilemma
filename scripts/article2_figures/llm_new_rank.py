@@ -52,13 +52,13 @@ better = lambda m, k: all(r[(r.setting == st) & (r.model == m) & (r.memory == k)
                          < r[(r.setting == st) & (r.model == m) & (r.memory == 1)].mean_rank.iloc[0] for st, _ in SETTINGS)
 assert all(better(m, 2) for m in ("Claude Opus 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra")), "title no longer true"
 TITLE = ("More memory lifts Opus 5.5 and both GPT-6.1 models in every setting" if n > 1
-         else "The newer chatbots: some climb, some fall to the bottom")
+         else "The newer LLMs, some climb, some fall to the bottom")
 HEAD = 2.02                                              # title, two subtitle lines, the key and the panel titles
 H = HEAD + nr * PH + (nr - 1) * HGAP + BOTTOM
 fig.set_size_inches(W, H)
 header(fig, 0.02, TITLE,
-       f"All memory-1, -2 and -3 strategies in one {N}-player field: Knight et al.'s 272 plus {N - 272} chatbot strategies.\n"
-       "Numbers: each model's best and worst rank (bold where that is a memory-2 or memory-3 strategy).",
+       f"All memory-1, -2 and -3 strategies in one {N}-player field (Knight et al.'s 272 plus {N - 272} LLM strategies).\n"
+       "Numbers show each model's best and worst rank (bold for memory-2 or memory-3).",
        [("m1", INK2, "memory-1 (sees the last round)"), ("m2", INK2, "memory-2 (last two)"),
         ("m3", INK2, "memory-3 (last three)"), ("ring", INK2, "the known strategy it plays like")])
 PW = (W - LEFT - RIGHT - (nc - 1) * WGAP) / nc
@@ -115,8 +115,8 @@ for ax in axes[:, 0]:                                               # first colu
     for gy, g in groups:
         ax.annotate(g, (0, gy), xycoords=tr, xytext=(-9, 0), textcoords="offset points", ha="right", va="center",
                     fontsize=10, fontweight="bold", color=MUTED, annotation_clip=False)
-fig.text(0.02, 0.14 / H, "Bold names: asked by us in 2026, at each API's default effort unless it says xhigh. "
-         "Pal et al.: the paper's own strategies and settings.", fontsize=9.5, color=MUTED, va="bottom")
+fig.text(0.02, 0.14 / H, "Bold names were asked by us in 2026 at each API's default effort unless marked xhigh. "
+         "Pal et al. rows use the paper's own strategies and settings.", fontsize=9.5, color=MUTED, va="bottom")
 fig.supxlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, y=(BOTTOM - 0.66) / H,
               x=(LEFT + (W - RIGHT)) / 2 / W)
 fig.savefig(out, dpi=DPI)

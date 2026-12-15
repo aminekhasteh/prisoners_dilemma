@@ -31,13 +31,6 @@ def setup():
     plt.rcParams.update({"font.family": ["DejaVu Sans"], "savefig.facecolor": "white", "figure.facecolor": "white"})
 
 
-def axes_style(ax):
-    ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
-    for s in ("top", "right"): ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"): ax.spines[s].set_color(LINE)
-    ax.tick_params(colors=MUTED, labelsize=11)
-
-
 def titles(fig, x, y, title, sub, gap=0.012):
     """Title with its subtitle underneath; gap is the space between them, as a fraction of the figure height."""
     fig.text(x, y, title, fontsize=16, fontweight="bold", color=INK, va="bottom")
@@ -98,7 +91,7 @@ THOUGHT = {"Claude Opus 5.5": "thought in 84-89% of calls", "Claude Sonnet 5.5":
 def effort_note(models, width=150, pal=False):
     """A note for the models a chart shows: what the effort in their labels means and how often they thought."""
     import textwrap
-    parts = ["%s: %s" % (label(m), THOUGHT[m]) for m in models if m in THOUGHT]
+    parts = ["%s (%s)" % (label(m), THOUGHT[m]) for m in models if m in THOUGHT]
     claude = any(m.startswith("Claude") for m in models)
     gpt = any(m.startswith("GPT-6") for m in models)
     head = "Effort is each API's default unless it says xhigh" if claude or gpt else "Settings"
@@ -106,19 +99,8 @@ def effort_note(models, width=150, pal=False):
         head += "; Claude models decide for themselves whether to think"
     text = head + ". " + "; ".join(parts) + "."
     if pal:
-        text += " Pal et al.'s rows: the paper's settings (temperature 0, except GPT-5 at reasoning effort high; their Table S1)."
+        text += " Pal et al.'s rows use the paper's settings (temperature 0, except GPT-5 at high reasoning effort, Table S1)."
     return "\n".join(textwrap.wrap(text, width))
-
-
-def theme_minimal(ax):
-    """ggplot2's theme_minimal: no panel border, axis lines or tick marks; major and minor gridlines in grey92
-    (minor ones half as wide); axis text in grey30."""
-    from matplotlib.ticker import AutoMinorLocator
-    for s in ax.spines.values(): s.set_visible(False)
-    ax.xaxis.set_minor_locator(AutoMinorLocator(2)); ax.yaxis.set_minor_locator(AutoMinorLocator(2))
-    ax.grid(which="major", color="#ebebeb", lw=1.0); ax.grid(which="minor", color="#ebebeb", lw=0.5)
-    ax.set_axisbelow(True)
-    ax.tick_params(which="both", length=0, colors="#4d4d4d", labelsize=11)
 
 
 def theme_bw(ax, minor_x=True, minor_y=True):
@@ -148,15 +130,13 @@ PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LL
               "Claude Opus 5.5": "Forgiver", "Claude Sonnet 5.5": "Always Defect", "Claude Haiku 5.5": "Grudger (GRIM)",
               "Claude Sonnet 5.5 (effort xhigh)": "Grudger (GRIM)", "GPT-6.1 Sol": "between Tit for Tat and GRIM",
               "GPT-6.1 Terra": "Grudger (GRIM)", "GPT-6 Luna": "Always Defect",
-              "Llama 3.3 70B (2026 rerun)": "WSLS", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
+              "Llama 3.3 70B (2026 rerun)": "between WSLS and Forgiver", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
 
-# Paired colours (Amin, 2026-12-02): a chatbot and the known strategy it plays like share a colour; the chatbot is a
-# solid line (or a diamond), the known strategy is dotted. Pal et al.'s five keep their LLMS colours. The newer models
-# take a colour from their strategy's family (GRIM: ambers, Always Defect: maroon); Haiku is a darker amber than Terra
-# because both can be lines on the same chart. Models with no single partner (Forgiver, Sol) stay dark grey or ink.
+# Paired colours (Amin, 2026-12-02): a model and the known strategy it plays like share a colour; the model is a
+# solid line (or a diamond), the known strategy is dotted. Pal et al.'s five keep their LLMS colours.
 NEW_COLOR = "#3d3c39"
-PAIR_COLOR = {"Claude Haiku 5.5": "#8f5b00", "GPT-6.1 Terra": "#eda100", "Claude Sonnet 5.5 (effort xhigh)": "#eda100",
-              "Claude Sonnet 5.5": "#8c1d40", "GPT-6 Luna": "#8c1d40",
+PAIR_COLOR = {"Claude Haiku 5.5": "#7a4900", "GPT-6.1 Terra": "#eda100", "Claude Sonnet 5.5 (effort xhigh)": "#b5651d",
+              "GPT-6.1 Sol": "#00798c", "Claude Sonnet 5.5": "#8c1d40", "GPT-6 Luna": "#c44e52",
               "Llama 3.3 70B (2026 rerun)": "#1baf7a", "Gemini 2.5 Pro (2026 rerun)": "#008300"}
 GREY = "#8a8985"   # Tit for Tat: one quiet dashed grey line on every chart
 PARTNER_LABEL = {"k34r": "Grudger", "GTFT: 0.33": "Generous Tit for Tat", "Win-Stay Lose-Shift": "Win-Stay Lose-Shift",
@@ -189,8 +169,8 @@ def very_similar(ranks, partner_ranks):
 
 
 def plays_like(model):
-    """The line under a model's name: 'plays like Grudger', 'between WSLS and Forgiver'."""
-    like = PLAYS_LIKE[model].replace(" (GRIM)", "")
+    """The line under a model's name: 'plays like Grudger (GRIM)', 'between WSLS and Forgiver'."""
+    like = PLAYS_LIKE[model]
     return like if like.startswith("between") else "plays like " + like
 
 
@@ -259,10 +239,10 @@ def sample(parent, x0, x1, y, kind, color, transform, lw=None):
     elif kind == "dot":
         parent.add_artist(Line2D([xm], [y], marker="o", ms=4.2, mfc=color, mec=color, ls="", **kw))
     else:
-        if kind in ("llm", "llm2", "llm3", "line"):
+        if kind in ("llm", "llm1", "llm2", "llm3", "line"):
             parent.add_artist(Line2D([x0, x1], [y, y], color=color, lw=lw or 2.2, solid_capstyle="round", **kw))
         mk = dict(marker="D", ls="", transform=transform, clip_on=False, zorder=9)
-        if kind in ("llm", "m1"):
+        if kind in ("llm", "llm1", "m1"):
             parent.add_artist(Line2D([xm], [y], ms=6.6, mfc=color, mec="white", mew=1.0, **mk))
         elif kind in ("llm2", "llm3", "m2", "m3"):
             parent.add_artist(Line2D([xm], [y], ms=6.0, mfc="white", mec=color, mew=1.7, **mk))
@@ -276,7 +256,7 @@ def key_row(fig, x, y, items, fontsize=10.5, color=MUTED, gap=0.3, width=0.36, r
     fractions; gap (between items) and width (of a line sample) are inches. The row always ends before right: the
     gaps close up first, then the type gets a little smaller."""
     r = fig.canvas.get_renderer(); W = fig.get_size_inches()[0]
-    wide = lambda kind: width if kind in ("llm", "llm2", "llm3", "line", "twin", "tft") else 0.2 if kind == "ring" else 0.14
+    wide = lambda kind: width if kind in ("llm", "llm1", "llm2", "llm3", "line", "twin", "tft") else 0.2 if kind == "ring" else 0.14
     while True:
         probes = [fig.text(0, 0, text, fontsize=fontsize) for _, _, text in items]
         widths = [t.get_window_extent(r).width / fig.dpi for t in probes]

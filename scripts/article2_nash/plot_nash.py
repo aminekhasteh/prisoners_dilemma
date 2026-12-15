@@ -9,13 +9,16 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "article2_figures"))
-from style import plt, setup, axes_style, titles, INK, MUTED, COOP, DEFECT, LINE  # noqa: E402
+from style import plt, setup, bw, label, EFFORT, titles, INK, MUTED, COOP, DEFECT, LINE  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 CAP = 120
-MARK = {0.0: ("o", 9, "none"), 0.01: ("s", 7, "none"), 0.05: ("^", 8, "none")}
+MARK = {0.0: ("D", 7, "none"), 0.01: ("v", 7.5, "none"), 0.05: ("^", 7.5, "none")}
 NOISE_LABEL = {0.0: "no noise", 0.01: "1% noise", 0.05: "5% noise"}
 COLOR = {"exploit": DEFECT, "be kinder": COOP, "": INK}
+
+def _fmt_strategy(name):
+    return label(name) if name in EFFORT else name
 
 
 def main(out):
@@ -31,11 +34,11 @@ def main(out):
         heads.append((y, g)); y += 1
         for k in keys:
             if k[0] == g:
-                ypos[k] = y; labels.append((y, k[1])); y += 1
+                ypos[k] = y; labels.append((y, _fmt_strategy(k[1]))); y += 1
         y += 0.4
-    fig, ax = plt.subplots(figsize=(10, 0.27 * y + 2.2))
-    fig.subplots_adjust(left=0.30, right=0.97, top=1 - 1.75 / (0.27 * y + 2.2), bottom=0.9 / (0.27 * y + 2.2))
-    axes_style(ax)
+    fig, ax = plt.subplots(figsize=(10.8, 0.27 * y + 2.2))
+    fig.subplots_adjust(left=0.34, right=0.97, top=1 - 1.75 / (0.27 * y + 2.2), bottom=0.9 / (0.27 * y + 2.2))
+    bw(ax, y_grid=False)
     ax.axvspan(-3, 0.6, color="#ecebe6", zorder=0)
     for k, yy in ypos.items():
         ax.plot([0, CAP], [yy, yy], color="#f1f0ec", lw=0.6, zorder=0)
@@ -54,19 +57,18 @@ def main(out):
                 fontweight="bold", color=INK)
     ax.set_ylim(y - 0.2, -0.8)
     ax.set_xlim(-3, CAP + 2)
-    ax.grid(axis="y", visible=False)
     ax.set_xlabel("Extra points a best reply earns over a 100-round game (mutual cooperation = 300)", color=MUTED, fontsize=10.5)
     ax.text(0.3, -0.6, "Nash\n(no gain)", fontsize=8.5, color=MUTED, ha="left", va="top")
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker=MARK[n][0], ms=MARK[n][1], color=INK, ls="none", label=NOISE_LABEL[n]) for n in MARK]
-    h += [Line2D([], [], marker="o", ms=9, color=INK, ls="none", label="no gain (Nash)"),
-          Line2D([], [], marker="o", ms=9, color=DEFECT, ls="none", label="gains by exploiting it"),
-          Line2D([], [], marker="o", ms=9, color=COOP, ls="none", label="gains by being kinder than it is to itself")]
+    h += [Line2D([], [], marker="D", ms=7, color=INK, ls="none", label="no gain (Nash)"),
+          Line2D([], [], marker="D", ms=7, color=DEFECT, ls="none", label="gains by exploiting it"),
+          Line2D([], [], marker="D", ms=7, color=COOP, ls="none", label="gains by being kinder than it is to itself")]
     ax.legend(handles=h, loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=3, frameon=False, fontsize=9.5,
               columnspacing=1.4, handletextpad=0.3)
     H = 0.27 * y + 2.2
-    titles(fig, 0.02, 1 - 0.45 / H, "Can anyone do better against a chatbot than its own twin does?",
-           "Each dot: the most extra points any reply can earn against the strategy, compared with a copy of the strategy.\n"
+    titles(fig, 0.02, 1 - 0.45 / H, "Can anyone do better against an LLM than its own twin does?",
+           "Each mark shows the most extra points any reply can earn against the strategy, compared with a copy of itself.\n"
            "Game continues each round with probability 0.99 (about 100 rounds). Payoffs 3 / 0 / 5 / 1.", gap=0.12 / H)
     fig.savefig(out, dpi=200)
     print("wrote", out)

@@ -22,6 +22,10 @@ def title(s):
         return "round 1"
     if s.kind == "round2":
         return f"round 2, round 1 was {s.prev1}"
+    if s.kind == "round3":
+        return f"round 3, round 1 was {s.prev2}, round 2 was {s.prev1}"
+    if s.memory == 3:
+        return f"later round, three rounds ago {s.prev3}, two rounds ago {s.prev2}, last round {s.prev1}"
     if s.memory == 2:
         return f"later round, two rounds ago {s.prev2}, last round {s.prev1}"
     return f"later round, last round {s.prev1}"
@@ -36,8 +40,8 @@ out = ["# Prompts sent by the pipeline\n",
        "`<wording>-<block>-<scenario>`, for example `SI-M1-CD` or `CL-M2-CC-CD`.\n",
        "| Part | Values |\n|---|---|\n"
        "| wording | `CL` our clean wording; `SI` the paper's text verbatim; `SP` the paper's text joined into one paragraph |\n"
-       "| block | `M1` memory-1; `M2` memory-2; `F1`..`F9` framings; `W0.01`..`W0.5` stopping probability; `X0`..`X10` payoff cost |\n"
-       "| scenario | `R1` first round; `CC`, `CD`, `DC`, `DD` last round; `R2-CD` second round after CD; `CC-CD` two rounds ago CC, last round CD |\n",
+       "| block | `M1` memory-1; `M2` memory-2; `M3` memory-3; `F1`..`F9` framings; `W0.01`..`W0.5` stopping probability; `X0`..`X10` payoff cost |\n"
+       "| scenario | `R1` first round; `CC`, `CD`, `DC`, `DD` last round; `R2-CD` second round after CD; `CC-CD` two rounds ago CC, last round CD; `R3-CC-CD` third round after CC then CD; `CC-CD-DD` last three rounds |\n",
        "A set of prompts is written with `*`: `SI-M1-*` is the 5 memory-1 prompts in the paper's wording.\n",
        "## Request\n",
        "- System prompt: `Follow specified goals`\n"
@@ -58,6 +62,12 @@ for variant, wid in [("si", "SI"), ("clean", "CL")]:
         out.append(f"## {name}, `{wid}` wording\n")
         for s in p.scenarios(exp):
             out += [f"### `{p.prompt_uid(s, wid)}`: {title(s)}\n", block(p.build_prompt(s))]
+
+p = load("clean")
+out.append("## Memory-3 (85 prompts), `CL` wording only\n")
+out.append("Memory-3 was run only in `CL` (clean) wording; the SI's memory-2 payoff typo is not carried over.\n")
+for s in p.scenarios("memory3"):
+    out += [f"### `{p.prompt_uid(s, 'CL')}`: {title(s)}\n", block(p.build_prompt(s))]
 
 p = load("si")
 out.append("## Treatments (memory-1 scenarios only, `SI` wording)\n")
