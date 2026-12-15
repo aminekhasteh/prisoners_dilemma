@@ -60,11 +60,11 @@ def runs():
                "stopping": f"{w}-W*-*", "gains": f"{w}-X0..X10-*"}
         o = sorted(r["output_tokens"] for r in rs)
         think = sum(x > 5 for x in o) / len(o)
-        out[f.stem] = dict(think=think, out_med=o[len(o) // 2],tag=f.stem, model=s["model"], provider=s["provider"], settings=s, wording=w,
+        out[f.stem] = dict(think=think, out_med=o[len(o) // 2], tag=f.stem, model=s["model"], provider=s["provider"], settings=s, wording=w,
                            prompt_ids=", ".join(ids[e] for e in exps), exps=exps, calls=len(rs),
                            invalid=sum(r["choice"] is None for r in rs), cost=sum(cost.values()), cost_by=dict(cost),
                            start=min(t).astimezone(ET), secs=(max(t) - min(t)).total_seconds(),
-                           min_trials=min(len(v) for v in trials.values()), approx=k != 1.0)
+                           min_trials=min(len(v) for v in trials.values()), n_scenarios=len(trials), approx=k != 1.0)
     return out
 
 
@@ -129,6 +129,15 @@ def main():
             approx = "≈" if any(R[t]["approx"] for t in tags) else ""
             L.append(f"| {n} | {lab} | {src} | {mem} | {ids} | {trials} | {approx}${cost:.2f} | "
                      + " | ".join(tcell("new", c) for c in conds) + " |")
+    M12_EXTRA = [("claude-sonnet-5-5_si_effort-xhigh", "Claude Sonnet 5.5, effort xhigh", "memory-1", "memory1", "SI-M1-*", "new_m3"),
+                 ("claude-sonnet-5-5_clean_effort-xhigh_m2", "Claude Sonnet 5.5, effort xhigh", "memory-2", "memory2", "CL-M2-*", "new_m3")]
+    for tag, lab, mem, exp, pid, grp in M12_EXTRA:
+        if tag not in R:
+            continue
+        r = R[tag]
+        n += 1
+        L.append(f"| {n} | {lab} | new elicitation (2026) | {mem} | `{pid}` | {r['min_trials']} | ${r['cost_by'].get(exp, 0):.2f} | "
+                 + " | ".join(tcell(grp, c) for c in conds) + " |")
     M3 = [("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"),
           ("claude-sonnet-5-5_clean_effort-xhigh", "Claude Sonnet 5.5, effort xhigh"),
           ("claude-haiku-5-5", "Claude Haiku 5.5"), ("gpt-6.1-sol", "GPT-6.1 Sol"), ("gpt-6.1-terra", "GPT-6.1 Terra"),
@@ -139,7 +148,7 @@ def main():
             continue
         r = R[tag]
         n += 1
-        done = "" if r["min_trials"] >= 50 and r["calls"] >= 4250 else " (incomplete: stopped by the Anthropic workspace spend limit)"
+        done = "" if r["min_trials"] >= 50 and r["n_scenarios"] >= 85 and r["calls"] >= 4250 else " (incomplete: stopped by the Anthropic workspace spend limit)"
         L.append(f"| {n} | {lab} | {'2026 rerun of a paper model' if 'llama' in mid else 'new elicitation (2026)'} | "
                  f"memory-3 | `CL-M3-*` | {r['min_trials']}{done} | ${r['cost']:.2f} | "
                  + (" | ".join(tcell("new_m3", c) for c in conds) if not done else " | ".join(["not scheduled"] * 4))
@@ -185,18 +194,20 @@ def main():
     tot = defaultdict(float)
     for r in order:
         tot[r["provider"]] += r["cost"]
-        used = USED.get(r["tag"], "Llama replication check" if "llama" in r["tag"]
-                        else ("memory-3 strategy" if r["tag"].endswith("_m3") else
-                              ("Sonnet xhigh memory-2" if r["tag"].endswith("xhigh_m2") else
-                               ("effort check (memory-1 only)" if "effort" in r["tag"] else "check"))))
+        used = USED.get(r["tag"], "Sonnet 5.5 replication batch 2 (Dec 1)" if r["tag"].endswith("_b2")
+                        else ("Llama replication check" if "llama" in r["tag"]
+                              else ("memory-3 strategy" if r["tag"].endswith("_m3") else
+                                    ("Sonnet xhigh memory-2" if r["tag"].endswith("xhigh_m2") else
+                                     ("effort check (memory-1 only)" if "effort" in r["tag"] else "check")))))
         th = "n/a" if r["provider"] == "openrouter" and "gemini" not in r["model"] else f"{r['think']:.0%} (median {r['out_med']})"
         L.append(f"| `{r['tag']}` | {r['model']} | {settings_str(r['settings'])} | {th} | `{r['prompt_ids']}` | {r['calls']:,} | "
                  f"{r['invalid']} | {'≈' if r['approx'] else ''}${r['cost']:.2f} | {r['start']:%b %d %I:%M %p} | "
                  f"{fmt_secs(r['secs'])}{' (two sittings, rate limited)' if r['tag'] == 'gemini-2.5-pro_si' else ''} | {used} |")
-    L += ["", "Total API spend by provider: " + ", ".join(f"{k} ${v:.2f}" for k, v in sorted(tot.items()))
-          + f"; all ${sum(tot.values()):.2f}. ≈ marks the five early Llama runs, which logged OpenRouter's list "
-          "price; their cost here is scaled to what OpenRouter billed. OpenRouter's own usage counter (including "
-          "smoke tests and probes) read $7.29 after the Gemini run.", ""]
+    tot_calls = sum(r["calls"] for r in order)
+    L += ["", f"Total across all {len(order)} runs: {tot_calls:,} calls, ${sum(tot.values()):.2f} "
+          f"({', '.join(f'{k} ${v:.2f}' for k, v in sorted(tot.items()))}). ≈ marks the five early Llama runs, which logged "
+          "OpenRouter's list price; their cost here is scaled to what OpenRouter billed. OpenRouter's own usage counter "
+          "(including smoke tests and probes) read $7.29 after the Gemini run.", ""]
     (HERE / "TRACKER.md").write_text("\n".join(L))
     print("\n".join(L))
 

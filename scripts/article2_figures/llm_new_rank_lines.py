@@ -27,11 +27,11 @@ PAL = {short: col for short, _, col in LLMS.values()}
 # (model as in the data, memory, label, colour, line width)
 SERIES = [(HERO, 2, label_short(HERO) + ", m2", INK, 3.2),
           (HERO, 3, label_short(HERO) + ", m3", INK, 1.7),
-          ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol"), MUTED, 2.0),
-          ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra"), color_of("GPT-6.1 Terra"), 2.0),
+          ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol") + ", m2", color_of("GPT-6.1 Sol"), 2.0),
+          ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra") + ", m2", color_of("GPT-6.1 Terra"), 2.0),
           ("Claude Haiku 5.5", 1, label_short("Claude Haiku 5.5") + ", m1", color_of("Claude Haiku 5.5"), 2.0),
-          ("GPT-5", 2, "GPT-5 (Pal et al.)", PAL["GPT-5"], 2.0),
-          ("Claude Sonnet 4", 2, "Claude Sonnet 4 (Pal et al.)", PAL["Claude Sonnet 4"], 2.0)]
+          ("GPT-5", 2, "GPT-5 (Pal et al.), m2", PAL["GPT-5"], 2.0),
+          ("Claude Sonnet 4", 2, "Claude Sonnet 4 (Pal et al.), m2", PAL["Claude Sonnet 4"], 2.0)]
 LENGTHS = ["s63", "s77", "s151", "s156", "s308"]
 at_lengths = lambda model, mem: [s[(k, model, mem)] for k in LENGTHS]
 # the known strategy drawn next to a line: the one the model plays like, if the two rank alike at every game length
@@ -49,7 +49,7 @@ if mode == "noise":
     planned = [20, 13, 7]
     xlabel = "Chance that any single move gets flipped by accident"
     title = "At 5% noise, only Opus 5.5 with memory-2 or -3 still beats Tit for Tat"
-    sub = f"Mean rank out of {N} players in 63-turn games: 20 tournaments with no noise, 13 at 1% and 7 at 5%."
+    sub = f"Mean rank out of {N} players in 63-turn games (20 no-noise, 13 at 1% and 7 at 5%)."
     last = r[(r.setting == "n5") & (r.Name != TFT)]
     ahead = last[last.mean_rank < s[("n5", TFT, 1)]].Name.tolist()
     assert sorted(ahead) == ["LLM-m2: " + HERO, "LLM-m3: " + HERO], f"title no longer true, ahead of Tit for Tat at 5% noise: {ahead}"
@@ -59,7 +59,7 @@ else:
     planned = [20] * 5
     xlabel = "Game length (turns per match)"
     title = "In longer games, Opus 5.5 climbs and the GPT-6.1 models slip"
-    sub = f"Mean rank out of {N} players, no noise: 20 tournaments at each of the five game lengths."
+    sub = f"Mean rank out of {N} players with no noise (20 tournaments at each of the five game lengths)."
     move = lambda m: s[(keys[-1], m, 2)] - s[(keys[0], m, 2)]
     assert move(HERO) < 0 < min(move("GPT-6.1 Sol"), move("GPT-6.1 Terra")), "title no longer true"
 for m in HIDDEN:   # the note under the chart says so
@@ -68,12 +68,12 @@ counts = [int(r[r.setting == k].tournaments.max()) for k in keys]
 ticks = [t if c >= p else f"{t}\n({c} of {p} tournaments)" for t, c, p in zip(ticks, counts, planned)]
 
 setup()
-fig, ax = plt.subplots(figsize=(10.4, 6.5))
+fig, ax = plt.subplots(figsize=(10.8, 6.5))
 LEFT = 0.082
 top = header(fig, LEFT, title, sub, [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
-                                     ("twin", INK2, "the known strategy it plays like, in the same colour"),
+                                     ("twin", INK2, "Grudger (Haiku m1's classic twin)"),
                                      ("tft", GREY, "Tit for Tat")])
-fig.subplots_adjust(left=LEFT, right=0.655, bottom=0.188, top=top)
+fig.subplots_adjust(left=LEFT, right=0.635, bottom=0.188, top=top)
 xs = list(range(len(keys)))
 ax.set_xlim(-0.28, xs[-1] + 0.13)
 tft = [float(s[(k, TFT, 1)]) for k in keys]
@@ -85,7 +85,7 @@ for model, mem, lab, col, lw in SERIES:
     hero = model == HERO
     ax.plot(xs, v, color=col, lw=lw, zorder=6 if hero else 3, solid_capstyle="round")
     diamonds(ax, xs, v, col, memory=mem, s=64 if hero else 50, zorder=7 if hero else 4)
-    labels.append(dict(y=v[-1], name=lab, value=rank_text(v[-1]), kind="line", color=col, lw=lw, bold=hero))
+    labels.append(dict(y=v[-1], name=lab, value=rank_text(v[-1]), kind="llm" if mem == 1 else f"llm{mem}", color=col, lw=lw, bold=hero))
     worst = max(worst, max(v))
     if (model, mem) in PARTNER:   # over its chatbot's line and under its diamonds
         p = [float(s[(k, PARTNER[(model, mem)], 1)]) for k in keys]
@@ -102,7 +102,7 @@ ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
 bw(ax)
 ax.tick_params(labelsize=11.5)
 end_labels(ax, xs[-1], labels)
-fig.text(LEFT, 0.02, "Not shown: GPT-4o, %s, Gemini 2.5 Pro and Llama 3.3 70B (the paper's and ours), the drawn models'\n"
+fig.text(LEFT, 0.02, "Omitted here are GPT-4o, %s, Gemini 2.5 Pro and Llama 3.3 70B (the paper's and ours), the drawn models'\n"
          "other memory versions, and %s and %s, which stay below %dth."
          % (label("Claude Sonnet 5.5 (effort xhigh)"), label(HIDDEN[0]), label(HIDDEN[1]), FLOOR),
          ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)

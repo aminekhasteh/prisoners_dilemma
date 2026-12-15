@@ -7,7 +7,7 @@ models are dark grey diamonds, as in the other figures.
 Usage: python3 cover.py data/llm_strategies.csv out.png [--new=data/new_llm_memory1.csv] [--dpi=150]"""
 import sys
 import pandas as pd
-from style import label, setup, plt, INK, INK2, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, color_of, setup, plt, INK, INK2, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle, FancyBboxPatch
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -22,12 +22,15 @@ OUTCOMES = ["p0", "CC", "CD", "DC", "DD"]
 if NEW:   # all eleven, one group per maker, a model's predecessor first
     nw = pd.read_csv(NEW).set_index("label")
     old = lambda m: (LLMS["LLM: " + m][0] + " (Pal et al.)", None, LLMS["LLM: " + m][2], d.loc["LLM: " + m, OUTCOMES])
-    new = lambda m, col=NEWC: (label(m), None, col, nw.loc[m, OUTCOMES])
+    new = lambda m, col=None: (label(m), None, col or color_of(m), nw.loc[m, OUTCOMES])
+    llama_key = "Llama 3.3 70B (2026 rerun)"
     GROUPS = [[old("Claude Sonnet 4"), new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
               [old("GPT-4o"), old("GPT-5"), new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")],
-              [old("Gemini 2.5 Pro"), new("Llama 3.3 70B (2026 rerun)", LLMS["LLM: Llama 3.3 70B"][2])]]   # Part 2: our Llama, the paper's Gemini
-    COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Eleven chatbots", 6.9, 3.4, 4.4, 21, 2.1, 91.5
-    BAR_KEY, NOTE = "chance of cooperating", COUNT + " said how they'd play.\nThen they played 272 strategies."
+              [old("Gemini 2.5 Pro"), ("Llama 3.3 70B (no thinking, my answers)", None, color_of(llama_key), nw.loc[llama_key, OUTCOMES])]]
+    COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Eleven LLMs", 6.9, 3.4, 4.4, 21, 2.1, 91.5
+    BAR_KEY = "probability of cooperating"
+    NOTE = ("How eleven LLMs would play the\nIterated Prisoner's Dilemma.\n"
+            "Each bar shows how likely each is to\ncooperate (blue) or defect (orange).")
 else:
     GROUPS = [[(LLMS[n][0], SHORT[n], LLMS[n][2], d.loc[n, OUTCOMES]) for n in ORDER]]
     COUNT, PITCH, GROUP_GAP, BH, NAME_PT, DIAMOND_R, Y_FIRST = "Chatbots", 17.5, 0.0, 7.0, 22, 2.6, 87.0

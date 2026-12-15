@@ -130,7 +130,7 @@ S11 counts / 50 match the S25 means in all 105 cells.
 (own move first) and the paper's label in `note`. `treatment` is `framing` (value = the added sentence, worded as in
 Table S22), `stopping_w` or `equal_gains_x`.
 
-### Memory-2 players (planned, not yet in run_llm_field.py)
+### Memory-2 players (`run_m2_field.py`)
 
 A `MemoryTwoLLM(axl.Player)` with p0, four round-2 probabilities and sixteen later-round probabilities: move 1 uses
 p0; move 2 looks up (own, opponent) in round 1; from move 3 on it looks up (round t-2 outcome, round t-1 outcome). Like
@@ -183,7 +183,20 @@ Article 1's SSE (distance from the zero-determinant plane, `knight272/build_data
   cooperative path (first move, then after one, two, three rounds of CC) is exactly 1; `p_never_first_63` is the chance
   of 63 rounds without defecting first against a nice opponent. `nice_played` / `share_defected_first` check the same
   thing in the replayed matches; the two labels agree for all 35 players (23 nice, 12 nasty). Borderline nasty:
-  Terra m3 and Haiku m2 (P(C | CC) 0.98, one defection in 50 trials), Gemini m2 (0.90).
+  Terra m3 (`round1` `p0` = 0.98, 49/50) and Haiku m2 (`round2 CC` = 0.98, 98/100 pooled), Gemini m2 (`round2 CC` = 0.90).
+
+## Results directory index
+
+| Directory | Field | Contents |
+|---|---|---|
+| `results/` | 277 players | Pal et al. memory-1 field + `outcomes/` (C5 replay vs 127 nasty strategies) |
+| `results_m2/` | 282 players | Pal et al. memory-1 + memory-2 field (Article 2 Part 1) |
+| `results_new/` | 297 players | Intermediate field adding 8 m1 + 7 m2 2026 elicitations |
+| `results_m3/` | 307 players | Final Article 3 field (+ 8 m3 + Sonnet 5.5 xhigh m1/m2) + `llm_sse.csv` |
+| `results_clean/` | 293 players | Single-wording (`clean`) depth control (7 models x 3 depths, 63 turns + noise) |
+| `results_variants/` | 307 players | C2 Jeffreys Beta resampling checks |
+| `results_variants_binom/` | 307 players | C2 Binomial resampling checks (63 turns and Sonnet xhigh 308 turns) |
+| `results_variants_c3/` | 307 players | C3 rule ablations (Opus m2, Sonnet xhigh m1, GPT-5 m2) |
 
 `nice -n 19 python sse_llm.py --play --reps 20 --processes 2` took 3 min on boo-server-smol next to a 4-process run.
 

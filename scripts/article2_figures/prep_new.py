@@ -1,6 +1,6 @@
-"""Ranks of every LLM player in the field with the new models (Knight's 272 + Pal's 5 memory-1 and 5 memory-2 + 15 from
-the new elicitation = 297 players). Usage: python3 prep_new.py RESULTS_NEW_DIR data
-RESULTS_NEW_DIR = scripts/article2_llm_field/results_new. Reads standard_per_tournament.csv (all five lengths; if it
+"""Ranks of every LLM player in the final 307-player field (Knight's 272 + Pal's 5 memory-1 and 5 memory-2 + 25 from
+our 2026 elicitations = 307 players). Usage: python3 prep_new.py RESULTS_M3_DIR data
+RESULTS_M3_DIR = scripts/article2_llm_field/results_m3. Reads standard_per_tournament.csv (all five lengths; if it
 is missing, standard63_per_tournament.csv, 63 turns only), noise1_per_tournament.csv and noise5_per_tournament.csv,
 whichever exist. Writes data/new_ranks.csv: one row per (setting, player) for every LLM player and Tit for Tat
 (k92r), with model (name without the memory prefix), memory (1, 2 or 3), source, mean_rank, tournaments and players

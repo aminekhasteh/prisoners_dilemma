@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
-from style import label, EFFORT, setup, plt, INK, INK2, MUTED, LINE, GRID, COOP, DEFECT, titles
+from style import label, EFFORT, setup, plt, INK, INK2, MUTED, LINE, GRID, COOP, DEFECT, titles, bw
 
 llm = pd.read_csv(sys.argv[1]); field = pd.read_csv(sys.argv[2]); out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
@@ -79,23 +79,22 @@ ax.text(-0.04, -1.6, "strategy", transform=ax.get_yaxis_transform(), ha="right",
 ax.set_ylim(n - 0.4, -2.3); ax.set_yticks([])
 ax.set_xlim(-0.05, XMAX + 0.05); ax.set_xticks([0, 0.4, 0.8, 1.2, 1.6])
 ax.xaxis.tick_top(); ax.xaxis.set_label_position("top")
-ax.tick_params(axis="x", colors=MUTED, labelsize=10, length=0)
-for s in ax.spines.values(): s.set_visible(False)
-for xv in (0, 0.4, 0.8, 1.2, 1.6):
-    ax.axvline(xv, color=GRID, lw=0.8, zorder=0)
-ax.set_xlabel("SSE: distance from a zero-determinant strategy (0 = exactly ZD)", fontsize=10.5, color=INK2, labelpad=6)
+bw(ax, y_grid=False)
+ax.tick_params(axis="x", colors=MUTED, labelsize=10, length=4)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("SSE, distance from a zero-determinant strategy (0 = exactly ZD)", fontsize=10.5, color=INK2, labelpad=6)
 
 key = [Line2D([], [], ls="", marker="D", ms=8, color=COOP, mec="white", label="nice (never defects first)"),
        Line2D([], [], ls="", marker="D", ms=8, color=DEFECT, mec="white", label="nasty"),
        Line2D([], [], ls="", marker="D", ms=8, color=DEFECT, mec=COOP, mew=2, label="nasty, but only just"),
        Line2D([], [], ls="", marker="D", ms=8, color=MUTED, mec="white", label="m1 = memory-1"),
-       Line2D([], [], ls="", marker="D", ms=8, mfc="white", mec=MUTED, mew=2, label="m2 = memory-2 (m3: with a dot)"),
+       Line2D([], [], ls="", marker="D", ms=8, mfc="white", mec=MUTED, mew=2, label="m2 = memory-2 (m3 has a dot)"),
        Line2D([], [], ls="", marker="o", ms=8, mfc="white", mec=MUTED, mew=1.6, label="classic strategy, for reference")]
 fig.legend(handles=key, loc="upper left", bbox_to_anchor=(0.03, 1 - 0.95 / H), ncol=3, frameon=False, fontsize=9.8,
            handletextpad=0.3, columnspacing=1.3)
 n_nice = sum(d["kind"] == "nice" for d in rows if not d["classic"])
-titles(fig, 0.03, 1 - 0.42 / H, f"{n_nice} of {len(llm)} chatbot strategies are nice, and SSE says little about who wins",
-       f"Every chatbot strategy in the {N}-player field, best first (63-turn games, no noise),\nwith classic strategies from Knight et al.'s field slotted in at their own rank for reference.",
+titles(fig, 0.03, 1 - 0.42 / H, f"{n_nice} of {len(llm)} LLM strategies are nice, and SSE says little about who wins",
+       f"Every LLM strategy in the {N}-player field, best first (63-turn games, no noise),\nwith classic strategies from Knight et al.'s field slotted in at their own rank for reference.",
        gap=0.06 / H)
 fig.savefig(out, dpi=DPI)
 print("ok", out, n, "rows")

@@ -16,7 +16,7 @@ Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import label, effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, color_of, effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -30,7 +30,7 @@ if NEW:
     CLASSIC = {"claude-opus-5-5": "Forgiver", "claude-sonnet-5-5": "close to Always Defect", "claude-haiku-5-5": "GRIM",
                "gpt-6.1-sol": "between Tit for Tat and GRIM", "gpt-6.1-terra": "close to GRIM",
                "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)"}
-    new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], None, {c: float(nw.loc[m, c]) for c in COLS})
+    new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], color_of(nw.loc[m, "label"]), {c: float(nw.loc[m, c]) for c in COLS})
     ROWS = [("group", "Anthropic"), old("LLM: Claude Sonnet 4", "Forgiver (in Pal et al.)"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
             # the same model pushed to think (effort xhigh: it thought in 80% of calls), one wording, 50 calls
@@ -41,14 +41,14 @@ if NEW:
             ("group", "OpenAI"), old("LLM: GPT-4o", "GRIM (in Pal et al.)"),
             old("LLM: GPT-5", "WSLS / Forgiver (in Pal et al.)"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
-    TITLE = "Newer chatbots, different personalities"
-    FOOT = ("Bars show a chance: the blue share cooperates, the orange share defects.\n"
-            "New models: 100 calls per question, two wordings pooled. Older ones: Pal et al. 2026, Table S12.\n"
+    TITLE = "Newer LLMs, different personalities"
+    FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
+            "New models used 100 calls per question across two wordings (50 calls in one wording for Sonnet 5.5 xhigh). Older ones are from Pal et al. 2026 (Table S12).\n"
             + effort_note(["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-6 Luna"], 125, pal=True))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
-    TITLE = "Five chatbots, five strategies"
-    FOOT = "Bars show a chance: the blue share cooperates, the orange share defects.   Data: Pal et al. 2026, Table S12."
+    TITLE = "Five LLMs, five strategies"
+    FOOT = "Blue shows the chance of cooperating, and orange shows the chance of defecting.   Data from Pal et al. 2026, Table S12."
 WIN = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--winners=")), None)
 if WIN:
     SHORT = {"EvolvedLookerUp2_2_2": "Evolved Lookup table", "Evolved FSM 16 Noise 05": "Evolved FSM 16 (noise)",
@@ -58,7 +58,7 @@ if WIN:
     ROWS = ROWS + [("group", "Tournament winners")] + [
         (SHORT.get(w.Name, w.Name), (w.label + "\n" + w.label2).strip(), None, {c: float(getattr(w, c)) for c in COLS})
         for w in wn.itertuples()]
-    FOOT = FOOT.replace("   Data:", "\nData:") + "\nWinners: measured from how they played in Knight et al.'s 63-turn tournaments, not asked."
+    FOOT = FOOT.replace("   Data from", "\nData from") + "\nWinners were measured from how they played in Knight et al.'s 63-turn tournaments, not asked."
 NROW = sum(1 for r in ROWS if r[0] != "group"); NGRP = len(ROWS) - NROW
 NFOOT = FOOT.count("\n")
 TWO = 1.6                                    # extra room under a row whose description takes two lines
@@ -90,12 +90,12 @@ def label(y, head, sub, x=XL):
 
 ax.text(W / 2, H - 2.8, TITLE, ha="center", va="top", fontsize=21, fontweight="bold", color=INK)
 ax.text(W / 2, H - 7.5, "How likely each model is to cooperate on its first move, and after each thing that can happen in a round.\n"
-        "Circle = cooperate, square = defect. Filled = the chatbot, outline = the other player.",
+        "Circle = cooperate, square = defect. Filled = the LLM, outline = the other player.",
         ha="center", va="top", fontsize=12.5, color=MUTED, linespacing=1.45)
 
 # header
 Y0 = H - 21.5
-label(Y0 - 0.9, "Last round", "chatbot, other player")
+label(Y0 - 0.9, "Last round", "LLM, other player")
 ax.text(XC["p0"], Y0 + 0.4, "Round 1", ha="center", va="center", fontsize=12.5, fontweight="bold", color=INK)
 ax.text(XC["p0"], Y0 - 4.3, "first move", ha="center", va="center", fontsize=11.5, fontweight="bold", color=MUTED)
 for o in ("CC", "CD", "DC", "DD"):
@@ -103,7 +103,7 @@ for o in ("CC", "CD", "DC", "DD"):
     ax.text(XC[o], Y0 - 4.3, o, ha="center", va="center", fontsize=11.5, fontweight="bold", color=MUTED)
 ax.plot([XL, XR], [Y0 - 7.4, Y0 - 7.4], color=LINE, lw=1.0, zorder=1)
 Y1 = Y0 - 11.9
-label(Y1, "Chance the chatbot", "cooperates next")
+label(Y1, "Chance the LLM", "cooperates next")
 ax.text(XC["p0"], Y1, "p₀", ha="center", va="center", fontsize=14.5, fontweight="bold", color=INK)
 for i, o in enumerate(("CC", "CD", "DC", "DD")):
     ax.text(XC[o], Y1, "p" + "₁₂₃₄"[i], ha="center", va="center", fontsize=14.5, fontweight="bold", color=INK)

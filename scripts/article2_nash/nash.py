@@ -140,9 +140,13 @@ def fixed_horizon(s, T, eps=0.0):
 
 def describe_policy(pol, s, delta, eps):
     """Plain-words summary of what the best reply does on the path of play against s."""
-    v, _, coop = play(pol, s, delta, eps)
-    if coop < 0.02:
+    q = s.vector_as_opponent()
+    _, _, M = _evaluate(pol, q, delta, eps)
+    occ = _occupancy(M, delta)
+    intended = float(occ @ pol)
+    _, _, coop = play(pol, s, delta, eps)
+    if intended < 0.02:
         return "always defect", coop
-    if coop > 0.98:
+    if intended > 0.98:
         return "always cooperate", coop
-    return f"mixed (cooperates {coop:.0%})", coop
+    return f"mixed (cooperates {intended:.0%})", coop
