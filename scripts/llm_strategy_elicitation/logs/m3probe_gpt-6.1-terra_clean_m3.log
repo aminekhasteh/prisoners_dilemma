@@ -1,2 +1,0 @@
-gpt-6.1-terra_clean_m3: 85 scenarios x 50 trials; 50 calls to make; spent so far $0.0000; estimate for the rest $0.02 (at 300 in / 2 out tokens per call)
-done: {'calls': 50, 'valid': 50}; total spent $0.0256; 14 s; results in scripts/llm_strategy_elicitation/results/raw/gpt-6.1-terra_clean_m3.jsonl
