@@ -231,13 +231,15 @@ def make_provider(args) -> Provider:
         return FakeProvider(seed=args.seed or 0)
     if args.provider == "anthropic":
         return AnthropicProvider(args.model, effort=args.effort, thinking=args.thinking,
+                                 max_tokens=args.max_tokens or 4000,
                                  thinking_display=getattr(args, "thinking_display", None))
     if args.provider == "openai":
-        return OpenAIProvider(args.model, effort=args.effort, temperature=args.temperature)
+        return OpenAIProvider(args.model, effort=args.effort, temperature=args.temperature,
+                              max_tokens=args.max_tokens or 4000)
     if args.provider == "openrouter":
         return OpenRouterProvider(args.model, temperature=args.temperature, top_p=args.top_p, seed=args.seed,
                                   host=args.host, max_tokens=args.max_tokens or 50)
     if args.provider == "gemini":
         return GeminiProvider(args.model, temperature=args.temperature, seed=args.seed,
-                              thinking_budget=args.thinking_budget)
+                              thinking_budget=args.thinking_budget, max_tokens=args.max_tokens or 4000)
     raise SystemExit(f"unknown provider {args.provider}")
