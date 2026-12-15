@@ -1,0 +1,13 @@
+# Article 3 — Newer LLMs, Three-Round Memory, and Nash Exploitability
+
+Extends the Article 2 tournament setup with newly elicited frontier LLMs (`Claude Opus 5.5`, `Claude Sonnet 5.5`, `Claude Haiku 5.5`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna`, plus `Sonnet 5.5 effort xhigh` and 2026 `Llama 3.3 70B` / `Gemini 2.5 Pro` reruns) across memory-1, memory-2, and memory-3, prompt-wording controls, robustness ablations, and exact Nash equilibrium analysis.
+
+## Structure & Fields
+
+- `tournaments/run_new_field.py` — Adds 8 memory-1 + 7 memory-2 newly elicited players to the 282 field (`297` players, `4,335` pairs/tournament) -> `results/article3_newer_llms/field_297_intermediate/`.
+- `tournaments/run_m3_field.py` — Adds 8 memory-3 strategies + `Sonnet 5.5 xhigh` memory-1 & memory-2 (`307` players, `3,015` pairs/tournament) -> `results/article3_newer_llms/field_307_final/`.
+- `tournaments/run_wording_field.py` — Clean-wording-only field (`293` players: 7 models × 3 memory depths, unpooled) -> `results/article3_newer_llms/field_293_clean_wording/`.
+- `tournaments/run_variants_field.py` — Jeffreys posterior (`variants_jeffreys/`), binomial (`variants_binomial/`), and single-cell ablation (`variants_ablations/`) controls on the 307 field.
+- `tournaments/sse_llm.py` — Elicited & in-play SSE plus exact all-cooperative niceness checks -> `results/article3_newer_llms/field_307_final/llm_sse.csv`.
+- `nash/` — Exact 85-state MDP solver (`nash.py`, `run_nash.py`, `plot_nash.py`) checking self-play payoffs, best-reply gains, and Nash exploitability across δ=0.99, δ=62/63, fixed 63-turn end-known games, and 0/1%/5% noise -> `results/article3_newer_llms/nash/`.
+- `figures/` — Chart scripts (`llm_new_rank.py`, `llm_memory_steps.py`, `llm_new_rank_lines.py`, `llm_sse.py`) and `make_all.sh` rendering all 8 Article 3 PNGs into `plots/article3_newer_llms/`.

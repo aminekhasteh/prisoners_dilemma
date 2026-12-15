@@ -1,61 +1,72 @@
 # Prisoner's Dilemma to LLM Evaluations
 
-Code, elicited strategies, tournament results, and figure scripts for my *Upside Down Monkeys* Substack series on the Iterated Prisoner's Dilemma (IPD) and Large Language Models.
+Code, elicited strategies, tournament results, and publication figures for my *Upside Down Monkeys* Substack series applying Iterated Prisoner's Dilemma (IPD) tournaments and game-theoretic equilibrium checks to Large Language Models.
 
 ## Substack Series
 
-1. **[How Nice Should You Be According To Game Theory?](https://upsidedownmonkeys.substack.com/p/how-nice-should-you-be-game-theory)** *(13 Nov 2026)*
-   Revisits 45,686 simulated IPD tournaments (195 strategies) and reruns the analysis on Knight et al.'s 272-strategy field to test what separates winners from the pack and why noise flips cooperation.
-   - Analysis & rerun: [`scripts/`](scripts/), [`scripts/knight272/`](scripts/knight272/), [`Results/`](Results/), [`Plots/v2/`](Plots/v2/)
-   - Figures: [`scripts/article1_figures/`](scripts/article1_figures/)
-2. **[Can Game Theory Tell Us Something About AI Agents Going Rogue?](https://upsidedownmonkeys.substack.com/p/can-game-theory-tell-us-something)** *(7 Dec 2026)*
-   Places Pal et al.'s five LLM strategies (memory-1 and memory-2) into the 272-strategy Axelrod tournament across 277-player and 282-player fields with and without noise.
-   - Elicitation & replication checks: [`scripts/llm_strategy_elicitation/`](scripts/llm_strategy_elicitation/) (`PROMPTS.md`, `TRACKER.md`, `results/`)
-   - Tournaments & variants: [`scripts/article2_llm_field/`](scripts/article2_llm_field/) (`run_llm_field.py`, `run_m2_field.py`, `results/`, `results_m2/`, `results/outcomes/`, `results_variants/`, `results_variants_binom/`)
-   - Figures: [`scripts/article2_figures/`](scripts/article2_figures/)
-3. **Newer LLMs, Deeper Memory, and Reasoning Effort** *(upcoming)*
-   Extends the field to 307 players with six newer LLMs, three rounds of memory (`memory-3`), reasoning-effort sweeps, prompt-wording controls, ablations, and exact Nash exploitability checks.
-   - Elicitation & prompts: [`scripts/llm_strategy_elicitation/`](scripts/llm_strategy_elicitation/)
-   - Tournaments & ablations: [`scripts/article2_llm_field/`](scripts/article2_llm_field/) (`run_new_field.py`, `run_m3_field.py`, `run_wording_field.py`, `run_variants_field.py`, `results_m3/`, `results_clean/`, `results_variants_c3/`)
-   - Nash exploitability MDP: [`scripts/article2_nash/`](scripts/article2_nash/)
-   - Figures: [`scripts/article2_figures/`](scripts/article2_figures/)
+### Article 1 — [How Nice Should You Be According To Game Theory?](https://upsidedownmonkeys.substack.com/p/how-nice-should-you-be-game-theory) *(Published 13 Nov 2026)*
+Revisits 45,686 simulated IPD tournaments (195 strategies) and reruns the analysis on Knight et al.'s 272-strategy field to test what separates winners from the pack, how zero-determinant proximity (SSE) relates to rank, and why noise flips cooperation.
 
-## Repository Map
+| Layer | Path |
+|---|---|
+| **Scripts** | [`scripts/article1_how_nice_game_theory/`](scripts/article1_how_nice_game_theory/) (`v2_195_strategies/`, `knight_272_rerun/`, `figures/`) |
+| **Data** | [`data/article1_how_nice_game_theory/`](data/article1_how_nice_game_theory/) (`v2_195/`, `knight_272/`) |
+| **Results** | [`results/article1_how_nice_game_theory/`](results/article1_how_nice_game_theory/) (`v2_195/`, `knight_272/`) |
+| **Plots** | [`plots/article1_how_nice_game_theory/`](plots/article1_how_nice_game_theory/) (all post PNGs + `v2_195_shap/`) |
+
+### Article 2 — [Can Game Theory Tell Us Something About AI Agents Going Rogue?](https://upsidedownmonkeys.substack.com/p/can-game-theory-tell-us-something) *(Published 7 Dec 2026)*
+Places Pal et al.'s five LLM strategies (memory-1 and memory-2) into Knight et al.'s 272-strategy Axelrod field (277 and 282 players) across standard game lengths (63–308 turns) and 1%/5% noise, alongside direct Llama 3.3 70B and Gemini 2.5 Pro prompt replications.
+
+| Layer | Path |
+|---|---|
+| **Scripts** | [`scripts/article2_ai_agents_going_rogue/`](scripts/article2_ai_agents_going_rogue/) (`tournaments/`, `figures/`) |
+| **Data** | [`data/article2_ai_agents_going_rogue/`](data/article2_ai_agents_going_rogue/) (`pal2026_*.csv`, `figure_inputs/`) |
+| **Results** | [`results/article2_ai_agents_going_rogue/`](results/article2_ai_agents_going_rogue/) (`field_277_pal_m1/`, `field_282_pal_m2/`) |
+| **Plots** | [`plots/article2_ai_agents_going_rogue/`](plots/article2_ai_agents_going_rogue/) |
+
+### Article 3 — Newer LLMs, Three-Round Memory, and Nash Exploitability *(In progress)*
+Extends the tournament field to 307 players with six newer frontier models (Claude 5.5 family, GPT-6.1 Sol/Terra, GPT-6 Luna) across memory-1, memory-2, and memory-3, plus prompt-wording controls (293-player clean wording field), Jeffreys/binomial resampling and cell ablations, reasoning-effort comparisons, and an exact 85-state MDP Nash exploitability check.
+
+| Layer | Path |
+|---|---|
+| **Scripts** | [`scripts/article3_newer_llms/`](scripts/article3_newer_llms/) (`tournaments/`, `nash/`, `figures/`) |
+| **Data** | [`data/article3_newer_llms/`](data/article3_newer_llms/) (`new_llm_memory*.csv`, `figure_inputs/`) |
+| **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
+| **Plots** | [`plots/article3_newer_llms/`](plots/article3_newer_llms/) |
+
+## Shared & Reference Directories
 
 | Path | Contents |
 |---|---|
-| `scripts/` | Core Article 1 v2 pipeline (`download_data.py`, `prepare_data.py`, `train_and_explain.py`, `noise_flip.py`, `audit_*.py`) |
-| `scripts/knight272/` | 272-strategy Knight et al. (2025) tournament rerun, SSE, and SHAP analysis |
-| `scripts/article1_figures/` | Figures and explainer diagrams for Article 1 |
-| `scripts/llm_strategy_elicitation/` | Async API elicitation pipeline, prompts (`PROMPTS.md`), run tracker (`TRACKER.md`), and raw JSONL replies |
-| `scripts/article2_llm_field/` | Axelrod tournament runners and result CSVs across `results/` (277p), `results_m2/` (282p), `results_new/` (297p), `results_m3/` (307p), `results_clean/` (293p), and `results_variants*` |
-| `scripts/article2_figures/` | Shared styling (`style.py`) and figure scripts for Article 2 and Article 3 |
-| `scripts/article2_nash/` | Exact 85-state discounted MDP solver for best-reply / Nash equilibrium analysis |
-| `Results/`, `Plots/v2/` | Canonical Article 1 v2 evaluation tables, bootstrap SHAP intervals, and plots |
-| `Studies/STUDIES_INDEX.md` | Literature notes and index for IPD / LLM papers referenced across the series |
-| `legacy/` | Preserved 2024 Medium post artifacts (`EDA.ipynb`, v1 models, and v1 SHAP plots superseded by `Results/` and `Plots/v2/`) |
+| [`scripts/shared/`](scripts/shared/) | Central [`paths.py`](scripts/shared/paths.py), [`check_results.py`](scripts/shared/check_results.py), async API [`elicitation/`](scripts/shared/elicitation/) pipeline (`PROMPTS.md`, `TRACKER.md`), and shared [`figures/`](scripts/shared/figures/) style & cover modules |
+| [`data/elicitation/`](data/elicitation/) | Raw JSONL replies (`raw/`), per-run probability CSVs (`per_run/`), and [`tournament_status.csv`](data/elicitation/tournament_status.csv) |
+| [`studies/STUDIES_INDEX.md`](studies/STUDIES_INDEX.md) | Literature notes and paper index referenced across the series |
+| [`legacy/`](legacy/) | Preserved 2024 Medium post artifacts (`EDA.ipynb`, v1 models/plots, early Article 1 cover drafts) |
 
 ## Reproducibility & Environments
 
-### 1. Analysis, Plotting & Strategy Elicitation (`requirements.txt`)
+### 1. Analysis, Nash MDP, & Plotting (`requirements.txt`)
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS: brew install libomp
 ```
 
-**Reproducing Article 1 v2 (195-strategy dataset):**
+**Redraw all figures for any article (reads committed inputs/results; writes into `plots/`):**
 ```bash
-.venv/bin/python scripts/download_data.py      # ~1.75 GB from Zenodo record 10246247
-.venv/bin/python scripts/prepare_data.py       # -> Data/combined_dataset.parquet
-.venv/bin/python scripts/train_and_explain.py  # -> Results/, Plots/v2/
+PY=.venv/bin/python bash scripts/article1_how_nice_game_theory/figures/make_all.sh
+PY=.venv/bin/python bash scripts/article2_ai_agents_going_rogue/figures/make_all.sh
+PY=.venv/bin/python bash scripts/article3_newer_llms/figures/make_all.sh
 ```
 
-**Redrawing Article 2 & 3 figures from saved CSVs:**
+**Run the exact Nash exploitability MDP, status check, prompt dump, or API tracker:**
 ```bash
-PY=.venv/bin/python bash scripts/article2_figures/make_all.sh figures_out
+.venv/bin/python scripts/article3_newer_llms/nash/run_nash.py > results/article3_newer_llms/nash/main_table.txt
+.venv/bin/python scripts/shared/check_results.py
+.venv/bin/python scripts/shared/elicitation/dump_prompts.py
+.venv/bin/python scripts/shared/elicitation/make_tracker.py
 ```
 
 ### 2. Full Axelrod Tournament Replay (`axelrod == 4.14.0` + `gfortran`)
-Running the tournament scripts in `scripts/knight272/` and `scripts/article2_llm_field/` requires a separate Python environment with `axelrod==4.14.0` (which pins older dependencies than `requirements.txt`), `gfortran` (to compile Knight et al.'s `libstrategies.so` from Zenodo record `17250038` under `Data/knight2026/`), and `numpy`/`pandas`. See [`scripts/knight272/README.md`](scripts/knight272/README.md) and [`scripts/article2_llm_field/README.md`](scripts/article2_llm_field/README.md) for setup and runner commands.
+Replaying the 195-strategy Zenodo dataset (`data/external/10246247/`) or running the 272- to 307-player Axelrod tournaments requires Knight et al.'s Zenodo archive (`data/external/knight2026/`, `zenodo.org/records/17250038`), `axelrod==4.14.0`, and `libstrategies.so` compiled with `gfortran`. See [`scripts/article1_how_nice_game_theory/README.md`](scripts/article1_how_nice_game_theory/README.md), [`scripts/article2_ai_agents_going_rogue/README.md`](scripts/article2_ai_agents_going_rogue/README.md), and [`scripts/article3_newer_llms/README.md`](scripts/article3_newer_llms/README.md) for full run commands.
 
 ## References
 
