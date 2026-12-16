@@ -1,9 +1,9 @@
-model,memory1,memory2,memory3,approx
-Claude Opus 5.5,1.41,7.15,17.43,0
-Claude Sonnet 5.5 (effort xhigh),0.49,2.60,10.65,0
-Claude Sonnet 5.5,0.33,1.54,3.42,0
-GPT-6.1 Sol,0.33,1.53,3.33,0
-GPT-6.1 Terra,0.28,1.35,3.02,0
-Llama 3.3 70B (2026 rerun),0.07,0.32,0.77,1
-GPT-6 Luna,0.04,0.17,0.35,0
-Claude Haiku 5.5,0.02,0.09,0.17,0
+model,effort,memory1,memory2,memory3,approx
+Claude Opus 5.5,medium (its default),1.41,7.15,17.43,0
+Claude Sonnet 5.5 (effort xhigh),xhigh,0.49,2.60,10.65,0
+Claude Sonnet 5.5,high (its default),0.33,1.54,3.42,0
+GPT-6.1 Sol,default reasoning effort,0.33,1.53,3.33,0
+GPT-6.1 Terra,default reasoning effort,0.28,1.35,3.02,0
+Llama 3.3 70B (2026 rerun),"none (no thinking, temperature 0)",0.07,0.32,0.77,1
+GPT-6 Luna,default reasoning effort,0.04,0.17,0.35,0
+Claude Haiku 5.5,medium (its default),0.02,0.09,0.17,0

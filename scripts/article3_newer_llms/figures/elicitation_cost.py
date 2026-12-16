@@ -22,8 +22,8 @@ df["total"] = df[MEM].sum(axis=1)
 df = df.sort_values("total").reset_index(drop=True)   # most expensive at the top
 
 setup()
-fig, ax = plt.subplots(figsize=(9, 5.0))
-fig.subplots_adjust(left=0.30, right=0.95, top=0.85, bottom=0.11)
+fig, ax = plt.subplots(figsize=(9, 5.4))
+fig.subplots_adjust(left=0.30, right=0.95, top=0.85, bottom=0.24)
 left = pd.Series(0.0, index=df.index)
 for col, shade in zip(MEM, SHADES):
     ax.barh(df.index, df[col], left=left, height=0.62, color=shade, edgecolor="white", lw=0.6, zorder=3)
@@ -44,5 +44,8 @@ fig.text(0.03, 0.935, "What it cost to get each model's strategies, $%.2f for al
          fontsize=11, color=MUTED, va="top")
 ax.legend([Patch(color=s) for s in SHADES], ["memory-1", "memory-2", "memory-3"], loc="lower right",
           frameon=True, fontsize=10, title="Rounds of memory asked about", title_fontsize=9.5)
+fig.text(0.03, 0.045, "Cost = tokens used x each provider's list price, logged per API run (repo: scripts/shared/elicitation/"
+         "TRACKER.md).\n≈ Llama's memory-1 and memory-2 runs logged list price only, scaled to what OpenRouter billed.",
+         fontsize=8.5, color=MUTED, va="bottom", linespacing=1.45)
 fig.savefig(out, dpi=DPI)
 print("wrote", out)
