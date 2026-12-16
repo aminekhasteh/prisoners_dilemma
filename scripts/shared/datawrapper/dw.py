@@ -230,7 +230,8 @@ def cmd_publish(args) -> None:
         missing.insert(0, f"title: sent {spec['title']!r}, Datawrapper has {stored.get('title')!r}")
     if args.png:
         png = call("GET", f"/charts/{chart_id}/export/png", tok, raw=True,
-                   query={"unit": "px", "mode": "rgb", "width": args.width, "plain": "false", "zoom": 2, "borderWidth": 20})
+                   query={"unit": "px", "mode": "rgb", "width": args.width, "height": "auto", "plain": "false", "zoom": 2,
+                          "borderWidth": 20})  # height auto, or the PNG is cut at the stored embed height
         Path(args.png).write_bytes(png)
         print(f"saved {args.png} ({len(png):,} bytes), look at it to check the settings took")
     print(f"\nPaste this link on its own line in the Substack draft:\n{entry['share_url']}")
