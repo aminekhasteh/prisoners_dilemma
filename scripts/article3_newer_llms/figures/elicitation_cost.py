@@ -1,8 +1,9 @@
 """Which LLMs did I ask? Total API cost of eliciting each new model's strategies, one horizontal bar per model,
 split into its memory-1, memory-2 and memory-3 runs, sorted by total. Every label carries the model's effort setting.
 
-Costs are the "Elicitation cost" column of section 1 of scripts/shared/elicitation/TRACKER.md (Llama's memory-1 and
-memory-2 costs are estimates there, so its total is marked with ≈). Paper rows (Pal et al.) cost nothing and are left out.
+Costs come from prep_elicitation_cost.py (every logged call's cost_usd in data/elicitation/raw/, the same runs as
+section 1 of scripts/shared/elicitation/TRACKER.md, summed before rounding). Llama's total is marked with ≈ because its
+early runs are scaled to what OpenRouter billed. Paper rows (Pal et al.) cost nothing and are left out.
 Usage: python3 elicitation_cost.py data/.../elicitation_cost.csv out.png [--dpi=200]"""
 import sys
 from pathlib import Path
