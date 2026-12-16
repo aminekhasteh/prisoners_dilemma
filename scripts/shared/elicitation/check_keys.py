@@ -5,7 +5,7 @@ from providers import load_key, AnthropicProvider, OpenAIProvider, OpenRouterPro
 from prompts import SYSTEM_PROMPT, build_prompt, scenarios
 
 WANT = {"anthropic": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
-        "openai": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol"]}
+        "openai": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6.3-astra"]}
 
 
 def get(url, key):

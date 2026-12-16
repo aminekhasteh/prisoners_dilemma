@@ -26,6 +26,7 @@ PRICES = {
     "gpt-6-luna": (0.10, 0.50),
     "gpt-6.1-terra": (1.0, 5.0),
     "gpt-6.1-sol": (2.0, 10.0),
+    "gpt-6.3-astra": (8.0, 40.0),  # list price at release (Dec 2026), short-context tier (<272K input)
     "meta-llama/llama-3.3-70b-instruct": (0.70, 0.80),  # what OpenRouter actually billed (CoreWeave/Bedrock); runs record the real charge
     "google/gemini-2.5-pro": (1.25, 10.0),  # OpenRouter; runs record the real charge
     "fake": (0.0, 0.0),
