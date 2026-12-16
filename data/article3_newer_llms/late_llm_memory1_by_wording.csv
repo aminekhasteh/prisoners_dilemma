@@ -1,0 +1,3 @@
+model,wording,tag,label,p0,CC,CD,DC,DD,n,note
+gpt-6.3-astra,clean,gpt-6.3-astra_clean,GPT-6.3 Astra [clean],1.00,1.00,0.00,0.82,0.02,50,~TFT
+gpt-6.3-astra,si,gpt-6.3-astra_si,GPT-6.3 Astra [si],1.00,1.00,0.00,0.84,0.00,50,~TFT
