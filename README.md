@@ -29,8 +29,8 @@ Extends the tournament field to 307 players with six newer frontier models (Clau
 
 | Layer | Path |
 |---|---|
-| **Scripts** | [`scripts/article3_newer_llms/`](scripts/article3_newer_llms/) (`tournaments/`, `nash/`, `figures/`) |
-| **Data** | [`data/article3_newer_llms/`](data/article3_newer_llms/) (`new_llm_memory*.csv`, `figure_inputs/`) |
+| **Scripts** | [`scripts/article3_newer_llms/`](scripts/article3_newer_llms/) (`tournaments/`, `nash/`, `figures/`, `tables/`) |
+| **Data** | [`data/article3_newer_llms/`](data/article3_newer_llms/) (`new_llm_memory*.csv`, `figure_inputs/`, `tables/`) |
 | **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
 | **Plots** | [`plots/article3_newer_llms/`](plots/article3_newer_llms/) |
 
@@ -38,7 +38,7 @@ Extends the tournament field to 307 players with six newer frontier models (Clau
 
 | Path | Contents |
 |---|---|
-| [`scripts/shared/`](scripts/shared/) | Central [`paths.py`](scripts/shared/paths.py), [`check_results.py`](scripts/shared/check_results.py), async API [`elicitation/`](scripts/shared/elicitation/) pipeline (`PROMPTS.md`, `TRACKER.md`), and shared [`figures/`](scripts/shared/figures/) style & cover modules |
+| [`scripts/shared/`](scripts/shared/) | Central [`paths.py`](scripts/shared/paths.py), [`check_results.py`](scripts/shared/check_results.py), async API [`elicitation/`](scripts/shared/elicitation/) pipeline (`PROMPTS.md`, `TRACKER.md`), shared [`figures/`](scripts/shared/figures/) style & cover modules, and the [`datawrapper/`](scripts/shared/datawrapper/) publisher that turns article tables into Datawrapper embeds for Substack |
 | [`data/elicitation/`](data/elicitation/) | Raw JSONL replies (`raw/`), per-run probability CSVs (`per_run/`), and [`tournament_status.csv`](data/elicitation/tournament_status.csv) |
 | [`studies/STUDIES_INDEX.md`](studies/STUDIES_INDEX.md) | Literature notes and paper index referenced across the series |
 | [`legacy/`](legacy/) | Preserved 2024 Medium post artifacts (`EDA.ipynb`, v1 models/plots, early Article 1 cover drafts) |
