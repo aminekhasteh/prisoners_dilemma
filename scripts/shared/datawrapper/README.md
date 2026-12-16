@@ -38,4 +38,10 @@ The free plan allows 500 creates, 1,000 publishes and 3,000 exports a month thro
 
 `metadata` in the spec goes to Datawrapper unchanged (`describe`, `annotate`, `visualize`). Datawrapper documents `describe` and `annotate` in its [developer docs](https://www.datawrapper.de/developer/visualization-properties) but not the table options under `visualize`, and recommends setting an option in the editor and reading the chart back. That is `dw.py pull`: change something by hand in the editor, pull, and copy the new keys into the table's build script.
 
-The `visualize` keys used so far (`sortTable`, `sortBy`, `sortDirection`, and per column `format`, `showAsBar`, `style.bold`) are not confirmed against the live API yet. The first real `publish --png` is the check: look at the PNG, and if a setting did not take, fix it in the editor and `pull`.
+Confirmed on the live API (first publish, 16 Dec 2026): `sortTable`, `sortBy`, `sortDirection`, and per column `format`, `showAsBar` and `style.bold`. For a key not on this list, `publish --png` is the check: look at the PNG, and if the setting did not take, set it in the editor and `pull`.
+
+## Published tables
+
+| Table | Link to paste into Substack |
+|---|---|
+| Which LLMs did I ask? (`data/article3_newer_llms/tables/which_llms_did_i_ask.json`) | https://www.datawrapper.de/_/ioybb/ |
