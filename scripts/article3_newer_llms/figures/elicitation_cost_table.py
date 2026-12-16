@@ -1,6 +1,6 @@
 """'Which LLMs did I ask?' as a table image for Substack: model, effort setting and total elicitation cost, one row
 per model, most expensive first, with a total row and the source of the costs underneath. Same data and source as
-elicitation_cost.py (section 1 of scripts/shared/elicitation/TRACKER.md).
+elicitation_cost.py (prep_elicitation_cost.py, from the logged API calls).
 Usage: python3 elicitation_cost_table.py data/.../elicitation_cost.csv out.png [--dpi=200]"""
 import sys
 from pathlib import Path
