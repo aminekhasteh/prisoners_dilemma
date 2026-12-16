@@ -8,8 +8,8 @@ runs as section 1 of scripts/shared/elicitation/TRACKER.md. The two early Llama 
 scaled to what OpenRouter billed with make_tracker.py's BILLED_FACTOR, so Llama's cost is approximate. Totals are summed
 before rounding, so a row can be a cent off the sum of TRACKER.md's rounded cells.
 
-The keys under "visualize" are how Datawrapper's table editor stores these options as far as I know. Datawrapper does
-not document them, so look at the first published table (dw.py publish --png) and compare with dw.py pull.
+Datawrapper does not document the table keys under "visualize". The ones used here were confirmed on the first
+publish (16 Dec 2026): all were stored and show in the published table.
 Usage: python3 which_llms_did_i_ask.py"""
 import csv, json, sys
 from pathlib import Path
