@@ -28,4 +28,5 @@ fi
 if [ -f "$IN3/sse_llm.csv" ]; then
   $PY llm_sse.py "$IN3/sse_llm.csv" "$IN3/sse_field.csv" "$OUT/llm_sse.png"
 fi
+$PY elicitation_cost.py "$IN3/elicitation_cost.csv" "$OUT/elicitation_cost.png"
 $PY ../nash/plot_nash.py "$OUT/nash_exploitability.png"
