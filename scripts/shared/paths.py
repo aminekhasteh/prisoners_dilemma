@@ -45,6 +45,7 @@ TOURNAMENT_GROUPS = {
     "pal_m2": ("article2_ai_agents_going_rogue/field_282_pal_m2", 1395),
     "new": ("article3_newer_llms/field_297_intermediate", 4335),
     "new_m3": ("article3_newer_llms/field_307_final", 3015),
+    "late": ("article3_newer_llms/field_310_astra", 924),
 }
 
 
