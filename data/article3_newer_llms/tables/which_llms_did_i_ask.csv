@@ -1,0 +1,9 @@
+Model,Effort setting,Total cost
+Claude Opus 5.5,medium (its default),25.99
+"Claude Sonnet 5.5, thinking harder",xhigh,13.75
+Claude Sonnet 5.5,high (its default),5.29
+GPT-6.1 Sol,default reasoning effort,5.20
+GPT-6.1 Terra,default reasoning effort,4.65
+Llama 3.3 70B,"no effort setting, temperature 0",1.15
+GPT-6 Luna,default reasoning effort,0.56
+Claude Haiku 5.5,medium (its default),0.27
