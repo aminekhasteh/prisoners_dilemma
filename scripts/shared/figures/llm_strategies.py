@@ -3,8 +3,9 @@ cooperating after each outcome of the last round (CC, CD, DC, DD: the LLM's own 
 Article 1's sse_math_p.py: a bar under each number, the blue share cooperates, the orange share defects.
 The diamond next to each name is that model's colour in the rank charts.
 
-With --new=data/new_llm_memory1.csv it draws the newer models instead (new_llm_strategies.png), grouped by maker,
-each group opening with its Pal et al. models as a reference. Every model has the diamond of its colour in the rank
+With --new=data/new_llm_memory1.csv it draws the newer models instead (new_llm_strategies.png), grouped by maker.
+Pal et al.'s own models are left out of this version since 17 Dec 2026 (Amin: they were covered in the previous
+post and read as misleading next to the new ones). Every model has the diamond of its colour in the rank
 charts. new_llm_memory1.csv is pooled over two prompt wordings, 50 calls each. --new takes several files separated by
 commas, so models elicited later (late_llm_memory1.csv, same columns: GPT-6.3 Astra) join the others. The note under
 this version is set justified between the table's edges (Amin's doc comment, 16 Dec 2026).
@@ -33,15 +34,14 @@ if NEW:
                "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)",
                "gpt-6.3-astra": "close to Tit for Tat"}   # DC is 0.83 where Tit for Tat has 1
     new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], color_of(nw.loc[m, "label"]), {c: float(nw.loc[m, c]) for c in COLS})
-    ROWS = [("group", "Anthropic"), old("LLM: Claude Sonnet 4", "Forgiver (in Pal et al.)"),
+    ROWS = [("group", "Anthropic"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
             # the same model pushed to think (effort xhigh: it thought in 80% of calls), one wording, 50 calls
             # (claude/project-thread-xnwceg 92fb974); at default effort it almost never thinks
             # DD is 0.08, so "close to GRIM": a bare name is kept for exact matches (Haiku 5.5 above)
             new("claude-sonnet-5-5-xhigh"),
             new("claude-haiku-5-5"),
-            ("group", "OpenAI"), old("LLM: GPT-4o", "GRIM (in Pal et al.)"),
-            old("LLM: GPT-5", "WSLS / Forgiver (in Pal et al.)"),
+            ("group", "OpenAI"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
     asked = ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol",
@@ -49,8 +49,7 @@ if NEW:
     TITLE = "Newer LLMs, different personalities"
     FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
             "New models used 100 calls per question across two wordings (50 in one wording for Sonnet 5.5 xhigh).\n"
-            "Older ones are from Pal et al. 2026 (Table S12).\n"
-            + effort_note(asked, 120, pal=True))
+            + effort_note(asked, 120))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"
