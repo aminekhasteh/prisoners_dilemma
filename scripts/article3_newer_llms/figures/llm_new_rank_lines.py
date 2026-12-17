@@ -2,13 +2,16 @@
 as llm_rank_lines.py.
   noise:  63-turn games at 0, 1 and 5% noise (20, 13 and 7 tournaments)  -> new_llm_rank_noise.png
   length: no noise, games of 63, 77, 151, 156 and 308 turns (20 each)     -> new_llm_rank_by_length.png
-Lines: Claude Opus 5.5's memory-2 strategy in bold ink, with its memory-3 strategy as a thinner line (hollow diamonds
-with a dot); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and GPT-6.1 Terra and of the two best models of
-Pal et al., GPT-5 and Claude Sonnet 4, in their own colours; and Claude Haiku 5.5's memory-1 strategy (filled
-diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin dashed grey line.
+Lines: the memory-2 strategies of GPT-6.3 Astra (navy) and Claude Opus 5.5 (ink) in bold, each with its memory-3
+strategy as a thinner line (hollow diamonds with a dot); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and
+GPT-6.1 Terra and of the two best models of Pal et al., GPT-5 and Claude Sonnet 4, in their own colours; and Claude
+Haiku 5.5's memory-1 strategy (filled diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin
+dashed grey line.
 A known strategy is drawn, as a row of small dots in its chatbot's colour, only where the two are very similar
 (style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: Terra's memory-2 strategy is up to 26
-places from Grudger, and the other models on this chart have no single known strategy they play like.
+places from Grudger, GPT-6.3 Astra's known strategy is Tit for Tat, which is drawn anyway, and the other models on
+this chart have no single known strategy they play like. The test needs all five game lengths; while the longer
+games of a field are still running, the pair that passed in the 307-player field (Haiku and Grudger) is kept.
 A note names every model that has no line here (llm_new_rank.py shows them all); it is checked against the data, as is
 what the titles claim. Two of those models, Claude Sonnet 5.5 (high effort) and GPT-6 Luna, mostly defect and stay
 below 240th in every setting.
@@ -27,10 +30,13 @@ r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
-HERO = "Claude Opus 5.5"
+HERO, ASTRA = "Claude Opus 5.5", "GPT-6.3 Astra"
+HEROES = (ASTRA, HERO)   # the two models the noise title is about: memory-2 in bold, memory-3 thinner
 PAL = {short: col for short, _, col in LLMS.values()}
 # (model as in the data, memory, label, colour, line width)
-SERIES = [(HERO, 2, label_short(HERO) + ", m2", INK, 3.2),
+SERIES = [(ASTRA, 2, label_short(ASTRA) + ", m2", color_of(ASTRA), 3.2),
+          (ASTRA, 3, label_short(ASTRA) + ", m3", color_of(ASTRA), 1.7),
+          (HERO, 2, label_short(HERO) + ", m2", INK, 3.2),
           (HERO, 3, label_short(HERO) + ", m3", INK, 1.7),
           ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol") + ", m2", color_of("GPT-6.1 Sol"), 2.0),
           ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra") + ", m2", color_of("GPT-6.1 Terra"), 2.0),
@@ -40,8 +46,12 @@ SERIES = [(HERO, 2, label_short(HERO) + ", m2", INK, 3.2),
 LENGTHS = ["s63", "s77", "s151", "s156", "s308"]
 at_lengths = lambda model, mem: [s[(k, model, mem)] for k in LENGTHS]
 # the known strategy drawn next to a line: the one the model plays like, if the two rank alike at every game length
-PARTNER = {(m, mem): classic_of(m) for m, mem, *_ in SERIES
-           if classic_of(m) and very_similar(at_lengths(m, mem), at_lengths(classic_of(m), 1))}
+# (Tit for Tat is on the chart already, as the dashed grey line)
+if all((r.setting == k).any() for k in LENGTHS):
+    PARTNER = {(m, mem): classic_of(m) for m, mem, *_ in SERIES
+               if classic_of(m) not in (None, TFT) and very_similar(at_lengths(m, mem), at_lengths(classic_of(m), 1))}
+else:   # the longer games are not in yet: the one pair that passed in the 307-player field
+    PARTNER = {("Claude Haiku 5.5", 1): "k34r"}
 HIDDEN = ("Claude Sonnet 5.5", "GPT-6 Luna")
 FLOOR = 240   # these two stay below this rank in every setting (the note under the chart says so)
 OTHERS = {"GPT-4o", "Claude Sonnet 5.5 (effort xhigh)", "Gemini 2.5 Pro", "Gemini 2.5 Pro (2026 rerun)", "Llama 3.3 70B",
@@ -53,11 +63,12 @@ if mode == "noise":
     ticks = ["No noise", "1% noise", "5% noise"]
     planned = [20, 13, 7]
     xlabel = "Chance that any single move gets flipped by accident"
-    title = "At 5% noise, only Opus 5.5 with memory-2 or -3 still beats Tit for Tat"
-    sub = f"Mean rank out of {N} players in 63-turn games (20 no-noise, 13 at 1% and 7 at 5%)."
-    last = r[(r.setting == "n5") & (r.Name != TFT)]
-    ahead = last[last.mean_rank < s[("n5", TFT, 1)]].Name.tolist()
-    assert sorted(ahead) == ["LLM-m2: " + HERO, "LLM-m3: " + HERO], f"title no longer true, ahead of Tit for Tat at 5% noise: {ahead}"
+    title = "At 5% noise, only Astra and Opus 5.5 still beat Tit for Tat"
+    sub = (f"Mean rank out of {N} players in 63-turn games (20 no-noise, 13 at 1% and 7 at 5%).\n"
+           "Both stay ahead with memory-2 and with memory-3, and neither does with memory-1.")
+    last = r[(r.setting == "n5") & r.Name.str.startswith("LLM")]
+    ahead = last[last.mean_rank < s[("n5", TFT, 1)]].Name.tolist()   # the memory-1 strategies are "LLM: <model>"
+    assert sorted(ahead) == sorted(f"LLM-m{k}: {m}" for m in HEROES for k in (2, 3)), f"title no longer true, ahead of Tit for Tat at 5% noise: {ahead}"
 else:
     keys = ["s63", "s77", "s151", "s156", "s308"]
     ticks = ["63", "77", "151", "156", "308"]
@@ -87,7 +98,7 @@ labels = [dict(y=tft[-1], name="Tit for Tat", value=rank_text(tft[-1]), kind="tf
 worst = max(tft)
 for model, mem, lab, col, lw in SERIES:
     v = [float(s[(k, model, mem)]) for k in keys]
-    hero = model == HERO
+    hero = model in HEROES
     ax.plot(xs, v, color=col, lw=lw, zorder=6 if hero else 3, solid_capstyle="round")
     diamonds(ax, xs, v, col, memory=mem, s=64 if hero else 50, zorder=7 if hero else 4)
     labels.append(dict(y=v[-1], name=lab, value=rank_text(v[-1]), kind="llm" if mem == 1 else f"llm{mem}", color=col, lw=lw, bold=hero))

@@ -1,5 +1,6 @@
 """One, two or three rounds of memory in a 1x3 shared-panel layout by setting: no noise (mean over the five game
-lengths), 1% noise (63 turns), and 5% noise (63 turns). Every model with all three strategies is drawn as a solid
+lengths; 63 turns alone while the longer games of a field are still running), 1% noise (63 turns), and 5% noise
+(63 turns). Every model with all three strategies is drawn as a solid
 line in its own colour with memory-depth diamonds (filled = memory-1, hollow = memory-2, hollow with a dot = memory-3).
 Tit for Tat is dashed grey at each setting's rank, and paired classic references (Grudger (GRIM) in Haiku's brown,
 Always Defect in Sonnet 5.5's maroon) are dotted in their model's colour at each setting's rank.
@@ -17,7 +18,8 @@ from style import (label, setup, plt, INK, INK2, MUTED, GREY, TFT, header, bw, c
 r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
-SET = [("slen", "No noise, all lengths"), ("n1", "1% noise, 63 turns"), ("n5", "5% noise, 63 turns")]
+SET = [("slen", "No noise, all lengths") if (r.setting == "slen").any() else ("s63", "No noise, 63 turns"),
+       ("n1", "1% noise, 63 turns"), ("n5", "5% noise, 63 turns")]
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: s[("n5", m, 3)])
@@ -33,7 +35,7 @@ top = header(fig, LEFT, "The second round of memory does most of the work",
              f"Every model with memory-1, -2 and -3 strategies, showing mean rank out of {N} across one, two and three rounds of memory.",
              [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
               ("twin", INK2, "paired known strategy in same colour"), ("tft", GREY, "Tit for Tat")],
-             pad=0.45)
+             pad=0.62)   # room for the panel titles under the key
 axes = fig.subplots(1, 3, sharey=True)
 fig.subplots_adjust(left=LEFT, right=RIGHT, bottom=BOTTOM, top=top, wspace=WGAP)
 
