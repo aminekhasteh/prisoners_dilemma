@@ -31,7 +31,7 @@ import paths  # noqa: E402
 
 OUT = paths.DATA_ART3
 # model id -> display label. Run tags follow combine.py: <model>_clean, <model>_si, <model>_clean_m3.
-LATE = {"gpt-6.3-astra": "GPT-6.3 Astra"}
+LATE = {"gpt-6.3-astra": "GPT-6.3 Astra", "claude-fable-5-2": "Claude Fable 5.2"}
 
 
 def main():
