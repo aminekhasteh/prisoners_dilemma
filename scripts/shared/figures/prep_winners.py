@@ -3,9 +3,9 @@ The winners are not memory-one strategies, so these are measured averages: Knigh
 columns Initial_C_rate and CC/CD/DC/DD_to_C_rate (chance of cooperating after each outcome, own move first), averaged
 over that setting's 63-turn tournaments in their 272-player field.
 
-One winner per setting, the same in every field we ran (277, 282, 297 and the final 307 players):
-  no noise  EvolvedLookerUp2_2_2 has the best mean rank over the 100 no-noise tournaments. In the final 307-player
-            field it finishes first in all 100 (in the smaller fields: 62, 63 and 100, and in every one with games of
+One winner per setting, the same in every field we ran (277, 282, 297, 307 and, with GPT-6.3 Astra, 310 players):
+  no noise  EvolvedLookerUp2_2_2 has the best mean rank over the 100 no-noise tournaments. In the 307- and 310-player
+            fields it finishes first in all 100 (in the smaller fields: 62, 63 and 100, and in every one with games of
             151 turns or more; Evolved FSM 16 took the others, all at 63 and 77 turns).
   1% noise  Evolved FSM 16 Noise 05 finishes first in all 13 tournaments.
   5% noise  DBS finishes first in all 7 tournaments.
