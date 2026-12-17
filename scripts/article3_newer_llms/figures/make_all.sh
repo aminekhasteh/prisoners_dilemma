@@ -24,6 +24,7 @@ $PY "$SHARED/cover.py" "$IN2/llm_strategies.csv" "$OUT/article3_cover.png" --new
 $PY "$SHARED/llm_strategies.py" "$IN2/llm_strategies.csv" "$OUT/new_llm_strategies.png" --new="$NEW" --winners="$IN3/winners.csv"
 $PY llm_new_rank.py "$IN3/new_ranks.csv" "$OUT/llm_new_rank.png"
 $PY llm_memory_steps.py "$IN3/new_ranks.csv" "$OUT/llm_memory_steps.png"
+$PY llm_memory_circular.py "$IN3/new_ranks.csv" "$OUT/llm_memory_circular.png"
 $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/new_llm_rank_noise.png"
 if grep -q '^s308,' "$IN3/new_ranks.csv"; then
   $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" length "$OUT/new_llm_rank_by_length.png"
