@@ -1,11 +1,12 @@
 """Article 2 cover: the chatbots' memory-1 strategies as five chance bars each (first move, then after CC, CD, DC, DD),
 drawn large in the series' visual code. Same wide format as Article 1's cover (sse_moves_circular.py --landscape):
 a key on the left, the picture on the right, no title (Substack puts the title under the image).
-Without --new it shows Pal et al.'s five, each with its closest classic. With --new it shows every LLM of the
-post, grouped by maker (Anthropic, OpenAI, then Google and Meta), each with the diamond of its colour in the rank
-charts. --new takes several files separated by commas, so models elicited later (late_llm_memory1.csv, same columns:
-GPT-6.3 Astra) join the others; the count in the key ("How twelve LLMs would play") follows the rows, and twelve
-rows sit a little closer together, in slightly smaller type, than eleven.
+Without --new it shows Pal et al.'s five, each with its closest classic (the published Part 1 cover). With --new it
+shows the LLMs we asked ourselves in 2026, grouped by maker (Anthropic, OpenAI, then Meta), each with the diamond of
+its colour in the rank charts. Pal et al.'s own five are left out of this version (Amin, 17 Dec 2026: "let's remove
+the pal et al data points from the plots", they were covered in the previous post). --new takes several files
+separated by commas, so models elicited later (late_llm_memory1.csv, same columns: GPT-6.3 Astra) join the others;
+the count in the key ("How eight LLMs would play") follows the rows.
 Usage: python3 cover.py data/llm_strategies.csv out.png [--new=data/new_llm_memory1.csv[,more.csv]] [--dpi=150]"""
 import sys
 import pandas as pd
@@ -21,19 +22,18 @@ SHORT = {"LLM: Claude Sonnet 4": "Forgiver", "LLM: Gemini 2.5 Pro": "~ Win-Stay 
          "LLM: GPT-5": "~ WSLS / Forgiver", "LLM: Llama 3.3 70B": "~ Generous Tit for Tat"}
 NEWC = "#3d3c39"   # the newer models get no identity colour
 OUTCOMES = ["p0", "CC", "CD", "DC", "DD"]
-if NEW:   # every model, one group per maker, a model's predecessor first
+if NEW:   # the models we asked in 2026, one group per maker (no Pal et al. rows since 17 Dec 2026)
     nw = pd.concat([pd.read_csv(f) for f in NEW.split(",")]).set_index("label")
-    old = lambda m: (LLMS["LLM: " + m][0] + " (Pal et al.)", None, LLMS["LLM: " + m][2], d.loc["LLM: " + m, OUTCOMES])
     new = lambda m, col=None: (label(m), None, col or color_of(m), nw.loc[m, OUTCOMES])
     llama_key = "Llama 3.3 70B (2026 rerun)"
-    GROUPS = [[old("Claude Sonnet 4"), new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
-              [old("GPT-4o"), old("GPT-5"), new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")]
+    GROUPS = [[new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
+              [new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")]
               + [new(m) for m in ("GPT-6.3 Astra",) if m in nw.index],   # elicited after the others
-              [old("Gemini 2.5 Pro"), ("Llama 3.3 70B (no thinking, my answers)", None, color_of(llama_key), nw.loc[llama_key, OUTCOMES])]]
+              [("Llama 3.3 70B (no thinking, my answers)", None, color_of(llama_key), nw.loc[llama_key, OUTCOMES])]]
     NROWS = sum(len(g) for g in GROUPS)
-    COUNT = {11: "eleven", 12: "twelve"}[NROWS]
-    # row pitch, bar height, name size, effort size, first row, bottom of the rule: twelve rows sit a little closer
-    PITCH, BH, NAME_PT, SUB_PT, Y_FIRST, Y_RULE = {11: (6.9, 4.4, 21, 13, 91.5, 12), 12: (6.5, 4.15, 20, 12.5, 92.5, 10.5)}[NROWS]
+    COUNT = {7: "seven", 8: "eight"}[NROWS]
+    # row pitch, bar height, name size, effort size, first row, bottom of the rule
+    PITCH, BH, NAME_PT, SUB_PT, Y_FIRST, Y_RULE = {7: (9.6, 5.6, 22, 14, 89.5, 14), 8: (8.9, 5.4, 22, 14, 90.5, 12)}[NROWS]
     GROUP_GAP, DIAMOND_R = 3.4, 2.1
     BAR_KEY = "probability of cooperating"
     NOTE = ("How %s LLMs would play the\nIterated Prisoner's Dilemma.\n"
