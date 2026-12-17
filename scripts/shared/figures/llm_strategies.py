@@ -18,7 +18,7 @@ Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import label, color_of, effort_note, justify, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, color_of, justify, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -44,12 +44,10 @@ if NEW:
             ("group", "OpenAI"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
-    asked = ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol",
-             "GPT-6.1 Terra", "GPT-6 Luna"] + [nw.loc[m, "label"] for m in ("gpt-6.3-astra",) if m in nw.index]
     TITLE = "Newer LLMs, different personalities"
-    FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
-            "New models used 100 calls per question across two wordings (50 in one wording for Sonnet 5.5 xhigh).\n"
-            + effort_note(asked, 120))
+    # short on purpose (Amin's doc comment, 17 Dec 2026): the rows already show each model's effort setting
+    FOOT = ("Blue is the chance of cooperating, orange of defecting. Each newer model answered each question 100 times "
+            "across two wordings (Sonnet\u00a05.5 xhigh 50 times in one).")
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"
