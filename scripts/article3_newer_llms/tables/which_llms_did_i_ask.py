@@ -28,6 +28,7 @@ MODELS = [
     ("GPT-6.1 Sol", "default reasoning effort", ["gpt-6.1-sol_clean", "gpt-6.1-sol_si", "gpt-6.1-sol_clean_m3"]),
     ("GPT-6.1 Terra", "default reasoning effort", ["gpt-6.1-terra_clean", "gpt-6.1-terra_si", "gpt-6.1-terra_clean_m3"]),
     ("GPT-6 Luna", "default reasoning effort", ["gpt-6-luna_clean", "gpt-6-luna_si", "gpt-6-luna_clean_m3"]),
+    ("GPT-6.3 Astra", "default reasoning effort", ["gpt-6.3-astra_clean", "gpt-6.3-astra_si", "gpt-6.3-astra_clean_m3"]),
     ("Claude Sonnet 5.5, thinking harder", "xhigh", ["claude-sonnet-5-5_si_effort-xhigh", "claude-sonnet-5-5_clean_effort-xhigh_m2",
                                                     "claude-sonnet-5-5_clean_effort-xhigh_m3"]),
     ("Llama 3.3 70B", "no effort setting, temperature 0", ["llama-3.3-70b", "llama-3.3-70b_si", "llama-3.3-70b_clean_m3"]),

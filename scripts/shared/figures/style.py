@@ -37,6 +37,34 @@ def titles(fig, x, y, title, sub, gap=0.012):
     fig.text(x, y - gap, sub, fontsize=11, color=MUTED, linespacing=1.4, va="top")
 
 
+def justify(text, width, fontsize, dpi=200):
+    """Break a paragraph into lines for justified setting, width inches wide. Returns the lines, each a list of
+    (word, left edge in inches from the margin). Every line but the last is spread over the full width by widening the
+    gaps between its words; the last line keeps the normal gap, as in a word processor."""
+    from matplotlib.backends.backend_agg import RendererAgg
+    from matplotlib.font_manager import FontProperties
+    r, prop = RendererAgg(1, 1, dpi), FontProperties(family="DejaVu Sans", size=fontsize)
+    wide = lambda t: r.get_text_width_height_descent(t, prop, False)[0] / dpi
+    space = wide("a a") - wide("aa")
+    lines, line, used = [], [], 0.0
+    for word in text.split():
+        w = wide(word)
+        if line and used + space + w > width:
+            lines.append(line); line, used = [], 0.0
+        used += (space if line else 0.0) + w
+        line.append((word, w))
+    lines.append(line)
+    out = []
+    for i, line in enumerate(lines):
+        last = i == len(lines) - 1 or len(line) == 1
+        gap = space if last else (width - sum(w for _, w in line)) / (len(line) - 1)
+        x, placed = 0.0, []
+        for word, w in line:
+            placed.append((word, x)); x += w + gap
+        out.append(placed)
+    return out
+
+
 def diamond(ax, x, y, r, color, **kw):
     """A strategy marker (diamonds, as in Article 1's strategy cube, so they are not read as moves)."""
     ax.add_patch(Polygon([(x, y + r), (x + r, y), (x, y - r), (x - r, y)], closed=True, facecolor=color,
@@ -63,8 +91,8 @@ SHORTNAME = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5", "Gemini 2.
              "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B"}
 EFFORT = {"Claude Opus 5.5": "medium effort", "Claude Sonnet 5.5": "high effort", "Claude Sonnet 5.5 (effort xhigh)": "xhigh effort",
           "Claude Haiku 5.5": "medium effort", "GPT-6.1 Sol": "default effort", "GPT-6.1 Terra": "default effort",
-          "GPT-6 Luna": "default effort", "Gemini 2.5 Pro (2026 rerun)": "default thinking",
-          "Llama 3.3 70B (2026 rerun)": "no thinking"}
+          "GPT-6 Luna": "default effort", "GPT-6.3 Astra": "default effort",
+          "Gemini 2.5 Pro (2026 rerun)": "default thinking", "Llama 3.3 70B (2026 rerun)": "no thinking"}
 
 
 def label(model, sep=" "):
@@ -84,8 +112,8 @@ def label_short(model):
 THOUGHT = {"Claude Opus 5.5": "thought in 84-89% of calls", "Claude Sonnet 5.5": "thought in 0% of calls",
            "Claude Haiku 5.5": "thought in 0-7% of calls", "Claude Sonnet 5.5 (effort xhigh)": "thought in 80-100% of calls",
            "GPT-6.1 Sol": "reasoned in 54-61% of calls", "GPT-6.1 Terra": "reasoned in 97-100% of calls",
-           "GPT-6 Luna": "reasoned in 100% of calls", "Gemini 2.5 Pro (2026 rerun)": "temperature 0",
-           "Llama 3.3 70B (2026 rerun)": "temperature 0"}
+           "GPT-6 Luna": "reasoned in 100% of calls", "GPT-6.3 Astra": "reasoned in 48-51% of calls",
+           "Gemini 2.5 Pro (2026 rerun)": "temperature 0", "Llama 3.3 70B (2026 rerun)": "temperature 0"}
 
 
 def effort_note(models, width=150, pal=False):
@@ -130,13 +158,21 @@ PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LL
               "Claude Opus 5.5": "Forgiver", "Claude Sonnet 5.5": "Always Defect", "Claude Haiku 5.5": "Grudger (GRIM)",
               "Claude Sonnet 5.5 (effort xhigh)": "Grudger (GRIM)", "GPT-6.1 Sol": "between Tit for Tat and GRIM",
               "GPT-6.1 Terra": "Grudger (GRIM)", "GPT-6 Luna": "Always Defect",
+              # GPT-6.3 Astra's memory-1 answers (1, 1, 0, 0.83, 0.01) are 0.18 from Tit for Tat (summed over the five
+              # chances); the next closest are Generous Tit for Tat at 0.82 and GRIM at 0.84
+              "GPT-6.3 Astra": "Tit for Tat",
               "Llama 3.3 70B (2026 rerun)": "between WSLS and Forgiver", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
 
 # Paired colours (Amin, 2026-12-02): a model and the known strategy it plays like share a colour; the model is a
 # solid line (or a diamond), the known strategy is dotted. Pal et al.'s five keep their LLMS colours.
+# GPT-6.3 Astra plays like Tit for Tat, which is the dashed grey line on every chart, so it has no dotted twin. Its
+# navy is darker than the blue that means cooperate and was checked with the dataviz skill's validate_palette.js
+# (--pairs all, light) against the colours it shares a chart with: 17.8 from Claude Sonnet 4's purple, 21.3 from
+# GPT-6.1 Sol's teal, 16.5 from Opus 5.5's dark grey and 21.8 from the cooperate blue (15 is the floor).
 NEW_COLOR = "#3d3c39"
 PAIR_COLOR = {"Claude Haiku 5.5": "#7a4900", "GPT-6.1 Terra": "#eda100", "Claude Sonnet 5.5 (effort xhigh)": "#b5651d",
               "GPT-6.1 Sol": "#00798c", "Claude Sonnet 5.5": "#8c1d40", "GPT-6 Luna": "#c44e52",
+              "GPT-6.3 Astra": "#1a2f8f",
               "Llama 3.3 70B (2026 rerun)": "#1baf7a", "Gemini 2.5 Pro (2026 rerun)": "#008300"}
 GREY = "#8a8985"   # Tit for Tat: one quiet dashed grey line on every chart
 PARTNER_LABEL = {"k34r": "Grudger", "GTFT: 0.33": "Generous Tit for Tat", "Win-Stay Lose-Shift": "Win-Stay Lose-Shift",

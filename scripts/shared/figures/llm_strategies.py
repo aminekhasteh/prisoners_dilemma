@@ -4,19 +4,20 @@ Article 1's sse_math_p.py: a bar under each number, the blue share cooperates, t
 The diamond next to each name is that model's colour in the rank charts.
 
 With --new=data/new_llm_memory1.csv it draws the newer models instead (new_llm_strategies.png), grouped by maker,
-each group opening with its Pal et al. models as a reference (those keep their diamond; new models get none, since
-they have no colour in the rank charts yet). new_llm_memory1.csv comes from branch claude/project-thread-xnwceg
-(scripts/article2_llm_field/): pooled over two prompt wordings, 50 calls each.
+each group opening with its Pal et al. models as a reference. Every model has the diamond of its colour in the rank
+charts. new_llm_memory1.csv is pooled over two prompt wordings, 50 calls each. --new takes several files separated by
+commas, so models elicited later (late_llm_memory1.csv, same columns: GPT-6.3 Astra) join the others. The note under
+this version is set justified between the table's edges (Amin's doc comment, 16 Dec 2026).
 
 With --winners=data/winners.csv it adds a last group: the tournament winner of each setting (no noise, 1% and 5%
 noise). They are not memory-one strategies, so their five numbers are measured from how they played, and the line
 under each name says what it won (both come from prep_winners.py, which checks the wording against the results).
 
-Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new_llm_memory1.csv]
+Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new_llm_memory1.csv[,more.csv]]
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import label, color_of, effort_note, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, color_of, effort_note, justify, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -26,10 +27,11 @@ NEW = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--new=")), Non
 COLS = ("p0", "CC", "CD", "DC", "DD")
 old = lambda n, sub=None: (LLMS[n][0], sub or LLMS[n][1], LLMS[n][2], {c: float(d.loc[n, c]) for c in COLS})
 if NEW:
-    nw = pd.read_csv(NEW).set_index("model")
+    nw = pd.concat([pd.read_csv(f) for f in NEW.split(",")]).set_index("model")
     CLASSIC = {"claude-opus-5-5": "Forgiver", "claude-sonnet-5-5": "close to Always Defect", "claude-haiku-5-5": "GRIM",
                "gpt-6.1-sol": "between Tit for Tat and GRIM", "gpt-6.1-terra": "close to GRIM",
-               "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)"}
+               "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)",
+               "gpt-6.3-astra": "close to Tit for Tat"}   # DC is 0.83 where Tit for Tat has 1
     new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], color_of(nw.loc[m, "label"]), {c: float(nw.loc[m, c]) for c in COLS})
     ROWS = [("group", "Anthropic"), old("LLM: Claude Sonnet 4", "Forgiver (in Pal et al.)"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
@@ -41,11 +43,14 @@ if NEW:
             ("group", "OpenAI"), old("LLM: GPT-4o", "GRIM (in Pal et al.)"),
             old("LLM: GPT-5", "WSLS / Forgiver (in Pal et al.)"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
+    ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
+    asked = ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol",
+             "GPT-6.1 Terra", "GPT-6 Luna"] + [nw.loc[m, "label"] for m in ("gpt-6.3-astra",) if m in nw.index]
     TITLE = "Newer LLMs, different personalities"
     FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
             "New models used 100 calls per question across two wordings (50 in one wording for Sonnet 5.5 xhigh).\n"
             "Older ones are from Pal et al. 2026 (Table S12).\n"
-            + effort_note(["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-6 Luna"], 120, pal=True))
+            + effort_note(asked, 120, pal=True))
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"
@@ -61,7 +66,11 @@ if WIN:
         for w in wn.itertuples()]
     FOOT = FOOT.replace("   Data from", "\nData from") + "\nWinners were measured from how they played in Knight et al.'s 63-turn tournaments, not asked."
 NROW = sum(1 for r in ROWS if r[0] != "group"); NGRP = len(ROWS) - NROW
-NFOOT = FOOT.count("\n")
+XL, XR = 3.0, 109.0                          # the table's left and right edges
+FOOT_PT, FOOT_LEAD = 11.5, 1.45              # the note's type size and line spacing
+# the newer models' note is one justified paragraph between the table's edges; the Part 1 note stays centred
+FOOT_LINES = justify(FOOT.replace("\n", " "), (XR - XL) / 10, FOOT_PT, DPI) if NEW else None
+NFOOT = len(FOOT_LINES) - 1 if NEW else FOOT.count("\n")
 TWO = 1.6                                    # extra room under a row whose description takes two lines
 NTWO = sum(1 for r in ROWS if r[0] != "group" and "\n" in r[1])
 
@@ -70,7 +79,6 @@ W, H = 112.0, 98.0 + 10.3 * (NROW - 5) + 4.5 * NGRP + 3.0 * NFOOT + TWO * NTWO  
 fig = plt.figure(figsize=(W / 10, H / 10))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.set_aspect("equal"); ax.axis("off")
 PT = 10 / 72.0
-XL, XR = 3.0, 109.0
 XC = {"p0": 44.0, "CC": 61.0, "CD": 75.0, "DC": 89.0, "DD": 103.0}
 
 
@@ -128,7 +136,14 @@ for row in ROWS:
         chance(XC[o], y + 0.6, vals[o])
     y -= 10.3 + (TWO if "\n" in classic else 0)
 
-ax.text(W / 2, 4.0 + 1.6 * NFOOT, FOOT,
-        ha="center", va="center", fontsize=11.5, color=MUTED, linespacing=1.45)
+if FOOT_LINES:   # word by word on a shared baseline, the block centred where the centred note was
+    step = FOOT_PT * FOOT_LEAD * PT
+    for i, line in enumerate(FOOT_LINES):
+        base = 4.0 + 1.6 * NFOOT + (NFOOT / 2 - i) * step - 0.26 * FOOT_PT * PT
+        for word, x in line:
+            ax.text(XL + 10 * x, base, word, ha="left", va="baseline", fontsize=FOOT_PT, color=MUTED)
+else:
+    ax.text(W / 2, 4.0 + 1.6 * NFOOT, FOOT,
+            ha="center", va="center", fontsize=FOOT_PT, color=MUTED, linespacing=FOOT_LEAD)
 fig.savefig(out, dpi=DPI)
 print("ok", out)
