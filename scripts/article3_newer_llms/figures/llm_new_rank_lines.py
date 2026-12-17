@@ -8,7 +8,7 @@ GPT-6.1 Terra and of the two best models of Pal et al., GPT-5 and Claude Sonnet 
 Haiku 5.5's memory-1 strategy (filled diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin
 dashed grey line.
 A known strategy is drawn, as a row of small dots in its chatbot's colour, only where the two are very similar
-(style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: Terra's memory-2 strategy is up to 26
+(style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: Terra's memory-2 strategy is up to 27
 places from Grudger, GPT-6.3 Astra's known strategy is Tit for Tat, which is drawn anyway, and the other models on
 this chart have no single known strategy they play like. The test needs all five game lengths; while the longer
 games of a field are still running, the pair that passed in the 307-player field (Haiku and Grudger) is kept.
@@ -31,7 +31,7 @@ DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 20
 N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 HERO, ASTRA = "Claude Opus 5.5", "GPT-6.3 Astra"
-HEROES = (ASTRA, HERO)   # the two models the noise title is about: memory-2 in bold, memory-3 thinner
+HEROES = (ASTRA, HERO)   # the two models both titles are about: memory-2 in bold, memory-3 thinner
 PAL = {short: col for short, _, col in LLMS.values()}
 # (model as in the data, memory, label, colour, line width)
 SERIES = [(ASTRA, 2, label_short(ASTRA) + ", m2", color_of(ASTRA), 3.2),
@@ -74,10 +74,11 @@ else:
     ticks = ["63", "77", "151", "156", "308"]
     planned = [20] * 5
     xlabel = "Game length (turns per match)"
-    title = "In longer games, Opus 5.5 climbs and the GPT-6.1 models slip"
+    title = "In longer games, Astra and Opus 5.5 climb and the GPT-6.1 models slip"
     sub = f"Mean rank out of {N} players with no noise (20 tournaments at each of the five game lengths)."
-    move = lambda m: s[(keys[-1], m, 2)] - s[(keys[0], m, 2)]
-    assert move(HERO) < 0 < min(move("GPT-6.1 Sol"), move("GPT-6.1 Terra")), "title no longer true"
+    move = lambda m, mem=2: s[(keys[-1], m, mem)] - s[(keys[0], m, mem)]   # from the shortest games to the longest
+    assert (max(move(m, mem) for m in HEROES for mem in (2, 3)) < 0   # every drawn line of the two climbs
+            < min(move("GPT-6.1 Sol"), move("GPT-6.1 Terra"))), "title no longer true"
 for m in HIDDEN:   # the note under the chart says so
     assert min(s[(k, m, mem)] for k in keys for mem in (1, 2, 3) if (k, m, mem) in s) > FLOOR, f"{m} is no longer below {FLOOR}th"
 counts = [int(r[r.setting == k].tournaments.max()) for k in keys]
