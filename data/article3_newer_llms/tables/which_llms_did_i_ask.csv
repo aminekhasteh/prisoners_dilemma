@@ -1,5 +1,6 @@
 Model,Effort setting,Total cost
 Claude Opus 5.5,medium (its default),25.99
+GPT-6.3 Astra,default reasoning effort,18.28
 "Claude Sonnet 5.5, thinking harder",xhigh,13.75
 Claude Sonnet 5.5,high (its default),5.29
 GPT-6.1 Sol,default reasoning effort,5.20
