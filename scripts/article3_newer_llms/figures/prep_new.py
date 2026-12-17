@@ -1,10 +1,12 @@
-"""Ranks of every LLM player in the final 307-player field (Knight's 272 + Pal's 5 memory-1 and 5 memory-2 + 25 from
-our 2026 elicitations = 307 players). Usage: python3 prep_new.py RESULTS_M3_DIR data
-RESULTS_M3_DIR = scripts/article2_llm_field/results_m3. Reads standard_per_tournament.csv (all five lengths; if it
-is missing, standard63_per_tournament.csv, 63 turns only), noise1_per_tournament.csv and noise5_per_tournament.csv,
-whichever exist. Writes data/new_ranks.csv: one row per (setting, player) for every LLM player and Tit for Tat
-(k92r), with model (name without the memory prefix), memory (1, 2 or 3), source, mean_rank, tournaments and players
-(field size).
+"""Ranks of every LLM player in one field of the newer models: the 310-player field (Knight's 272 + Pal's 5
+memory-1 and 5 memory-2 + 28 from our 2026 elicitations, GPT-6.3 Astra's three among them), or the 307-player field
+it grew from. Usage: python3 prep_new.py RESULTS_DIR OUT_DIR
+RESULTS_DIR = results/article3_newer_llms/field_310_astra (or field_307_final), OUT_DIR =
+data/article3_newer_llms/figure_inputs. Reads standard_per_tournament.csv (all five lengths; if it is missing,
+standard63_per_tournament.csv, 63 turns only), noise1_per_tournament.csv and noise5_per_tournament.csv, whichever
+exist. Writes OUT_DIR/new_ranks.csv: one row per (setting, player) for every LLM player, Tit for Tat (k92r) and the
+other known strategies the models play like, with model (name without the memory prefix), memory (1, 2 or 3),
+source, mean_rank, tournaments and players (field size).
 setting: s63, s77, s151, s156, s308 = no noise at that game length; slen = no noise, mean over the lengths (each
 length weighted equally, as in prep_m2.py); n1 / n5 = 63 turns at 1% / 5% noise."""
 import sys

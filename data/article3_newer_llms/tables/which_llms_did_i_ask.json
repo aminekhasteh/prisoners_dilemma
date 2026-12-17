@@ -8,10 +8,10 @@
       "byline": "",
       "source-name": "My own API logs",
       "source-url": "",
-      "aria-description": "Table of the 8 language models I asked, the effort setting each ran on and its total API cost, from $25.99 for Claude Opus 5.5 down to $0.27 for Claude Haiku 5.5."
+      "aria-description": "Table of the 9 language models I asked, the effort setting each ran on and its total API cost, from $25.99 for Claude Opus 5.5 down to $0.27 for Claude Haiku 5.5."
     },
     "annotate": {
-      "notes": "53,500 API calls for $56.86 in total, across memory-1, memory-2 and memory-3. Cost is tokens used times each provider's list price. Llama's cost is approximate."
+      "notes": "60,350 API calls for $75.14 in total, across memory-1, memory-2 and memory-3. Cost is tokens used times each provider's list price. Llama's cost is approximate."
     },
     "visualize": {
       "sortTable": true,
