@@ -65,7 +65,10 @@ if WIN:
         for w in wn.itertuples()]
     FOOT = FOOT.replace("   Data from", "\nData from") + "\nWinners were measured from how they played in Knight et al.'s 63-turn tournaments, not asked."
 NROW = sum(1 for r in ROWS if r[0] != "group"); NGRP = len(ROWS) - NROW
-XL, XR = 3.0, 109.0                          # the table's left and right edges
+# the newer models' version is wider, so long names with their effort setting clear the first column (Amin's doc
+# comment, 17 Dec 2026); the Part 1 version keeps its layout
+WIDEN = 8.0 if NEW else 0.0
+XL, XR = 3.0, 109.0 + WIDEN                  # the table's left and right edges
 FOOT_PT, FOOT_LEAD = 11.5, 1.45              # the note's type size and line spacing
 # the newer models' note is one justified paragraph between the table's edges; the Part 1 note stays centred
 FOOT_LINES = justify(FOOT.replace("\n", " "), (XR - XL) / 10, FOOT_PT, DPI) if NEW else None
@@ -74,11 +77,11 @@ TWO = 1.6                                    # extra room under a row whose desc
 NTWO = sum(1 for r in ROWS if r[0] != "group" and "\n" in r[1])
 
 setup()
-W, H = 112.0, 98.0 + 10.3 * (NROW - 5) + 4.5 * NGRP + 3.0 * NFOOT + TWO * NTWO   # data units; 1 unit = 0.1 inch
+W, H = 112.0 + WIDEN, 98.0 + 10.3 * (NROW - 5) + 4.5 * NGRP + 3.0 * NFOOT + TWO * NTWO   # data units; 1 unit = 0.1 inch
 fig = plt.figure(figsize=(W / 10, H / 10))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.set_aspect("equal"); ax.axis("off")
 PT = 10 / 72.0
-XC = {"p0": 44.0, "CC": 61.0, "CD": 75.0, "DC": 89.0, "DD": 103.0}
+XC = {k: x + WIDEN for k, x in {"p0": 44.0, "CC": 61.0, "CD": 75.0, "DC": 89.0, "DD": 103.0}.items()}
 
 
 def chance(cx, y, p, size=19):
