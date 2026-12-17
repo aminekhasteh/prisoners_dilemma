@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Render all Article 3 (Newer LLMs, Memory-3, and Nash Exploitability) figures into OUT_DIR.
-# Optional 2nd argument RESULTS_DIR refreshes data/article3_newer_llms/figure_inputs/new_ranks.csv first.
+# Optional 2nd argument RESULTS_DIR refreshes data/article3_newer_llms/figure_inputs/new_ranks.csv first
+# (results/article3_newer_llms/field_310_astra: the 310-player field with GPT-6.3 Astra).
 # Usage: bash make_all.sh [OUT_DIR] [RESULTS_DIR]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -17,8 +18,10 @@ if [ -n "${2:-}" ]; then
   $PY prep_new.py "$2" "$IN3"
 fi
 
-$PY "$SHARED/cover.py" "$IN2/llm_strategies.csv" "$OUT/article3_cover.png" --new="$DATA3/new_llm_memory1.csv" --dpi=180
-$PY "$SHARED/llm_strategies.py" "$IN2/llm_strategies.csv" "$OUT/new_llm_strategies.png" --new="$DATA3/new_llm_memory1.csv" --winners="$IN3/winners.csv"
+# the newer models, then the ones elicited after the 307-player field was finished (GPT-6.3 Astra)
+NEW="$DATA3/new_llm_memory1.csv,$DATA3/late_llm_memory1.csv"
+$PY "$SHARED/cover.py" "$IN2/llm_strategies.csv" "$OUT/article3_cover.png" --new="$NEW" --dpi=180
+$PY "$SHARED/llm_strategies.py" "$IN2/llm_strategies.csv" "$OUT/new_llm_strategies.png" --new="$NEW" --winners="$IN3/winners.csv"
 $PY llm_new_rank.py "$IN3/new_ranks.csv" "$OUT/llm_new_rank.png"
 $PY llm_memory_steps.py "$IN3/new_ranks.csv" "$OUT/llm_memory_steps.png"
 $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/new_llm_rank_noise.png"
