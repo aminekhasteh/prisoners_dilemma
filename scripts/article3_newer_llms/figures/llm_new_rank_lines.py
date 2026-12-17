@@ -4,9 +4,10 @@ as llm_rank_lines.py.
   length: no noise, games of 63, 77, 151, 156 and 308 turns (20 each)     -> new_llm_rank_by_length.png
 Lines: the memory-2 strategies of GPT-6.3 Astra (navy) and Claude Opus 5.5 (ink) in bold, each with its memory-3
 strategy as a thinner line (hollow diamonds with a dot); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and
-GPT-6.1 Terra and of the two best models of Pal et al., GPT-5 and Claude Sonnet 4, in their own colours; and Claude
+GPT-6.1 Terra in their own colours; and Claude
 Haiku 5.5's memory-1 strategy (filled diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin
-dashed grey line.
+dashed grey line. Pal et al.'s strategies (GPT-5 and Claude Sonnet 4 had lines until 17 Dec 2026) are still in the
+field but not drawn (Amin: they were covered in the previous post).
 A known strategy is drawn, as a row of small dots in its chatbot's colour, only where the two are very similar
 (style.PLAYS_LIKE and style.very_similar). That leaves Grudger, for Haiku: Terra's memory-2 strategy is up to 27
 places from Grudger, GPT-6.3 Astra's known strategy is Tit for Tat, which is drawn anyway, and the other models on
@@ -23,7 +24,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import paths  # noqa: E402
 paths.add_to_path(paths.SCRIPTS_SHARED_FIGURES)
-from style import (label, label_short, setup, plt, INK, INK2, MUTED, GREY, LLMS, TFT, header, bw, classic_of, very_similar,  # noqa: E402
+from style import (label, label_short, setup, plt, INK, INK2, MUTED, GREY, TFT, header, bw, classic_of, very_similar,  # noqa: E402
                    PARTNER_LABEL, color_of, twin_line, tft_line, diamonds, end_labels, rank_text)
 
 r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
@@ -32,7 +33,6 @@ N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 HERO, ASTRA = "Claude Opus 5.5", "GPT-6.3 Astra"
 HEROES = (ASTRA, HERO)   # the two models both titles are about: memory-2 in bold, memory-3 thinner
-PAL = {short: col for short, _, col in LLMS.values()}
 # (model as in the data, memory, label, colour, line width)
 SERIES = [(ASTRA, 2, label_short(ASTRA) + ", m2", color_of(ASTRA), 3.2),
           (ASTRA, 3, label_short(ASTRA) + ", m3", color_of(ASTRA), 1.7),
@@ -40,9 +40,7 @@ SERIES = [(ASTRA, 2, label_short(ASTRA) + ", m2", color_of(ASTRA), 3.2),
           (HERO, 3, label_short(HERO) + ", m3", INK, 1.7),
           ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol") + ", m2", color_of("GPT-6.1 Sol"), 2.0),
           ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra") + ", m2", color_of("GPT-6.1 Terra"), 2.0),
-          ("Claude Haiku 5.5", 1, label_short("Claude Haiku 5.5") + ", m1", color_of("Claude Haiku 5.5"), 2.0),
-          ("GPT-5", 2, "GPT-5 (Pal et al.), m2", PAL["GPT-5"], 2.0),
-          ("Claude Sonnet 4", 2, "Claude Sonnet 4 (Pal et al.), m2", PAL["Claude Sonnet 4"], 2.0)]
+          ("Claude Haiku 5.5", 1, label_short("Claude Haiku 5.5") + ", m1", color_of("Claude Haiku 5.5"), 2.0)]
 LENGTHS = ["s63", "s77", "s151", "s156", "s308"]
 at_lengths = lambda model, mem: [s[(k, model, mem)] for k in LENGTHS]
 # the known strategy drawn next to a line: the one the model plays like, if the two rank alike at every game length
@@ -54,10 +52,11 @@ else:   # the longer games are not in yet: the one pair that passed in the 307-p
     PARTNER = {("Claude Haiku 5.5", 1): "k34r"}
 HIDDEN = ("Claude Sonnet 5.5", "GPT-6 Luna")
 FLOOR = 240   # these two stay below this rank in every setting (the note under the chart says so)
-OTHERS = {"GPT-4o", "Claude Sonnet 5.5 (effort xhigh)", "Gemini 2.5 Pro", "Gemini 2.5 Pro (2026 rerun)", "Llama 3.3 70B",
+OTHERS = {"Claude Sonnet 5.5 (effort xhigh)", "Gemini 2.5 Pro (2026 rerun)",
           "Llama 3.3 70B (2026 rerun)"}   # the other models without a line, named in the same note
+PAPER = {"GPT-4o", "GPT-5", "Claude Sonnet 4", "Gemini 2.5 Pro", "Llama 3.3 70B"}   # Pal et al.'s, in the field, not drawn
 missing = set(r[r.Name.str.startswith("LLM")].model) - {m for m, *_ in SERIES}
-assert missing == OTHERS | set(HIDDEN), f"the 'not shown' note no longer matches the data: {sorted(missing)}"
+assert missing == OTHERS | set(HIDDEN) | PAPER, f"the 'not shown' note no longer matches the data: {sorted(missing)}"
 if mode == "noise":
     keys = ["s63", "n1", "n5"]
     ticks = ["No noise", "1% noise", "5% noise"]
@@ -119,8 +118,8 @@ ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
 bw(ax)
 ax.tick_params(labelsize=11.5)
 end_labels(ax, xs[-1], labels)
-fig.text(LEFT, 0.02, "Omitted here are GPT-4o, %s, Gemini 2.5 Pro and Llama 3.3 70B (the paper's and ours), the drawn models'\n"
-         "other memory versions, and %s and %s, which stay below %dth."
+fig.text(LEFT, 0.02, "Omitted here are %s, our Gemini 2.5 Pro and Llama 3.3 70B, the drawn models' other memory versions,\n"
+         "%s and %s, which stay below %dth, and the paper's five LLMs (still in the field)."
          % (label("Claude Sonnet 5.5 (effort xhigh)"), label(HIDDEN[0]), label(HIDDEN[1]), FLOOR),
          ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)
 fig.savefig(out, dpi=DPI)
