@@ -4,7 +4,8 @@ and memory-3 rank (hollow diamond with a dot), where the model has them; where a
 places away would hide the filled one, it is drawn small on top. Two numbers per row, above their diamonds:
 the best and the worst rank of the model's versions (bold when that is a memory-2 or memory-3 strategy); numbers that
 would collide are nudged apart. The dotted ring in a row's colour is the known strategy the model's memory-1 answers
-play like (style.PLAYS_LIKE; none where no single strategy in the field matches).
+play like (style.PLAYS_LIKE; none where no single strategy in the field matches, and none for GPT-6.3 Astra, whose
+known strategy is Tit for Tat, the dashed line).
 Colours: Pal et al.'s models keep theirs from the other charts, our own 2026 Gemini and Llama strategies use the
 original's, and the new models take the colour of their known strategy's family (style.PAIR_COLOR; dark grey where
 there is none). One panel per setting found in data/new_ranks.csv, in this order: 63 turns; mean over the five
@@ -31,7 +32,7 @@ ROWS = [("ANTHROPIC", "Claude Sonnet 4", False), ("ANTHROPIC", "Claude Opus 5.5"
         ("ANTHROPIC", "Claude Sonnet 5.5", True), ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", True),
         ("ANTHROPIC", "Claude Haiku 5.5", True),
         ("OPENAI", "GPT-4o", False), ("OPENAI", "GPT-5", False), ("OPENAI", "GPT-6.1 Sol", True),
-        ("OPENAI", "GPT-6.1 Terra", True), ("OPENAI", "GPT-6 Luna", True),
+        ("OPENAI", "GPT-6.1 Terra", True), ("OPENAI", "GPT-6 Luna", True), ("OPENAI", "GPT-6.3 Astra", True),
         ("GOOGLE AND META", "Gemini 2.5 Pro", False), ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", True),
         ("GOOGLE AND META", "Llama 3.3 70B", False), ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", True)]
 HALO = [withStroke(linewidth=2.8, foreground="white")]   # keeps a number readable where a line runs behind it
@@ -55,8 +56,8 @@ PH = 0.4 * (y + 1.05)                                    # one panel: the y axis
 fig = plt.figure(figsize=(W, 4))                         # the height is set once the header's is known
 better = lambda m, k: all(r[(r.setting == st) & (r.model == m) & (r.memory == k)].mean_rank.iloc[0]
                          < r[(r.setting == st) & (r.model == m) & (r.memory == 1)].mean_rank.iloc[0] for st, _ in SETTINGS)
-assert all(better(m, 2) for m in ("Claude Opus 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra")), "title no longer true"
-TITLE = ("More memory lifts Opus 5.5 and both GPT-6.1 models in every setting" if n > 1
+assert all(better(m, 2) for m in ("Claude Opus 5.5", "GPT-6.3 Astra", "GPT-6.1 Sol", "GPT-6.1 Terra")), "title no longer true"
+TITLE = ("More memory lifts Opus 5.5, Astra and both GPT-6.1 models in every setting" if n > 1
          else "The newer LLMs, some climb, some fall to the bottom")
 HEAD = 2.02                                              # title, two subtitle lines, the key and the panel titles
 H = HEAD + nr * PH + (nr - 1) * HGAP + BOTTOM
