@@ -9,10 +9,15 @@ Only the late players' matches are played: against the 307 and among themselves 
 tournament with one late model). The rest is read from the older pair files: field_277_pal_m1, field_282_pal_m2,
 field_297_intermediate and field_307_final.
 
+Late models already played in an earlier late run keep their indices, and their pairs are read from that run's folder
+(--prev-late-out, with --prev-late players) instead of being played again. Second late model, Claude Fable 5.2: the
+first 3 late players (GPT-6.3 Astra) come from field_310_astra, and only Fable's 3 x 310 + 3 = 933 pairs are played,
+into field_313_fable. For the Astra-only run use --prev-late 0 --out .../field_310_astra.
+
 Usage (axelrod venv, OPENBLAS_NUM_THREADS=1):
   python run_late_field.py standard --turns 63
   python run_late_field.py noise5
-Outputs in results/article3_newer_llms/field_310_astra/: pairs/ (resumable jsonl), <condition>_per_tournament.csv,
+Outputs in results/article3_newer_llms/field_313_fable/: pairs/ (resumable jsonl), <condition>_per_tournament.csv,
 <condition>_summary.csv."""
 import argparse, re, sys, time
 from pathlib import Path
@@ -66,8 +71,11 @@ def main():
     ap.add_argument("--late-m1", type=Path, default=paths.DATA_ART3 / "late_llm_memory1.csv")
     ap.add_argument("--late-m2", type=Path, default=paths.DATA_ART3 / "late_llm_memory2.csv")
     ap.add_argument("--late-m3", type=Path, default=paths.DATA_ART3 / "late_llm_memory3.csv")
+    ap.add_argument("--prev-late-out", type=Path, default=paths.RES_ART3 / "field_310_astra",
+                    help="folder of an earlier late run whose late players are reused")
+    ap.add_argument("--prev-late", type=int, default=3, help="late players already played in --prev-late-out")
     for k, v in base.DEFAULTS.items():
-        ap.add_argument(f"--{k}", type=Path, default=paths.RES_ART3 / "field_310_astra" if k == "out" else v)
+        ap.add_argument(f"--{k}", type=Path, default=paths.RES_ART3 / "field_313_fable" if k == "out" else v)
     args = base.ARGS = ap.parse_args()
     noise, folder, lengths = base.CONDITIONS[args.condition]
     turns_list = args.turns or lengths
@@ -78,6 +86,9 @@ def main():
     assert len(specs) == 307, len(specs)
     specs += late_specs(args)
     late = range(m3.stop, len(specs))
+    prev = range(late.start, late.start + args.prev_late)   # already played in --prev-late-out
+    todo = range(prev.stop, late.stop)                      # played here
+    assert len(todo) > 0, "no new late players"
     names = [s[0] for s in specs]
     assert len(set(names)) == len(names), "duplicate player names"
     base.SPECS = specs
@@ -92,12 +103,13 @@ def main():
     tag = args.condition if args.reps == 250 else f"{args.condition}_{args.reps}reps"
     want_old = {"m1": 5 * n_old + 10, "m2": 5 * (n_old + 5) + 10,
                 "new": len(new) * pal2.stop + len(new) * (len(new) - 1) // 2,
-                "m3": len(m3) * new.stop + len(m3) * (len(m3) - 1) // 2}
+                "m3": len(m3) * new.stop + len(m3) * (len(m3) - 1) // 2,
+                "late": len(prev) * late.start + len(prev) * (len(prev) - 1) // 2}
     per_t, skipped = [], []
     for turns in turns_list:
         for seed in seeds:
             stem, knight_reps = base.knight_files(folder, turns, seed)
-            tasks = [(i, j, turns, noise, seed, args.reps) for i in late for j in range(len(specs)) if j < late.start or j > i]
+            tasks = [(i, j, turns, noise, seed, args.reps) for i in todo for j in range(len(specs)) if j < todo.start or j > i]
             print(f"{args.condition} late: {turns} turns, seed {seed}, {len(tasks)} pairs x {args.reps} reps", flush=True)
             t0 = time.time()
             fname = f"{args.condition}_{turns}t_seed{seed}_{args.reps}reps.jsonl"
@@ -113,7 +125,9 @@ def main():
                    "new": {k: v for k, v in m2f.read_pairs(args.new_out / "pairs" / oname).items()
                            if k[0] in new and k[1] < m3.start},
                    "m3": {k: v for k, v in m2f.read_pairs(args.m3_out / "pairs" / oname).items()
-                          if k[0] in m3 and k[1] < late.start}}
+                          if k[0] in m3 and k[1] < late.start},
+                   "late": {k: v for k, v in m2f.read_pairs(args.prev_late_out / "pairs" / oname).items()
+                            if k[0] in prev and k[1] < prev.stop} if prev else {}}
             if any(len(old[k]) != want_old[k] for k in old):
                 print("  older pairs missing (" + ", ".join(f"{k} {len(old[k])} of {want_old[k]}" for k in old) +
                       "); run the earlier scripts first", flush=True)
