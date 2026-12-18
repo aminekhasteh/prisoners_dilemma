@@ -1,19 +1,19 @@
-"""One, two or three rounds of memory for the newer models in every setting, as one circular bar chart (Amin's doc
+"""One or two rounds of memory for the newer models in every setting, as one circular bar chart (Amin's doc
 comment, 17 Dec 2026: the 63-turn games with the other lengths, as the circular bar chart of the previous post). The
 layout is Part 1's llm_m2_circular.py: bars around a ring in groups, guide rings labelled in the gap at the top, the
 key in the middle, and Tit for Tat as a dashed grey arc across each group.
 
 One group of bars per setting, clockwise from the top: 63-turn games without noise and at 1% and 5% noise (20, 13
 and 7 tournaments), then games of 77 and 308 turns without noise (20 tournaments each). The bars stand in the same order in every group:
-every model asked for memory-1, -2 and -3, best memory-2 rank first at 63 turns. A bar is the model's memory-2
-strategy, filled in its colour, with the number at its tip. On each bar sit two diamonds in the series' code, in ink
-so they read on the bar's colour: filled for its memory-1 strategy and hollow with a dot for its memory-3 strategy. A diamond past the bar's tip ranked better
-than memory-2, one inside the bar ranked worse.
+the models we asked in 2026 for every memory, best memory-2 rank first at 63 turns. A bar is the model's memory-2
+strategy, filled in its colour, with the number at its tip. On each bar sits a filled diamond in ink, the series' mark
+for memory-1: inside the bar the second round of memory helped, past its tip it hurt. Memory-3 is not drawn (Amin's
+doc comment, 17 Dec 10:46 PM ET).
 A bar runs from last place (the inner circle) towards first place (the outer circle): a longer bar is a better rank.
 A known strategy is drawn after a model, as a dotted outline bar, only where it tracks the model's memory-2 strategy
 (style.very_similar, the rule of the line charts); with this field none does, so the note does not mention one.
 Three models are left out and named in the note: Claude Sonnet 5.5 at high effort, GPT-6 Luna and our 2026 Llama 3.3
-70B, whose memory-2 and memory-3 strategies stay below FLOOR in every setting. Pal et al.'s own strategies are not
+70B, whose memory-2 strategies stay below FLOOR in every setting. Pal et al.'s own strategies are not
 drawn (Amin, 17 Dec 2026), though they are players in the field.
 What the title, the subtitle and the note say is checked against the data before anything is drawn.
 Usage: python3 llm_memory_circular.py data/new_ranks.csv out.png [--dpi=200]"""
@@ -47,10 +47,10 @@ for key, name, _, planned in SETTINGS:       # the subtitle gives these counts
 value = lambda model, mem, k: float(rank[(SETTINGS[k][0], model, mem)])
 
 HIDDEN = ["Claude Sonnet 5.5", "GPT-6 Luna", "Llama 3.3 70B (2026 rerun)"]
-FLOOR = 230                                  # the hidden models' memory-2 and -3 strategies rank below this everywhere
+FLOOR = 230                                  # the hidden models' memory-2 strategies rank below this everywhere
 models = [m for m, k in r[r.Name.str.startswith("LLM")].groupby("model").memory.nunique().items() if k == 3]
 for m in HIDDEN:
-    assert m in models and min(value(m, mem, k) for mem in (2, 3) for k in range(len(SETTINGS))) > FLOOR, \
+    assert m in models and min(value(m, 2, k) for k in range(len(SETTINGS))) > FLOOR, \
         f"the note no longer holds for {m}"
 SHOWN = sorted((m for m in models if m not in HIDDEN), key=lambda m: value(m, 2, 0))
 BARS = []                                    # (model or known strategy, label, colour, "model" or "partner")
@@ -60,13 +60,11 @@ for m in SHOWN:
     if p and p != TFT and very_similar([float(rank[(k, m, 2)]) for k in LENGTH_KEYS], [float(rank[(k, p, 1)]) for k in LENGTH_KEYS]):
         BARS.append((p, p, color_of(m), "partner"))
 assert not any(kind == "partner" for *_, kind in BARS), "a known strategy is drawn now: name it in the note"
-# the title: memory-2 beats memory-1 everywhere for all shown models but one, and memory-3 is better than memory-2
-# everywhere for one model and worse everywhere for another
+# the title: memory-2 beats memory-1 in every setting drawn for all shown models but one
 every = lambda m, better, worse: all(value(m, better, k) < value(m, worse, k) for k in range(len(SETTINGS)))
 lifted = [m for m in SHOWN if every(m, 2, 1)]
 assert len(lifted) == len(SHOWN) - 1 == 5, f"title no longer true: memory-2 beats memory-1 everywhere for {lifted}"
-assert any(every(m, 3, 2) for m in SHOWN) and any(every(m, 2, 3) for m in SHOWN), "title no longer true (memory-3)"
-TITLE = "A second round of memory lifts five of six models, a third is hit or miss"
+TITLE = "A second round of memory lifts five of the six models in every setting"
 
 DOTTED, DASHED = (0, (1.0, 1.1)), (0, (4, 2.2))
 TFT_INK = "#6f6e69"                          # a shade darker than Tit for Tat's grey on the line charts: the arc crosses bars
@@ -82,11 +80,11 @@ HEAD, ABOVE, BELOW, FOOT = 1.39, 0.30, 0.82, 0.62
 FH = HEAD + ABOVE + D + BELOW + FOOT
 fig = plt.figure(figsize=(FW, FH))
 top = header(fig, X0 / FW, TITLE,
-             f"Mean rank out of {N} players. Bars are memory-2, diamonds memory-1 and memory-3. A longer bar is a better rank.\n"
+             f"Mean rank out of {N} players. Bars are memory-2, diamonds memory-1. A longer bar is a better rank.\n"
              "No noise has 20 tournaments at each game length; noise in 63-turn games has 13 tournaments at 1% and 7 at 5%.")
 fig.text(X0 / FW, 0.14 / FH,
-         "A diamond past a bar's tip ranked better than memory-2. A bar or diamond past the dashed arc ranked above Tit for Tat.\n"
-         "Not drawn: Sonnet 5.5 (high effort), GPT-6 Luna and our Llama 3.3 70B, whose memory-2 and -3 strategies rank below %dth."
+         "A diamond inside its bar means the second round of memory helped. A bar past the dashed arc ranked above Tit for Tat.\n"
+         "Not drawn: Sonnet 5.5 (high effort), GPT-6 Luna and our Llama 3.3 70B, whose memory-2 strategies rank below %dth."
          % FLOOR,
          ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)
 R = D / 2
@@ -114,8 +112,7 @@ for k, (_, name, under, _) in enumerate(SETTINGS):
         th = (slot + 0.5) * step
         v = value(model, 2, k)
         ax.bar(th, N - v, width=step * 0.8, bottom=0, color=c, edgecolor="white", lw=0.8, zorder=3)
-        for mem in (1, 3):                   # the other two memories as diamonds on the bar
-            diamonds(ax, [th], [N - value(model, mem, k)], INK, memory=mem, s=46, zorder=6 + mem / 10)
+        diamonds(ax, [th], [N - value(model, 1, k)], INK, memory=1, s=46, zorder=6)   # memory-1 on the bar
         fig.text(*at(th, 0.18), rank_text(v), transform=inch, ha="center", va="center", fontsize=10.5, color=INK)
         slot += 1
     # Tit for Tat's rank in this setting: a dashed arc in a clear channel across the group, its number in the gap after it
@@ -134,9 +131,9 @@ for k, (_, name, under, _) in enumerate(SETTINGS):
     fig.text(x, y - 0.12, under, transform=inch, ha=ha, va="center", fontsize=10.5, color=MUTED)
     slot += GAP
 
-# the key in the middle: the bars of a group in their order, the two diamonds, then Tit for Tat
+# the key in the middle: the bars of a group in their order, the memory-1 diamond, then Tit for Tat
 KEY = ([(lab, c, "model") for _, lab, c, _ in BARS]
-       + [("memory-1", INK, "m1"), ("Tit for Tat", TFT_INK, "arc")])   # memory-3 shares the memory-1 row
+       + [("memory-1", INK, "m1"), ("Tit for Tat", TFT_INK, "arc")])
 ROW, MARK = 0.205, 0.31                      # a row's height, and the room its mark takes before the name (inches)
 names = [fig.text(0, 0, lab, transform=inch, ha="left", va="center_baseline", fontsize=10.5,
                   color=INK if kind == "model" else INK2, fontweight="bold" if kind == "model" else "normal")
@@ -152,13 +149,6 @@ for i, ((_, c, kind), t) in enumerate(zip(KEY, names)):
         key_ax = fig.add_axes([kx - 0.01, ky - 0.01, 0.02, 0.02]); key_ax.axis("off")
         key_ax.set_xlim(-1, 1); key_ax.set_ylim(-1, 1)
         diamonds(key_ax, [0], [0], c, memory=1, s=46)
-        t.set_text("memory-1")                 # then, on the same row, the memory-3 diamond and its name
-        w = t.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi
-        kx, ky = fig.transFigure.inverted().transform(inch.transform((x0 + MARK + w + 0.28, y)))
-        key_ax = fig.add_axes([kx - 0.01, ky - 0.01, 0.02, 0.02]); key_ax.axis("off")
-        key_ax.set_xlim(-1, 1); key_ax.set_ylim(-1, 1)
-        diamonds(key_ax, [0], [0], c, memory=3, s=46)
-        fig.text(x0 + MARK + w + 0.47, y, "memory-3", transform=inch, ha="left", va="center_baseline", fontsize=10.5, color=INK2)
     else:
         fig.add_artist(Line2D([x0 - 0.02, x0 + 0.22], [y, y], transform=inch, color=c, lw=1.5, ls=DASHED))
 fig.savefig(out, dpi=DPI)
