@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render all Article 3 (Newer LLMs, Memory-3, and Nash Exploitability) figures into OUT_DIR.
 # Optional 2nd argument RESULTS_DIR refreshes data/article3_newer_llms/figure_inputs/new_ranks.csv first
-# (results/article3_newer_llms/field_310_astra: the 310-player field with GPT-6.3 Astra).
+# (results/article3_newer_llms/field_313_fable: the 313-player field with GPT-6.3 Astra and Claude Fable 5.2).
 # Usage: bash make_all.sh [OUT_DIR] [RESULTS_DIR]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,7 +25,7 @@ $PY "$SHARED/llm_strategies.py" "$IN2/llm_strategies.csv" "$OUT/new_llm_strategi
 $PY llm_new_rank.py "$IN3/new_ranks.csv" "$OUT/llm_new_rank.png"
 $PY llm_memory_steps.py "$IN3/new_ranks.csv" "$OUT/llm_memory_steps.png"
 $PY llm_memory_circular.py "$IN3/new_ranks.csv" "$OUT/llm_memory_circular.png"
-$PY llm_leaderboard.py "$IN3/new_ranks.csv" "$OUT/llm_leaderboard.png" --results=../../../results/article3_newer_llms/field_310_astra
+$PY llm_leaderboard.py "$IN3/new_ranks.csv" "$OUT/llm_leaderboard.png" --results=../../../results/article3_newer_llms/field_313_fable
 $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/new_llm_rank_noise.png"
 $PY llm_m1_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/llm_m1_rank_noise.png"
 if grep -q '^s308,' "$IN3/new_ranks.csv"; then
