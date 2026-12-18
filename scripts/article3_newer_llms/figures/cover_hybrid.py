@@ -22,7 +22,7 @@ from matplotlib.patches import Arc, Circle, FancyBboxPatch, Polygon, Rectangle
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import paths  # noqa: E402
 paths.add_to_path(paths.SCRIPTS_SHARED_FIGURES)
-from style import setup, plt, INK, INK2, MUTED, LINE, COOP, DEFECT, color_of, label, diamond  # noqa: E402
+from style import setup, plt, INK, MUTED, LINE, COOP, DEFECT, color_of, label, diamond  # noqa: E402
 
 m2_paths = sys.argv[1].split(",")
 out = sys.argv[2]
@@ -109,11 +109,10 @@ def draw_grid(ax, x0, x1, y0, y1, step=8.0, col="#ecebe6", lw=0.55):
 
 def draw_editorial_token(ax, x, y, r, p_c, edge_lw=0.85, brick_when_low=True):
     """Draw a Swiss ink-outlined token: circle when p_c >= 0.50 (cooperate majority),
-    rounded rectangular brick when p_c < 0.50 (defect majority), with proportional blue/orange fill."""
-    ink_col = "#262523"
+    rectangular brick when p_c < 0.50 (defect majority), with proportional blue/orange fill."""
     if p_c >= 0.50 or not brick_when_low:
         if p_c >= 0.995:
-            ax.add_patch(Circle((x, y), r, facecolor=COOP, edgecolor=ink_col, lw=edge_lw, zorder=5))
+            ax.add_patch(Circle((x, y), r, facecolor=COOP, edgecolor=INK, lw=edge_lw, zorder=5))
         else:
             ax.add_patch(Circle((x, y), r, facecolor=DEFECT, edgecolor="none", zorder=5))
             clip = Circle((x, y), r, transform=ax.transData)
@@ -123,30 +122,16 @@ def draw_editorial_token(ax, x, y, r, p_c, edge_lw=0.85, brick_when_low=True):
             rect = Rectangle((x - r, y - r), 2 * r * p_c, 2 * r, facecolor=COOP, edgecolor="none", zorder=5.2)
             rect.set_clip_path(clip)
             ax.add_patch(rect)
-            ax.add_patch(Circle((x, y), r, facecolor="none", edgecolor=ink_col, lw=edge_lw, zorder=5.6))
+            ax.add_patch(Circle((x, y), r, facecolor="none", edgecolor=INK, lw=edge_lw, zorder=5.6))
     else:
-        bw, bh = r * 2.12, r * 1.46
-        bx, by = x - bw / 2, y - bh / 2
-        if p_c <= 0.005:
-            ax.add_patch(FancyBboxPatch((bx, by), bw, bh,
-                                        boxstyle="round,pad=0,rounding_size=0.28",
-                                        facecolor=DEFECT, edgecolor=ink_col, lw=edge_lw, zorder=5))
-        else:
-            ax.add_patch(FancyBboxPatch((bx, by), bw, bh,
-                                        boxstyle="round,pad=0,rounding_size=0.28",
-                                        facecolor=DEFECT, edgecolor="none", zorder=5))
-            clip = FancyBboxPatch((bx, by), bw, bh,
-                                  boxstyle="round,pad=0,rounding_size=0.28",
-                                  transform=ax.transData)
-            ax.add_patch(clip)
-            clip.set_facecolor("none")
-            clip.set_edgecolor("none")
-            rect = Rectangle((bx, by), bw * p_c, bh, facecolor=COOP, edgecolor="none", zorder=5.2)
-            rect.set_clip_path(clip)
-            ax.add_patch(rect)
-            ax.add_patch(FancyBboxPatch((bx, by), bw, bh,
-                                        boxstyle="round,pad=0,rounding_size=0.28",
-                                        facecolor="none", edgecolor=ink_col, lw=edge_lw, zorder=5.6))
+        bw, bh = r * 2.15, r * 1.48
+        ax.add_patch(Rectangle((x - bw / 2, y - bh / 2), bw, bh,
+                               facecolor=DEFECT, edgecolor=INK, lw=edge_lw, zorder=5))
+        if p_c > 0.005:
+            ax.add_patch(Rectangle((x - bw / 2, y - bh / 2), bw * p_c, bh,
+                                   facecolor=COOP, edgecolor="none", zorder=5.2))
+            ax.add_patch(Rectangle((x - bw / 2, y - bh / 2), bw, bh,
+                                   facecolor="none", edgecolor=INK, lw=edge_lw, zorder=5.5))
 
 
 def short_parts(lbl):
@@ -158,7 +143,7 @@ def short_parts(lbl):
 
 
 setup()
-W, H = (244.0, 128.0) if MODE == "branching" else (220.0, 124.0)
+W, H = (228.0, 128.0) if MODE == "branching" else (220.0, 124.0)
 fig = plt.figure(figsize=(W / 10, H / 10))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -167,154 +152,121 @@ ax.set_aspect("equal")
 ax.axis("off")
 
 if MODE == "branching":
-    # Pure white magazine canvas without gridlines
+    # Pure white background without gridlines
 
-    # Compact round x coordinates: rounds 1-8 on left, slip prism gap, rounds 9-30 -> cards at x=152
+    # Compact round x coordinates: rounds 1-8 enter on the left, clean gap at x=48.5 holds the slip wedge -> rounds 9-30
     def rx(t):
         if t <= 8:
-            return 7.5 + (t - 1) * 4.1
-        return 53.0 + (t - 9) * 4.50
+            return 8.5 + (t - 1) * 4.4
+        return 57.5 + (t - 9) * 5.25
 
-    # Vertical entry stack centered on the slip prism and exiting into 3 symmetric right-hand regime cards
-    y_in = [75.5, 71.7, 67.9, 64.1, 60.3, 56.5, 52.7, 48.9, 45.1, 36.5]
-    y_out = [103.5, 95.5, 87.5, 71.5, 62.5, 46.5, 38.5, 30.5, 22.5, 14.5]
+    # Entry y positions (rows 0..8 packed mid-center, bottom defecting row slightly separated)
+    y_in = [74.5, 71.0, 67.5, 64.0, 60.5, 57.0, 53.5, 50.0, 46.5, 36.0]
+    # Diverging y positions grouped into 3 clear regimes with open corridors for callouts
+    y_out = [106.0, 98.0, 90.0, 71.5, 62.5, 45.0, 37.0, 29.0, 21.0, 13.0]
 
     def y_at(i, t):
         if t <= 8:
             return y_in[i]
         u = min(max((t - 8) / 7.5, 0.0), 1.0)
-        s = 0.5 - 0.5 * np.cos(np.pi * u)
-        wobble = 1.25 * np.sin((t - 9) * 0.65) if (MODELS[i][2] == "hesitant" and t >= 10) else 0.0
+        s = 0.5 - 0.5 * np.cos(np.pi * u)   # smooth S-curve easing
+        wobble = 1.3 * np.sin((t - 9) * 0.65) if (MODELS[i][2] == "hesitant" and t >= 10) else 0.0
         return y_in[i] + (y_out[i] - y_in[i]) * s + wobble
 
-    # Top editorial masthead + aligned top-right legend pill (no colons)
-    ax.plot([6.5, 238.0], [111.0, 111.0], color="#e6e3db", lw=0.8, zorder=1.5)
-    ax.text(6.5, 118.8, "One slip splits ten LLMs into three personalities",
-            ha="left", va="bottom", fontfamily="DejaVu Serif", fontsize=15.8, fontweight="bold", color=INK)
-    ax.text(6.5, 117.0, "30-round memory-2 replay against Tit for Tat after one accidental defection in round 8",
-            ha="left", va="top", fontsize=9.6, color=MUTED)
-
-    ax.add_patch(FancyBboxPatch((152.0, 114.2), 86.0, 8.8,
-                                boxstyle="round,pad=0,rounding_size=2.0",
-                                facecolor="#f8f7f3", edgecolor="#e3e0d8", lw=0.85, zorder=1))
-    y_leg = 118.6
-    draw_editorial_token(ax, 158.6, y_leg, 1.45, 1.0, edge_lw=0.72)
-    ax.text(161.2, y_leg, "Cooperate (\u226550%)", ha="left", va="center", fontsize=9.0, fontweight="bold", color=INK)
-    draw_editorial_token(ax, 186.2, y_leg, 1.45, 0.0, edge_lw=0.72, brick_when_low=True)
-    ax.text(189.1, y_leg, "Defect (<50%)", ha="left", va="center", fontsize=9.0, fontweight="bold", color=INK)
-    draw_editorial_token(ax, 210.6, y_leg, 1.45, 0.35, edge_lw=0.72, brick_when_low=False)
-    ax.text(213.4, y_leg, "Fill shows exact prob.", ha="left", va="center", fontsize=8.5, color=MUTED)
-
-    # Round-8 slip fault line & crisp vermilion prism
-    x_w = 44.6
-    ax.add_patch(Rectangle((rx(SLIP_ROUND) - 2.0, 8.2), 4.0, 73.8,
-                           facecolor="#fdece4", edgecolor="none", zorder=1))
-    ax.plot([rx(SLIP_ROUND), rx(SLIP_ROUND)], [8.2, 82.0], color="#df9372", lw=1.0, ls=(0, (3, 2.5)), zorder=1.5)
-    wedge = Polygon([(x_w - 3.6, 51.5), (x_w - 3.6, 64.5), (x_w + 3.6, 58.0)],
-                    facecolor=DEFECT, edgecolor="#262523", lw=0.95, zorder=6.2)
+    # Round-8 slip band stopping cleanly at y=78.5 so top callouts remain unobstructed
+    x_w = 48.5
+    ax.add_patch(Rectangle((rx(SLIP_ROUND) - 2.1, 8.5), 4.2, 70.0,
+                           facecolor="#fdf0ea", edgecolor="none", zorder=1))
+    ax.plot([rx(SLIP_ROUND), rx(SLIP_ROUND)], [8.5, 78.5], color="#df9c7e", lw=1.0, ls=(0, (3, 2.5)), zorder=1.5)
+    # Crisp orange triangle wedge between round 8 and round 9
+    wedge = Polygon([(x_w - 4.6, 56.5), (x_w - 4.6, 65.5), (x_w + 4.4, 61.0)],
+                    facecolor=DEFECT, edgecolor=INK, lw=1.1, zorder=6.2)
     ax.add_patch(wedge)
-    for rad in (6.8, 10.0, 13.2):
-        ax.add_patch(Arc((x_w + 1.4, 58.0), rad * 2, rad * 2, angle=0, theta1=-50, theta2=50,
-                         color="#d98b6c", lw=0.8, ls=(0, (3, 2.2)), alpha=0.75, zorder=2))
+    for rad in (8.0, 11.5, 15.0):
+        ax.add_patch(Arc((x_w + 2.0, 61.0), rad * 2, rad * 2, angle=0, theta1=-50, theta2=50,
+                         color=INK, lw=0.75, ls=(0, (3, 2)), zorder=3))
 
-    # Draw the three softly tinted right-side regime cards enclosing both models and category explanations
-    def draw_regime_card(y_top, y_bot, badge_txt, badge_w, title, subtitle, fill_col, border_col, accent_col, vpad=4.3):
-        y_hi = y_top + vpad
-        y_lo = y_bot - vpad
-        ax.add_patch(FancyBboxPatch((152.0, y_lo), 86.0, y_hi - y_lo,
-                                    boxstyle="round,pad=0,rounding_size=2.2",
-                                    facecolor=fill_col, edgecolor=border_col, lw=0.95, zorder=1))
-        ax.add_patch(FancyBboxPatch((152.2, y_lo + 1.6), 1.6, (y_hi - y_lo) - 3.2,
-                                    boxstyle="round,pad=0,rounding_size=0.8",
-                                    facecolor=accent_col, edgecolor="none", zorder=2))
-        y_mid = 0.5 * (y_top + y_bot)
-        ax.plot([188.0, 188.0], [y_lo + 2.4, y_mid - 1.6], color=border_col, lw=1.0, zorder=2)
-        ax.plot([188.0, 188.0], [y_mid + 1.6, y_hi - 2.4], color=border_col, lw=1.0, zorder=2)
-
-        ax.annotate("", xy=(185.0, y_mid), xytext=(190.4, y_mid),
-                    arrowprops=dict(arrowstyle="-|>,head_length=0.5,head_width=0.3",
-                                    color=accent_col, lw=1.25, shrinkA=0, shrinkB=0),
-                    zorder=6)
-
-        ax.add_patch(FancyBboxPatch((191.5, y_mid + 2.4), badge_w, 3.6,
-                                    boxstyle="round,pad=0,rounding_size=1.4",
-                                    facecolor=accent_col, edgecolor="none", zorder=3))
-        ax.text(191.5 + badge_w / 2, y_mid + 4.2, badge_txt,
-                ha="center", va="center", fontsize=7.6, fontweight="bold", color="white", zorder=4)
-        ax.text(191.5, y_mid + 0.8, title, ha="left", va="top",
-                fontsize=10.5, fontweight="bold", color=INK, zorder=4)
-        ax.text(191.5, y_mid - 2.1, subtitle, ha="left", va="top",
-                fontsize=8.6, color=INK2, linespacing=1.28, zorder=4)
-
-    draw_regime_card(103.5, 87.5, "1 \u00b7 FORGIVE", 21.0,
-                     "Punish once, then forgive",
-                     "Retaliate in round 9, then\nreturn to 100% cooperation",
-                     "#eef5fc", "#c6dbf3", COOP, vpad=4.3)
-    draw_regime_card(71.5, 62.5, "2 \u00b7 UNCERTAIN", 23.5,
-                     "Waver and mostly defect",
-                     "Settle in a mixed zone\n(25%\u201337% cooperate)",
-                     "#f5f4f0", "#dcd9d0", "#6f6d67", vpad=4.6)
-    draw_regime_card(46.5, 14.5, "3 \u00b7 HOLD A GRUDGE", 28.5,
-                     "Lock into retaliation",
-                     "Drop to 0%\u201316% cooperation\nand never recover",
-                     "#fdf2ec", "#f4cfbc", DEFECT, vpad=4.3)
-
-    # Regime-tinted rails, editorial tokens, and enclosed model rows
-    RAIL_COLORS = {"forgiving": "#79ade8", "hesitant": "#a8a59e", "lockin": "#eb9c7c"}
-    ts_pre = np.linspace(1, SLIP_ROUND, 36)
-    ts_post = np.linspace(SLIP_ROUND, N_ROUNDS, 140)
+    ts_fine = np.linspace(1, N_ROUNDS, 180)
     for i, (_, lbl, regime) in enumerate(MODELS):
-        ax.plot([rx(tf) for tf in ts_pre], [y_at(i, tf) for tf in ts_pre],
-                color="#b8b5ad", lw=1.1, ls="-", zorder=2.2)
-
-        xs_post = [rx(tf) for tf in ts_post] + [152.0]
-        ys_post = [y_at(i, tf) for tf in ts_post] + [y_out[i]]
-        ls_post = (0, (4, 2.5)) if regime == "hesitant" else "-"
-        ax.plot(xs_post, ys_post, color=RAIL_COLORS[regime], lw=1.35, ls=ls_post, alpha=0.88, zorder=2.5)
+        ys_spine = [y_at(i, tf) for tf in ts_fine]
+        xs_spine = [rx(tf) for tf in ts_fine]
+        ls = (0, (4, 2.5)) if regime == "hesitant" else "-"
+        ax.plot(xs_spine, ys_spine, color=INK, lw=0.85, ls=ls, alpha=0.85, zorder=2.5)
 
         for t, p_c in enumerate(probs[lbl], start=1):
-            r_tok = 1.40 if t >= 9 else 1.22
-            draw_editorial_token(ax, rx(t), y_at(i, t), r_tok, p_c, edge_lw=0.65, brick_when_low=True)
+            r_tok = 1.48 if t >= 9 else 1.28
+            draw_editorial_token(ax, rx(t), y_at(i, t), r_tok, p_c, edge_lw=0.82, brick_when_low=True)
 
+        # Right-hand model identity label
         yo = y_out[i]
         col = color_of(lbl)
-        diamond(ax, 157.8, yo, 1.65, col, zorder=5)
+        diamond(ax, 183.5, yo, 1.75, col)
         name, sub_txt = short_parts(lbl)
         if sub_txt:
-            ax.text(161.0, yo + 1.25, name, ha="left", va="center", fontsize=10.6, fontweight="bold", color=INK, zorder=5)
-            ax.text(161.0, yo - 1.50, sub_txt, ha="left", va="center", fontsize=8.2, color=MUTED, zorder=5)
+            ax.text(187.0, yo + 1.35, name, ha="left", va="center", fontsize=12.0, fontweight="bold", color=INK)
+            ax.text(187.0, yo - 1.65, sub_txt, ha="left", va="center", fontsize=9.0, color=MUTED)
         else:
-            ax.text(161.0, yo, name, ha="left", va="center", fontsize=10.6, fontweight="bold", color=INK, zorder=5)
+            ax.text(187.0, yo, name, ha="left", va="center", fontsize=12.0, fontweight="bold", color=INK)
 
-    # Subtle bracket over rounds 1-8 and clean left-side callouts
-    ax.plot([rx(1), rx(8)], [79.2, 79.2], color="#8f8c84", lw=0.95, zorder=2)
-    ax.plot([rx(1), rx(1)], [78.0, 79.2], color="#8f8c84", lw=0.95, zorder=2)
-    ax.plot([rx(8), rx(8)], [78.0, 79.2], color="#8f8c84", lw=0.95, zorder=2)
+    # Subtle bracket over rounds 1-8
+    ax.plot([rx(1), rx(8)], [78.2, 78.2], color=MUTED, lw=0.95, zorder=2)
+    ax.plot([rx(1), rx(1)], [77.0, 78.2], color=MUTED, lw=0.95, zorder=2)
+    ax.plot([rx(8), rx(8)], [77.0, 78.2], color=MUTED, lw=0.95, zorder=2)
 
-    ax.text(6.5, 101.2, "First 8 rounds", ha="left", va="bottom", fontsize=10.5, fontweight="bold", color=INK)
-    ax.text(6.5, 99.9, "Most models cooperate calmly\nwith Tit for Tat (2 defect early)", ha="left", va="top",
-            fontsize=8.8, color=MUTED, linespacing=1.28)
-    ax.annotate("", xy=(21.8, 80.2), xytext=(19.0, 92.5),
-                arrowprops=dict(arrowstyle="-|>,head_length=0.52,head_width=0.30", color=INK2, lw=1.0,
-                                shrinkA=2, shrinkB=2, connectionstyle="arc3,rad=0.14"),
-                zorder=7)
+    # Editorial callouts with curved ink arrows (no colons inside text)
+    arrow_kw = dict(arrowstyle="-|>,head_length=0.55,head_width=0.32", color=INK, lw=1.05, shrinkA=2, shrinkB=2)
 
-    ax.text(40.5, 101.2, "Round 8 forced slip", ha="left", va="bottom", fontsize=10.5, fontweight="bold", color="#b8431a")
-    ax.text(40.5, 99.9, "Tit for Tat defects\nonce by accident", ha="left", va="top",
-            fontsize=8.8, color=MUTED, linespacing=1.28)
-    ax.annotate("", xy=(36.9, 82.6), xytext=(43.8, 92.5),
-                arrowprops=dict(arrowstyle="-|>,head_length=0.52,head_width=0.30", color="#c95226", lw=1.05,
-                                shrinkA=2, shrinkB=2, connectionstyle="arc3,rad=-0.16"),
-                zorder=7)
+    # 1. First 8 rounds
+    ax.text(7.5, 108.5, "First 8 rounds", ha="left", va="bottom", fontsize=11.5, fontweight="bold", color=INK)
+    ax.text(7.5, 107.2, "Most models cooperate calmly\nwith Tit for Tat (2 defect early)", ha="left", va="top",
+            fontsize=9.5, color=MUTED, linespacing=1.28)
+    ax.annotate("", xy=(23.0, 79.0), xytext=(19.5, 99.0),
+                arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.16"}, zorder=7)
 
-    # Clean bottom timeline axis
-    ax.plot([rx(1), rx(30)], [7.4, 7.4], color="#d4d1c8", lw=0.9, zorder=1.5)
-    for t_tick in (1, 8, 15, 20, 25, 30):
-        ax.plot([rx(t_tick), rx(t_tick)], [6.1, 7.4], color="#d4d1c8", lw=0.9, zorder=1.5)
-    ax.text(rx(1), 4.9, "Round 1", ha="left", va="top", fontsize=9.2, color=MUTED)
-    ax.text(rx(SLIP_ROUND), 4.9, "Round 8 slip", ha="center", va="top", fontsize=9.2, fontweight="bold", color="#b8431a")
-    ax.text(rx(20), 4.9, "20", ha="center", va="top", fontsize=9.2, color=MUTED)
-    ax.text(rx(30), 4.9, "30", ha="center", va="top", fontsize=9.2, color=MUTED)
+    # 2. Round 8 forced slip
+    ax.text(47.0, 108.5, "Round 8 forced slip", ha="left", va="bottom", fontsize=11.5, fontweight="bold", color=INK)
+    ax.text(47.0, 107.2, "Tit for Tat defects once\nby accident", ha="left", va="top",
+            fontsize=9.5, color=MUTED, linespacing=1.28)
+    ax.annotate("", xy=(40.0, 79.2), xytext=(51.5, 99.0),
+                arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=-0.18"}, zorder=7)
+
+    # 3. Category 1 - Punish once, then forgive
+    ax.text(104.0, 121.0, "1. Punish once, then forgive", ha="left", va="bottom",
+            fontsize=11.5, fontweight="bold", color=INK)
+    ax.text(104.0, 119.8, "Retaliate in round 9, then return to 100% cooperation", ha="left", va="top",
+            fontsize=9.5, color=MUTED)
+    ax.annotate("", xy=(96.5, 107.5), xytext=(103.0, 117.0),
+                arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.22"}, zorder=7)
+
+    # 4. Category 2 - Uncertain and mostly defecting
+    ax.text(112.0, 82.8, "2. Uncertain and mostly defecting", ha="left", va="bottom",
+            fontsize=11.5, fontweight="bold", color=INK)
+    ax.text(112.0, 81.6, "Settle in a mixed zone (25%–37% cooperate)", ha="left", va="top",
+            fontsize=9.5, color=MUTED)
+    ax.annotate("", xy=(105.5, 72.8), xytext=(111.0, 79.8),
+                arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.22"}, zorder=7)
+
+    # 5. Category 3 - Hold a grudge and lock in
+    ax.text(112.0, 55.2, "3. Hold a grudge and lock in", ha="left", va="bottom",
+            fontsize=11.5, fontweight="bold", color=INK)
+    ax.text(112.0, 54.0, "Drop to 0%–16% cooperation and never recover", ha="left", va="top",
+            fontsize=9.5, color=MUTED)
+    ax.annotate("", xy=(105.5, 46.5), xytext=(111.0, 52.2),
+                arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.22"}, zorder=7)
+
+    # Clean bottom round labels
+    ax.text(rx(1), 4.2, "round 1", ha="left", va="bottom", fontsize=10.5, color=MUTED)
+    ax.text(rx(SLIP_ROUND), 4.2, "round 8 slip", ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=INK)
+    ax.text(rx(20), 4.2, "round 20", ha="center", va="bottom", fontsize=10.5, color=MUTED)
+    ax.text(rx(30), 4.2, "round 30", ha="center", va="bottom", fontsize=10.5, color=MUTED)
+
+    # Minimal key at bottom left under the shallow entry fan
+    ax.text(8.8, 28.0, "10 LLMs vs. Tit for Tat", ha="left", va="center", fontsize=11.5, fontweight="bold", color=MUTED)
+    ax.add_patch(Circle((10.5, 22.0), 1.65, facecolor=COOP, edgecolor=INK, lw=0.85))
+    ax.text(13.8, 22.0, "cooperate (\u226550%)", ha="left", va="center", fontsize=11.5, color=INK)
+    ax.add_patch(Rectangle((9.0, 14.8), 3.3, 2.3, facecolor=DEFECT, edgecolor=INK, lw=0.85))
+    ax.text(13.8, 16.0, "defect (<50%)", ha="left", va="center", fontsize=11.5, color=INK)
+    ax.text(8.8, 10.2, "Blue/orange fill shows exact probability", ha="left", va="center", fontsize=9.0, color=MUTED)
 
 elif MODE == "composite":
     assert EDITORIAL, "composite mode requires --editorial=path.png"
