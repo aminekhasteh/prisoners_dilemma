@@ -2,8 +2,10 @@
 
 Uses the exact composite score of llm_leaderboard.py: equal-weighted average of mean rank out of N (313 with Fable) across
 no noise (100 tournaments over five lengths), 1% noise (13 tournaments) and 5% noise (7). Lower is better.
+Only memory-1 and memory-2 strategies compete for a model's best version (Amin's doc comment, 18 Dec 2026: "let's not
+show memory-3"), and there is no footnote (same comment); the article text explains the averaging.
 
-Usage: python3 llm_leaderboard_compact.py data/new_ranks.csv out.png [--results=RESULTS_DIR] [--dpi=200]"""
+Usage: python3 llm_leaderboard_compact.py data/new_ranks.csv out.png [--dpi=200]"""
 import sys
 from pathlib import Path
 import pandas as pd
@@ -18,7 +20,6 @@ from style import (setup, plt, INK, INK2, MUTED, GREY, TFT, header, bw,  # noqa:
 r = pd.read_csv(sys.argv[1])
 out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
-RES = next((Path(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--results=")), None)
 N = int(r.players.max())
 KEYS = ["slen", "n1", "n5"]
 for k, expected_n in {"slen": 100, "n1": 13, "n5": 7}.items():
@@ -29,7 +30,8 @@ p["score"] = p[KEYS].mean(axis=1)
 p = p.reset_index()
 
 PAL = {"GPT-5", "Claude Sonnet 4", "GPT-4o", "Gemini 2.5 Pro", "Llama 3.3 70B"}
-ours = p[p.Name.str.startswith("LLM") & ~p.model.isin(PAL)].copy()
+MEMORIES = (1, 2)   # memory-3 is left out (Amin, 18 Dec 2026)
+ours = p[p.Name.str.startswith("LLM") & ~p.model.isin(PAL) & p.memory.isin(MEMORIES)].copy()
 
 rows = []
 for m, grp in ours.groupby("model"):
@@ -49,18 +51,9 @@ grudger = float(p[p.Name == "k34r"].score.iloc[0])
 alld = float(p[p.Name == "Defector"].score.iloc[0])
 top = board.iloc[0]
 
-note = "Pal et al.'s five strategies play in the field but are not listed here. When best memory is 2 or 3, the filled diamond marks memory-1."
-if RES is not None:
-    f = pd.concat([pd.read_csv(RES / f"{s}_summary.csv").set_index("Name")["rank"]
-                   for s in ("standard", "noise1", "noise5")], axis=1).mean(axis=1).sort_values()
-    assert len(f) == N
-    place = int((f < f[top.best_name]).sum()) + 1
-    nth = lambda n: "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
-    note += f"\nAmong all {N} players the top score is {f.iloc[0]:.1f} ({f.index[0]}), and {top.model}'s memory-{top.best_mem} places {nth(place)}."
-
 setup()
 ROW = 0.56
-W, LEFT, RIGHT, HEAD, BOTTOM = 11.0, 4.35, 0.35, 1.72, 1.15
+W, LEFT, RIGHT, HEAD, BOTTOM = 11.0, 4.35, 0.35, 1.72, 0.75
 H = HEAD + ROW * (len(board) + 0.8) + BOTTOM
 fig = plt.figure(figsize=(W, H))
 topf = header(
@@ -68,7 +61,7 @@ topf = header(
     "LLM eval scoreboard across all tournaments (best version per model)",
     f"Composite score = equal average of mean rank out of {N} across no noise (100 tournaments over five lengths),\n"
     "1% noise (13 tournaments) and 5% noise (7). Lower is better, so a longer bar is a better score.",
-    [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
+    [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"),
      ("twin", INK2, "Grudger / Always Defect"), ("tft", GREY, "Tit for Tat")],
     pad=0.22,
 )
@@ -101,7 +94,7 @@ for i, row in board.iterrows():
     ax.barh(y, N - row.best_score, left=row.best_score, height=0.52, color=c, alpha=0.88, edgecolor="none", zorder=3)
     if row.best_mem != 1:
         ax.plot([row.m1_score, row.best_score], [y, y], color="white", lw=2.0, alpha=0.8, zorder=4.2)
-        diamonds(ax, [row.m1_score], [y], c, memory=1, s=42, zorder=5)
+        diamonds(ax, [row.m1_score], [y], INK, memory=1, s=42, zorder=5)   # ink, so it shows on its own bar (no footnote now)
     diamonds(ax, [row.best_score], [y], c, memory=row.best_mem, s=62, zorder=6)
     ax.text(row.best_score - 4.5, y, f"{row.best_score:.1f}", ha="left", va="center", fontsize=10.2,
             color=INK, fontweight="bold" if i == 0 else "normal",
@@ -124,6 +117,6 @@ ax.set_yticks(range(n), [""] * n)
 bw(ax, y_grid=False)
 ax.tick_params(axis="y", length=0); ax.tick_params(axis="x", labelsize=10.5)
 ax.set_xlabel(f"Composite score out of {N} (1 = best)", fontsize=11.5, color=INK2, labelpad=8)
-fig.text(0.02, 0.12 / H, note, fontsize=9.2, color=MUTED, va="bottom", linespacing=1.4)
 fig.savefig(out, dpi=DPI)
+assert set(board.best_mem) <= set(MEMORIES)
 print("ok", out, len(board), "models")
