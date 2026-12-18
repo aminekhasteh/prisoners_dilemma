@@ -49,7 +49,7 @@ grudger = float(p[p.Name == "k34r"].score.iloc[0])
 alld = float(p[p.Name == "Defector"].score.iloc[0])
 top = board.iloc[0]
 
-note = "Pal et al.'s five strategies play in the field but are not listed here. When best memory is 2 or 3, the filled diamond marks memory-1."
+note = "When best memory is 2 or 3, the filled diamond marks memory-1."
 if RES is not None:
     f = pd.concat([pd.read_csv(RES / f"{s}_summary.csv").set_index("Name")["rank"]
                    for s in ("standard", "noise1", "noise5")], axis=1).mean(axis=1).sort_values()
