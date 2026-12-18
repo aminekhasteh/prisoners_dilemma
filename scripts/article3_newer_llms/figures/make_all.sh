@@ -30,7 +30,7 @@ $PY llm_memory_steps.py "$IN3/new_ranks.csv" "$OUT/llm_memory_steps.png"
 $PY llm_memory_circular.py "$IN3/new_ranks.csv" "$OUT/llm_memory_circular.png"
 $PY llm_eval_quadrant.py "$IN3/new_ranks.csv" "$OUT/llm_eval_quadrant.png"
 $PY llm_leaderboard.py "$IN3/new_ranks.csv" "$OUT/llm_leaderboard.png" --results=../../../results/article3_newer_llms/field_313_fable
-$PY llm_leaderboard_compact.py "$IN3/new_ranks.csv" "$OUT/llm_leaderboard_compact.png" --results=../../../results/article3_newer_llms/field_313_fable
+$PY llm_leaderboard_compact.py "$IN3/new_ranks.csv" "$OUT/llm_leaderboard_compact.png"
 $PY llm_new_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/new_llm_rank_noise.png"
 $PY llm_m1_rank_lines.py "$IN3/new_ranks.csv" noise "$OUT/llm_m1_rank_noise.png"
 if grep -q '^s308,' "$IN3/new_ranks.csv"; then
