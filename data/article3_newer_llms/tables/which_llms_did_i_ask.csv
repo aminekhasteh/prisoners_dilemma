@@ -1,4 +1,5 @@
 Model,Effort setting,Total cost
+Claude Fable 5.2,high (its default),36.18
 Claude Opus 5.5,medium (its default),25.99
 GPT-6.3 Astra,default reasoning effort,18.28
 "Claude Sonnet 5.5, thinking harder",xhigh,13.75
