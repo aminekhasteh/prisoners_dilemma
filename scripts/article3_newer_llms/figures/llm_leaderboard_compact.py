@@ -3,11 +3,21 @@
 Uses the exact composite score of llm_leaderboard.py: equal-weighted average of mean rank out of N (313 with Fable) across
 no noise (100 tournaments over five lengths), 1% noise (13 tournaments) and 5% noise (7). Lower is better.
 Only memory-1 and memory-2 strategies compete for a model's best version (Amin's doc comment, 18 Dec 2026: "let's not
-show memory-3"), and there is no footnote (same comment); the article text explains the averaging.
+show memory-3"), and there is no footnote (same comment); the article text explains the averaging. Each row shows only
+the best version, named next to the model, with a 95% confidence interval (Amin, same day: "let's add confidence
+interval to the plots, and also not include memory-2 or memory-3 in the plot. instead include the best performing
+method ... on the y-axis").
 
-Usage: python3 llm_leaderboard_compact.py data/new_ranks.csv out.png [--dpi=200]"""
+The interval is a stratified bootstrap over tournaments (B = 10,000, fixed seed): within each cell (each of the five
+no-noise game lengths, 20 tournaments each; 1% noise, 13; 5% noise, 7) the tournaments are drawn again with
+replacement, the cell means and the composite are recomputed, and the 2.5th and 97.5th percentiles are kept. It covers
+the tournament-to-tournament randomness only, not the uncertainty of the elicited strategies themselves.
+
+Usage: python3 llm_leaderboard_compact.py data/new_ranks.csv out.png --results=RESULTS_DIR [--dpi=200]
+RESULTS_DIR holds standard_per_tournament.csv, noise1_per_tournament.csv and noise5_per_tournament.csv."""
 import sys
 from pathlib import Path
+import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 
@@ -15,11 +25,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import paths  # noqa: E402
 paths.add_to_path(paths.SCRIPTS_SHARED_FIGURES)
 from style import (setup, plt, INK, INK2, MUTED, GREY, TFT, header, bw,  # noqa: E402
-                   color_of, label, plays_like, tft_line, diamonds, twin_line)
+                   color_of, label, plays_like, tft_line, twin_line)
 
 r = pd.read_csv(sys.argv[1])
 out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
+RES = Path(next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--results=")))
 N = int(r.players.max())
 KEYS = ["slen", "n1", "n5"]
 for k, expected_n in {"slen": 100, "n1": 13, "n5": 7}.items():
@@ -36,15 +47,36 @@ ours = p[p.Name.str.startswith("LLM") & ~p.model.isin(PAL) & p.memory.isin(MEMOR
 rows = []
 for m, grp in ours.groupby("model"):
     best = grp.sort_values("score").iloc[0]
-    m1 = grp[grp.memory == 1].iloc[0]
     rows.append(dict(
         model=m,
         best_score=float(best.score),
         best_mem=int(best.memory),
-        m1_score=float(m1.score),
         best_name=best.Name,
     ))
 board = pd.DataFrame(rows).sort_values("best_score").reset_index(drop=True)
+
+# 95% intervals: stratified bootstrap over tournaments (see the docstring)
+std = pd.read_csv(RES / "standard_per_tournament.csv")
+CELLS = [("slen", g) for _, g in std.groupby("turns")] + [
+    ("n1", pd.read_csv(RES / "noise1_per_tournament.csv").query("turns == 63")),
+    ("n5", pd.read_csv(RES / "noise5_per_tournament.csv").query("turns == 63"))]
+WHO = list(board.best_name) + [TFT]
+mats = [(k, g.pivot_table(index="seed", columns="Name", values="rank")[WHO].to_numpy()) for k, g in CELLS]
+assert [len(m) for _, m in mats] == [20] * 5 + [13, 7]
+
+
+def composite(means):
+    return (np.mean(means[:5], axis=0) + means[5] + means[6]) / 3
+
+
+point = composite([m.mean(axis=0) for _, m in mats])
+assert np.allclose(point[:-1], board.best_score) and np.isclose(point[-1], p[p.Name == TFT].score.iloc[0]), \
+    "the per-tournament files do not give the scores in new_ranks.csv"
+rng = np.random.default_rng(2026)
+boots = np.array([composite([m[rng.integers(0, len(m), len(m))].mean(axis=0) for _, m in mats]) for _ in range(10000)])
+lo, hi = np.percentile(boots, [2.5, 97.5], axis=0)
+board["lo"], board["hi"] = lo[:-1], hi[:-1]
+assert max(np.max(point - lo), np.max(hi - point)) < 1, "an interval is now wider than one place (the subtitle says not)"
 
 tft = float(p[p.Name == TFT].score.iloc[0])
 grudger = float(p[p.Name == "k34r"].score.iloc[0])
@@ -53,16 +85,16 @@ top = board.iloc[0]
 
 setup()
 ROW = 0.56
-W, LEFT, RIGHT, HEAD, BOTTOM = 11.0, 4.35, 0.35, 1.72, 0.75
+W, LEFT, RIGHT, HEAD, BOTTOM = 11.6, 4.95, 0.35, 1.95, 0.75
 H = HEAD + ROW * (len(board) + 0.8) + BOTTOM
 fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.02,
     "LLM eval scoreboard across all tournaments (best version per model)",
     f"Composite score = equal average of mean rank out of {N} across no noise (100 tournaments over five lengths),\n"
-    "1% noise (13 tournaments) and 5% noise (7). Lower is better, so a longer bar is a better score.",
-    [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"),
-     ("twin", INK2, "Grudger / Always Defect"), ("tft", GREY, "Tit for Tat")],
+    "1% noise (13 tournaments) and 5% noise (7). Lower is better. Each model is shown at its best memory depth.\n"
+    "Black whiskers are 95% confidence intervals from resampling the tournaments, none wider than one place either side.",
+    [("twin", INK2, "Grudger / Always Defect"), ("tft", GREY, "Tit for Tat")],
     pad=0.22,
 )
 ax = fig.add_axes([LEFT / W, BOTTOM / H, 1 - (LEFT + RIGHT) / W, topf - BOTTOM / H])
@@ -92,21 +124,19 @@ for i, row in board.iterrows():
     y = i
     c = color_of(row.model)
     ax.barh(y, N - row.best_score, left=row.best_score, height=0.52, color=c, alpha=0.88, edgecolor="none", zorder=3)
-    if row.best_mem != 1:
-        ax.plot([row.m1_score, row.best_score], [y, y], color="white", lw=2.0, alpha=0.8, zorder=4.2)
-        diamonds(ax, [row.m1_score], [y], INK, memory=1, s=42, zorder=5)   # ink, so it shows on its own bar (no footnote now)
-    diamonds(ax, [row.best_score], [y], c, memory=row.best_mem, s=62, zorder=6)
-    ax.text(row.best_score - 4.5, y, f"{row.best_score:.1f}", ha="left", va="center", fontsize=10.2,
+    ax.errorbar(row.best_score, y, xerr=[[row.best_score - row.lo], [row.hi - row.best_score]], fmt="none",
+                ecolor=INK, elinewidth=1.6, capsize=4.5, capthick=1.6, zorder=6)
+    ax.text(row.hi - 3.5, y, f"{row.best_score:.1f}", ha="left", va="center", fontsize=10.2,
             color=INK, fontweight="bold" if i == 0 else "normal",
             bbox=dict(facecolor="white", edgecolor="none", pad=0.7), zorder=6.5)
 
     tr = ax.get_yaxis_transform()
     ax.annotate(f"{i + 1}", (0, y), xycoords=tr, xytext=(-LEFT * 72 + 14, 0), textcoords="offset points",
                 ha="left", va="center", fontsize=11.0, fontweight="bold", color=MUTED, annotation_clip=False)
-    ax.annotate(label(row.model), (0, y), xycoords=tr, xytext=(-LEFT * 72 + 44, 5.5), textcoords="offset points",
+    ax.annotate(f"{label(row.model)}, memory-{row.best_mem}", (0, y), xycoords=tr, xytext=(-LEFT * 72 + 44, 5.5), textcoords="offset points",
                 ha="left", va="center", fontsize=10.8, fontweight="bold" if i == 0 else "semibold", color=INK,
                 annotation_clip=False)
-    sub = f"{plays_like(row.model)}, best is memory-{row.best_mem}"
+    sub = plays_like(row.model)
     ax.annotate(sub, (0, y), xycoords=tr, xytext=(-LEFT * 72 + 44, -6.5), textcoords="offset points",
                 ha="left", va="center", fontsize=9.0, color=MUTED, annotation_clip=False)
 
@@ -119,4 +149,7 @@ ax.tick_params(axis="y", length=0); ax.tick_params(axis="x", labelsize=10.5)
 ax.set_xlabel(f"Composite score out of {N} (1 = best)", fontsize=11.5, color=INK2, labelpad=8)
 fig.savefig(out, dpi=DPI)
 assert set(board.best_mem) <= set(MEMORIES)
+for _, row in board.iterrows():
+    print(f"  {row.model}, memory-{row.best_mem}: {row.best_score:.1f} [{row.lo:.1f}, {row.hi:.1f}]")
+print(f"  Tit for Tat: {tft:.1f} [{lo[-1]:.1f}, {hi[-1]:.1f}]")
 print("ok", out, len(board), "models")
