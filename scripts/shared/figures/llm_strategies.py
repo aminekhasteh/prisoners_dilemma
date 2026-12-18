@@ -44,13 +44,15 @@ if NEW:
             ("group", "OpenAI"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
-    TITLE = "Newer LLMs, different personalities"
+    TITLE = "How the newer LLMs play with memory-1"   # generic, and names memory-1 (Amin's doc comments, 17 Dec 2026)
+    SUB0 = "These are the memory-1 strategies, so each move depends only on the round before.\n"
     # short on purpose (Amin's doc comment, 17 Dec 2026): the rows already show each model's effort setting
     FOOT = ("Blue is the chance of cooperating, orange of defecting. Each newer model answered each question 100 times "
             "across two wordings (Sonnet\u00a05.5 xhigh 50 times in one).")
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"
+    SUB0 = ""
     FOOT = "Blue shows the chance of cooperating, and orange shows the chance of defecting.   Data from Pal et al. 2026, Table S12."
 WIN = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--winners=")), None)
 if WIN:
@@ -98,7 +100,7 @@ def label(y, head, sub, x=XL):
 
 
 ax.text(W / 2, H - 2.8, TITLE, ha="center", va="top", fontsize=21, fontweight="bold", color=INK)
-ax.text(W / 2, H - 7.5, "How likely each model is to cooperate on its first move, and after each thing that can happen in a round.\n"
+ax.text(W / 2, H - 7.5, SUB0 + "How likely each model is to cooperate on its first move, and after each thing that can happen in a round.\n"
         "Circle = cooperate, square = defect. Filled = the LLM, outline = the other player.",
         ha="center", va="top", fontsize=12.5, color=MUTED, linespacing=1.45)
 
