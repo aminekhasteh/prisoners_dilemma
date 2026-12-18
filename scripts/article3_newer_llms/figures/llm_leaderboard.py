@@ -10,7 +10,7 @@ its tip, the memory as the series' diamond next to the name (filled memory-1, ho
 memory-3) and in words. Tit for Tat is the dashed grey reference line. Pal et al.'s own strategies are players in the
 field but are not listed (Amin, 17 Dec 2026). With the results folder, the note also gives the best score among all
 players of the field and the top strategy's place among them.
-What the title says is checked against the data.
+The title is generic on purpose (Amin, 17 Dec 2026), so it makes no claim to check.
 Usage: python3 llm_leaderboard.py data/new_ranks.csv out.png [--results=RESULTS_DIR] [--dpi=200]"""
 import sys
 from pathlib import Path
@@ -38,11 +38,8 @@ PAL = {"GPT-5", "Claude Sonnet 4", "GPT-4o", "Gemini 2.5 Pro", "Llama 3.3 70B"}
 assert not set(ours.model) & PAL, "a Pal et al. strategy got onto the leaderboard"
 ours = ours.sort_values("score").reset_index(drop=True)
 tft = float(p[p.Name == TFT].score.iloc[0])
-ahead = int((ours.score < tft).sum())
 top = ours.iloc[0]
-assert (top.model, top.memory) == ("GPT-6.3 Astra", 2) and ahead == 6, \
-    f"title no longer true: top {top.Name}, {ahead} ahead of Tit for Tat"
-TITLE = "Astra's memory-2 strategy tops the board, and six of %d beat Tit for Tat" % len(ours)
+TITLE = "LLM leaderboard across all tournaments"   # generic on purpose (Amin's doc comment, 17 Dec 2026)
 note = "Pal et al.'s own strategies play in the field but are not listed here."
 if RES is not None:   # the whole field on the same score
     f = pd.concat([pd.read_csv(RES / ("%s_summary.csv" % s)).set_index("Name")["rank"]
