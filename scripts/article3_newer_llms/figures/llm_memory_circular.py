@@ -3,8 +3,8 @@ comment, 17 Dec 2026: the 63-turn games with the other lengths, as the circular 
 layout is Part 1's llm_m2_circular.py: bars around a ring in groups, guide rings labelled in the gap at the top, the
 key in the middle, and Tit for Tat as a dashed grey arc across each group.
 
-One group of bars per setting, clockwise from the top: 63-turn games without noise and at 1% and 5% noise (20, 13
-and 7 tournaments), then games of 77 and 308 turns without noise (20 tournaments each). The bars stand in the same order in every group:
+One group of bars per setting, clockwise from the top: 63, 77 and 308 turns without noise (20 tournaments each),
+then 63-turn games at 1% and 5% noise (13 and 7 tournaments). The bars stand in the same order in every group:
 the models we asked in 2026 for every memory, best memory-2 rank first at 63 turns. A bar is the model's memory-2
 strategy, filled in its colour, with the number at its tip. On each bar sits a filled diamond in ink, the series' mark
 for memory-1: inside the bar the second round of memory helped, past its tip it hurt. Memory-3 is not drawn (Amin's
@@ -37,8 +37,8 @@ rank = r.set_index(["setting", "model", "memory"]).mean_rank
 # (setting, the group's name, the line under it, tournaments): the 63-turn games without and with noise, then the
 # longer games without noise (Amin's doc comment, 17 Dec 10:45 PM ET: 151 and 156 turns left out). Noise was only run
 # at 63 turns. A wider gap separates the two blocks.
-SETTINGS = [("s63", "63 turns", "no noise", 20), ("n1", "63 turns", "1% noise", 13), ("n5", "63 turns", "5% noise", 7),
-            ("s77", "77 turns", "no noise", 20), ("s308", "308 turns", "no noise", 20)]
+SETTINGS = [("s63", "63 turns", "no noise", 20), ("s77", "77 turns", "no noise", 20), ("s308", "308 turns", "no noise", 20),
+            ("n1", "63 turns", "1% noise", 13), ("n5", "63 turns", "5% noise", 7)]
 BLOCK = 3                                    # the first three groups are the 63-turn games
 LENGTH_KEYS = ["s63", "s77", "s151", "s156", "s308"]   # the known-strategy test uses all five lengths, as on the line charts
 for key, name, _, planned in SETTINGS:       # the subtitle gives these counts
@@ -112,7 +112,7 @@ for k, (_, name, under, _) in enumerate(SETTINGS):
         th = (slot + 0.5) * step
         v = value(model, 2, k)
         ax.bar(th, N - v, width=step * 0.8, bottom=0, color=c, edgecolor="white", lw=0.8, zorder=3)
-        diamonds(ax, [th], [N - value(model, 1, k)], INK, memory=1, s=46, zorder=6)   # memory-1 on the bar
+        diamonds(ax, [th], [N - value(model, 1, k)], INK, memory=1, s=58, zorder=6)   # memory-1 on the bar
         fig.text(*at(th, 0.18), rank_text(v), transform=inch, ha="center", va="center", fontsize=10.5, color=INK)
         slot += 1
     # Tit for Tat's rank in this setting: a dashed arc in a clear channel across the group, its number in the gap after it
