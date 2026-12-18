@@ -3,8 +3,9 @@ cooperating after each outcome of the last round (CC, CD, DC, DD: the LLM's own 
 Article 1's sse_math_p.py: a bar under each number, the blue share cooperates, the orange share defects.
 The diamond next to each name is that model's colour in the rank charts.
 
-With --new=data/new_llm_memory1.csv it draws the newer models instead (new_llm_strategies.png), grouped by maker,
-each group opening with its Pal et al. models as a reference. Every model has the diamond of its colour in the rank
+With --new=data/new_llm_memory1.csv it draws the newer models instead (new_llm_strategies.png), grouped by maker.
+Pal et al.'s own models are left out of this version since 17 Dec 2026 (Amin: they were covered in the previous
+post and read as misleading next to the new ones). Every model has the diamond of its colour in the rank
 charts. new_llm_memory1.csv is pooled over two prompt wordings, 50 calls each. --new takes several files separated by
 commas, so models elicited later (late_llm_memory1.csv, same columns: GPT-6.3 Astra) join the others. The note under
 this version is set justified between the table's edges (Amin's doc comment, 16 Dec 2026).
@@ -17,7 +18,7 @@ Usage: python3 llm_strategies.py data/llm_strategies.csv out.png [--new=data/new
        [--winners=data/winners.csv] [--dpi=200]"""
 import sys
 import pandas as pd
-from style import label, color_of, effort_note, justify, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
+from style import label, color_of, justify, setup, plt, INK, MUTED, LINE, COOP, DEFECT, LLMS, diamond, move
 from matplotlib.patches import Rectangle
 
 d = pd.read_csv(sys.argv[1]).set_index("Name")
@@ -33,27 +34,25 @@ if NEW:
                "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)",
                "gpt-6.3-astra": "close to Tit for Tat"}   # DC is 0.83 where Tit for Tat has 1
     new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], color_of(nw.loc[m, "label"]), {c: float(nw.loc[m, c]) for c in COLS})
-    ROWS = [("group", "Anthropic"), old("LLM: Claude Sonnet 4", "Forgiver (in Pal et al.)"),
+    ROWS = [("group", "Anthropic"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
             # the same model pushed to think (effort xhigh: it thought in 80% of calls), one wording, 50 calls
             # (claude/project-thread-xnwceg 92fb974); at default effort it almost never thinks
             # DD is 0.08, so "close to GRIM": a bare name is kept for exact matches (Haiku 5.5 above)
             new("claude-sonnet-5-5-xhigh"),
             new("claude-haiku-5-5"),
-            ("group", "OpenAI"), old("LLM: GPT-4o", "GRIM (in Pal et al.)"),
-            old("LLM: GPT-5", "WSLS / Forgiver (in Pal et al.)"),
+            ("group", "OpenAI"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
-    asked = ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5", "GPT-6.1 Sol",
-             "GPT-6.1 Terra", "GPT-6 Luna"] + [nw.loc[m, "label"] for m in ("gpt-6.3-astra",) if m in nw.index]
-    TITLE = "Newer LLMs, different personalities"
-    FOOT = ("Blue shows the chance of cooperating, and orange shows the chance of defecting.\n"
-            "New models used 100 calls per question across two wordings (50 in one wording for Sonnet 5.5 xhigh).\n"
-            "Older ones are from Pal et al. 2026 (Table S12).\n"
-            + effort_note(asked, 120, pal=True))
+    TITLE = "How the newer LLMs play with memory-1"   # generic, and names memory-1 (Amin's doc comments, 17 Dec 2026)
+    SUB0 = "These are the memory-1 strategies, so each move depends only on the round before.\n"
+    # short on purpose (Amin's doc comment, 17 Dec 2026): the rows already show each model's effort setting
+    FOOT = ("Blue is the chance of cooperating, orange of defecting. Each newer model answered each question 100 times "
+            "across two wordings (Sonnet\u00a05.5 xhigh 50 times in one).")
 else:
     ROWS = [old(n) for n in ["LLM: Claude Sonnet 4", "LLM: Gemini 2.5 Pro", "LLM: GPT-4o", "LLM: GPT-5", "LLM: Llama 3.3 70B"]]
     TITLE = "Five LLMs, five strategies"
+    SUB0 = ""
     FOOT = "Blue shows the chance of cooperating, and orange shows the chance of defecting.   Data from Pal et al. 2026, Table S12."
 WIN = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--winners=")), None)
 if WIN:
@@ -66,7 +65,10 @@ if WIN:
         for w in wn.itertuples()]
     FOOT = FOOT.replace("   Data from", "\nData from") + "\nWinners were measured from how they played in Knight et al.'s 63-turn tournaments, not asked."
 NROW = sum(1 for r in ROWS if r[0] != "group"); NGRP = len(ROWS) - NROW
-XL, XR = 3.0, 109.0                          # the table's left and right edges
+# the newer models' version is wider, so long names with their effort setting clear the first column (Amin's doc
+# comment, 17 Dec 2026); the Part 1 version keeps its layout
+WIDEN = 8.0 if NEW else 0.0
+XL, XR = 3.0, 109.0 + WIDEN                  # the table's left and right edges
 FOOT_PT, FOOT_LEAD = 11.5, 1.45              # the note's type size and line spacing
 # the newer models' note is one justified paragraph between the table's edges; the Part 1 note stays centred
 FOOT_LINES = justify(FOOT.replace("\n", " "), (XR - XL) / 10, FOOT_PT, DPI) if NEW else None
@@ -75,11 +77,11 @@ TWO = 1.6                                    # extra room under a row whose desc
 NTWO = sum(1 for r in ROWS if r[0] != "group" and "\n" in r[1])
 
 setup()
-W, H = 112.0, 98.0 + 10.3 * (NROW - 5) + 4.5 * NGRP + 3.0 * NFOOT + TWO * NTWO   # data units; 1 unit = 0.1 inch
+W, H = 112.0 + WIDEN, 98.0 + 10.3 * (NROW - 5) + 4.5 * NGRP + 3.0 * NFOOT + TWO * NTWO   # data units; 1 unit = 0.1 inch
 fig = plt.figure(figsize=(W / 10, H / 10))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.set_aspect("equal"); ax.axis("off")
 PT = 10 / 72.0
-XC = {"p0": 44.0, "CC": 61.0, "CD": 75.0, "DC": 89.0, "DD": 103.0}
+XC = {k: x + WIDEN for k, x in {"p0": 44.0, "CC": 61.0, "CD": 75.0, "DC": 89.0, "DD": 103.0}.items()}
 
 
 def chance(cx, y, p, size=19):
@@ -98,7 +100,7 @@ def label(y, head, sub, x=XL):
 
 
 ax.text(W / 2, H - 2.8, TITLE, ha="center", va="top", fontsize=21, fontweight="bold", color=INK)
-ax.text(W / 2, H - 7.5, "How likely each model is to cooperate on its first move, and after each thing that can happen in a round.\n"
+ax.text(W / 2, H - 7.5, SUB0 + "How likely each model is to cooperate on its first move, and after each thing that can happen in a round.\n"
         "Circle = cooperate, square = defect. Filled = the LLM, outline = the other player.",
         ha="center", va="top", fontsize=12.5, color=MUTED, linespacing=1.45)
 
