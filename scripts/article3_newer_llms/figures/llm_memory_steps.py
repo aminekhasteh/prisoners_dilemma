@@ -23,7 +23,7 @@ SET = [("slen", "No noise, all lengths") if (r.setting == "slen").any() else ("s
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 models = [m for m, k in r.groupby("model").memory.nunique().items() if k == 3]
 models.sort(key=lambda m: s[("n5", m, 3)])
-HERO = "Claude Opus 5.5"
+HERO = {"Claude Opus 5.5", "GPT-6.3 Astra", "Claude Fable 5.2"}
 PAIRED = [("k34r", "Grudger (GRIM)", color_of("Claude Haiku 5.5")),
           ("Defector", "Always Defect", color_of("Claude Sonnet 5.5"))]
 
@@ -35,7 +35,7 @@ top = header(fig, LEFT, "The second round of memory does most of the work",
              f"Every model with memory-1, -2 and -3 strategies, showing mean rank out of {N} across one, two and three rounds of memory.",
              [("m1", INK2, "memory-1"), ("m2", INK2, "memory-2"), ("m3", INK2, "memory-3"),
               ("twin", INK2, "paired known strategy in same colour"), ("tft", GREY, "Tit for Tat")],
-             pad=0.62)   # room for the panel titles under the key
+             pad=0.74)   # room for the panel titles under the key
 axes = fig.subplots(1, 3, sharey=True)
 fig.subplots_adjust(left=LEFT, right=RIGHT, bottom=BOTTOM, top=top, wspace=WGAP)
 
@@ -52,14 +52,17 @@ for idx, (ax, (key, head)) in enumerate(zip(axes, SET)):
             labels.append(dict(y=cv, name=classic_name, value=rank_text(cv), kind="twin", color=col, ink=INK2))
     for m in models:
         col = color_of(m)
-        hero = m == HERO
+        hero = m in HERO
         v = [float(s[(key, m, mem)]) for mem in (1, 2, 3)]
-        ax.plot([1, 2, 3], v, color=col, lw=3.0 if hero else 1.9, zorder=6 if hero else 3.5, solid_capstyle="round")
+        ax.plot([1, 2, 3], v, color=col, lw=2.7 if hero else 1.85, zorder=6 if hero else 3.5, solid_capstyle="round")
         for mem in (1, 2, 3):
-            diamonds(ax, [mem], [v[mem - 1]], col, memory=mem, s=64 if hero else 48, zorder=7 if hero else 4.5)
+            diamonds(ax, [mem], [v[mem - 1]], col, memory=mem, s=62 if hero else 46, zorder=7 if hero else 4.5)
+        if idx == 0 and m == "GPT-6.3 Astra":
+            ax.text(2.08, v[1] - 4, rank_text(v[1]), ha="left", va="bottom", fontsize=9.2,
+                    fontweight="bold", color=col, zorder=8)
         if idx == len(SET) - 1:
             labels.append(dict(y=v[-1], name=label(m), value=rank_text(v[-1]), kind="llm3",
-                               color=col, lw=3.0 if hero else 1.9, bold=hero))
+                               color=col, lw=2.7 if hero else 1.85, bold=hero))
     ax.set_xlim(0.75, 3.25)
     ax.set_xticks([1, 2, 3])
     ax.set_ylim(N + 8, -4)
