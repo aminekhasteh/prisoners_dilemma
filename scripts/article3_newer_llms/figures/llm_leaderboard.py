@@ -41,6 +41,8 @@ tft = float(p[p.Name == TFT].score.iloc[0])
 top = ours.iloc[0]
 TITLE = "LLM leaderboard across all tournaments"   # generic on purpose (Amin's doc comment, 17 Dec 2026)
 note = "Pal et al.'s own strategies play in the field but are not listed here."
+if "Claude Fable 5.2" in set(ours.model):   # its memory-3 run asked each question 25 times (its API balance)
+    note += " Fable 5.2's memory-3 strategy comes from 25 answers per question, the others from 50."
 if RES is not None:   # the whole field on the same score
     f = pd.concat([pd.read_csv(RES / ("%s_summary.csv" % s)).set_index("Name")["rank"]
                    for s in ("standard", "noise1", "noise5")], axis=1).mean(axis=1).sort_values()
