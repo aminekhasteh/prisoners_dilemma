@@ -1,0 +1,17 @@
+LLM,Plays like (memory-1),Memory-1,Memory-2,Memory-3
+GPT-6.3 Astra (default effort),close to Tit for Tat,108,20,72
+GPT-5,between Win-Stay Lose-Shift and Forgiver,171,20,
+Claude Sonnet 4,Forgiver,139,26,
+GPT-6.1 Sol (default effort),between Tit for Tat and GRIM,131,37,39
+Claude Sonnet 5.5 (xhigh effort),close to GRIM,52,41,61
+Claude Opus 5.5 (medium effort),Forgiver,140,53,52
+Claude Fable 5.2 (high effort),Forgiver,139,53,67
+GPT-6.1 Terra (default effort),close to GRIM,132,67,68
+GPT-4o,GRIM,86,86,
+Claude Haiku 5.5 (medium effort),GRIM,86,95,69
+Gemini 2.5 Pro,close to Win-Stay Lose-Shift,175,161,
+Llama 3.3 70B,close to Generous Tit for Tat,78,173,
+"Llama 3.3 70B, my answers",between Win-Stay Lose-Shift and Forgiver,172,253,263
+GPT-6 Luna (default effort),close to Always Defect,282,271,255
+Claude Sonnet 5.5 (high effort),close to Always Defect,302,302,302
+"Tit for Tat, for comparison",,76,,

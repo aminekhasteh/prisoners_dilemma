@@ -4,7 +4,8 @@ noise levels and for the game lengths).
   noise:  63-turn games at 0, 1 and 5% noise (20, 13 and 7 tournaments)  -> llm_m1_rank_noise.png
   length: no noise, games of 63, 77, 151, 156 and 308 turns (20 each)     -> llm_m1_rank_by_length.png
 Lines: the memory-1 strategy (filled diamonds) of each newer model that plays mostly nice, in its own colour; the two
-models each title is about are drawn bold. Tit for Tat (k92r) is the thin dashed grey line. A known strategy is drawn
+models each title is about are drawn bold. Claude Fable 5.2 answered exactly like Claude Opus 5.5 (Forgiver) and ranks
+within 3 places of it everywhere, so its line is thinner and drawn on top. Tit for Tat (k92r) is the thin dashed grey line. A known strategy is drawn
 as a row of small dots in its chatbot's colour only where the two rank alike at every game length
 (style.very_similar), which leaves Grudger, for Claude Haiku 5.5.
 Not drawn, and named in the note: Claude Sonnet 5.5 (high effort) and GPT-6 Luna, which mostly defect and stay below
@@ -26,7 +27,8 @@ DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 20
 N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
 ASTRA, OPUS, XHIGH, HAIKU = "GPT-6.3 Astra", "Claude Opus 5.5", "Claude Sonnet 5.5 (effort xhigh)", "Claude Haiku 5.5"
-MODELS = [ASTRA, OPUS, XHIGH, HAIKU, "GPT-6.1 Sol", "GPT-6.1 Terra"]
+FABLE = "Claude Fable 5.2"   # answered exactly like Opus 5.5 (Forgiver): a thinner line drawn on top of Opus's
+MODELS = [ASTRA, OPUS, FABLE, XHIGH, HAIKU, "GPT-6.1 Sol", "GPT-6.1 Terra"]
 HIDDEN = ("Claude Sonnet 5.5", "GPT-6 Luna")
 FLOOR = 240   # these two stay below this rank in every setting (the note says so)
 RERUNS = {"Gemini 2.5 Pro (2026 rerun)", "Llama 3.3 70B (2026 rerun)"}
@@ -74,7 +76,7 @@ fig, ax = plt.subplots(figsize=(10.8, 6.5))
 LEFT = 0.082
 top = header(fig, LEFT, title, sub, [("m1", INK2, "memory-1"), ("twin", INK2, "Grudger (Haiku's classic twin)"),
                                      ("tft", GREY, "Tit for Tat")])
-fig.subplots_adjust(left=LEFT, right=0.66, bottom=0.17, top=top)
+fig.subplots_adjust(left=LEFT, right=0.66, bottom=0.2, top=top)
 xs = list(range(len(keys)))
 ax.set_xlim(-0.28, xs[-1] + 0.13)
 tft = [m1(k, TFT) for k in keys]
@@ -84,9 +86,10 @@ worst = max(tft)
 for model in MODELS:
     v = [m1(k, model) for k in keys]
     hero = model in HEROES
-    col, lw = color_of(model), (3.2 if hero else 2.0)
-    ax.plot(xs, v, color=col, lw=lw, zorder=6 if hero else 3, solid_capstyle="round")
-    diamonds(ax, xs, v, col, memory=1, s=64 if hero else 50, zorder=7 if hero else 4)
+    col, lw = color_of(model), (3.2 if hero else 1.6 if model == FABLE else 2.0)
+    z = 8 if model == FABLE else 6 if hero else 3
+    ax.plot(xs, v, color=col, lw=lw, zorder=z, solid_capstyle="round")
+    diamonds(ax, xs, v, col, memory=1, s=40 if model == FABLE else 64 if hero else 50, zorder=z + 1)
     labels.append(dict(y=v[-1], name=label_short(model), value=rank_text(v[-1]), kind="llm", color=col, lw=lw, bold=hero))
     worst = max(worst, max(v))
     if model in PARTNER:   # over its chatbot's line and under its diamonds
@@ -104,7 +107,9 @@ ax.set_ylabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2)
 bw(ax)
 ax.tick_params(labelsize=11.5)
 end_labels(ax, xs[-1], labels)
-fig.text(LEFT, 0.02, "Not drawn are %s and %s, which mostly defect and stay below %dth,\n"
+assert max(abs(m1(k, FABLE) - m1(k, OPUS)) for k in keys) < 3, "Fable 5.2 no longer ranks with Opus 5.5 (the note says so)"
+fig.text(LEFT, 0.02, "Fable 5.2 answered exactly like Opus 5.5, so its thin purple line runs on top of Opus's.\n"
+         "Not drawn are %s and %s, which mostly defect and stay below %dth,\n"
          "our reruns of Gemini 2.5 Pro and Llama 3.3 70B, and the paper's five LLMs (still in the field)."
          % (label(HIDDEN[0]), label(HIDDEN[1]), FLOOR),
          ha="left", va="bottom", fontsize=10, color=MUTED, linespacing=1.4)

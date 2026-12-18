@@ -91,7 +91,7 @@ SHORTNAME = {"Claude Sonnet 5.5 (effort xhigh)": "Claude Sonnet 5.5", "Gemini 2.
              "Llama 3.3 70B (2026 rerun)": "Llama 3.3 70B"}
 EFFORT = {"Claude Opus 5.5": "medium effort", "Claude Sonnet 5.5": "high effort", "Claude Sonnet 5.5 (effort xhigh)": "xhigh effort",
           "Claude Haiku 5.5": "medium effort", "GPT-6.1 Sol": "default effort", "GPT-6.1 Terra": "default effort",
-          "GPT-6 Luna": "default effort", "GPT-6.3 Astra": "default effort",
+          "GPT-6 Luna": "default effort", "GPT-6.3 Astra": "default effort", "Claude Fable 5.2": "high effort",
           "Gemini 2.5 Pro (2026 rerun)": "default thinking", "Llama 3.3 70B (2026 rerun)": "no thinking"}
 
 
@@ -113,6 +113,7 @@ THOUGHT = {"Claude Opus 5.5": "thought in 84-89% of calls", "Claude Sonnet 5.5":
            "Claude Haiku 5.5": "thought in 0-7% of calls", "Claude Sonnet 5.5 (effort xhigh)": "thought in 80-100% of calls",
            "GPT-6.1 Sol": "reasoned in 54-61% of calls", "GPT-6.1 Terra": "reasoned in 97-100% of calls",
            "GPT-6 Luna": "reasoned in 100% of calls", "GPT-6.3 Astra": "reasoned in 48-51% of calls",
+           "Claude Fable 5.2": "thought in 90-95% of calls",
            "Gemini 2.5 Pro (2026 rerun)": "temperature 0", "Llama 3.3 70B (2026 rerun)": "temperature 0"}
 
 
@@ -161,6 +162,7 @@ PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LL
               # GPT-6.3 Astra's memory-1 answers (1, 1, 0, 0.83, 0.01) are 0.18 from Tit for Tat (summed over the five
               # chances); the next closest are Generous Tit for Tat at 0.82 and GRIM at 0.84
               "GPT-6.3 Astra": "Tit for Tat",
+              "Claude Fable 5.2": "Forgiver",   # memory-1 answers 1, 1, 0, 1, 1: Forgiver exactly, as Opus 5.5
               "Llama 3.3 70B (2026 rerun)": "between WSLS and Forgiver", "Gemini 2.5 Pro (2026 rerun)": "Forgiver"}
 
 # Paired colours (Amin, 2026-12-02): a model and the known strategy it plays like share a colour; the model is a
@@ -169,10 +171,13 @@ PLAYS_LIKE = {"LLM: Llama 3.3 70B": "GTFT", "LLM: GPT-4o": "Grudger (GRIM)", "LL
 # navy is darker than the blue that means cooperate and was checked with the dataviz skill's validate_palette.js
 # (--pairs all, light) against the colours it shares a chart with: 17.8 from Claude Sonnet 4's purple, 21.3 from
 # GPT-6.1 Sol's teal, 16.5 from Opus 5.5's dark grey and 21.8 from the cooperate blue (15 is the floor).
+# Claude Fable 5.2's purple (18 Dec 2026, same check, pair by pair) is at least 18.0 from every Part 2 colour with
+# normal vision (Astra's navy) and at least 9.6 under colour blindness (the cooperate blue; 8 is the target).
 NEW_COLOR = "#3d3c39"
 PAIR_COLOR = {"Claude Haiku 5.5": "#7a4900", "GPT-6.1 Terra": "#eda100", "Claude Sonnet 5.5 (effort xhigh)": "#b5651d",
               "GPT-6.1 Sol": "#00798c", "Claude Sonnet 5.5": "#8c1d40", "GPT-6 Luna": "#c44e52",
               "GPT-6.3 Astra": "#1a2f8f",
+              "Claude Fable 5.2": "#7b2cbf",
               "Llama 3.3 70B (2026 rerun)": "#1baf7a", "Gemini 2.5 Pro (2026 rerun)": "#008300"}
 GREY = "#8a8985"   # Tit for Tat: one quiet dashed grey line on every chart
 PARTNER_LABEL = {"k34r": "Grudger", "GTFT: 0.33": "Generous Tit for Tat", "Win-Stay Lose-Shift": "Win-Stay Lose-Shift",
