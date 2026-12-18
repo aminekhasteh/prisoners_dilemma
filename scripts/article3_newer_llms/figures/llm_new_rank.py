@@ -1,4 +1,6 @@
-"""The newer models' rank among all players, next to the Pal et al. models and Tit for Tat (dashed grey line).
+"""The newer models' rank among all players, next to Tit for Tat (dashed grey line). Pal et al.'s own five strategies
+are still players in the field (so ranks stay out of all of them), but have no row since 17 Dec 2026 (Amin: they were
+covered in the previous post and read as misleading here).
 One row per model, grouped by maker; a bar joins its memory-1 rank (filled diamond), memory-2 rank (hollow diamond)
 and memory-3 rank (hollow diamond with a dot), where the model has them; where a hollow diamond less than five
 places away would hide the filled one, it is drawn small on top. Two numbers per row, above their diamonds:
@@ -6,8 +8,7 @@ the best and the worst rank of the model's versions (bold when that is a memory-
 would collide are nudged apart. The dotted ring in a row's colour is the known strategy the model's memory-1 answers
 play like (style.PLAYS_LIKE; none where no single strategy in the field matches, and none for GPT-6.3 Astra, whose
 known strategy is Tit for Tat, the dashed line).
-Colours: Pal et al.'s models keep theirs from the other charts, our own 2026 Gemini and Llama strategies use the
-original's, and the new models take the colour of their known strategy's family (style.PAIR_COLOR; dark grey where
+Colours: our own 2026 Gemini and Llama strategies keep the colours they have on the other charts, and the new models take the colour of their known strategy's family (style.PAIR_COLOR; dark grey where
 there is none). One panel per setting found in data/new_ranks.csv, in this order: 63 turns; mean over the five
 lengths; 1% noise; 5% noise. Three or four panels are laid out two by two, so the text stays readable at article width.
 Usage: python3 llm_new_rank.py data/new_ranks.csv out.png [--dpi=200]"""
@@ -27,14 +28,13 @@ DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 20
 SETTINGS = [(k, t) for k, t in (("s63", "63 turns, no noise"), ("slen", "All lengths, no noise"),
                                 ("n1", "63 turns, 1% noise"), ("n5", "63 turns, 5% noise"))
             if (r.setting == k).any()]
-# (group, model as in the data, elicited by us in 2026?)
-ROWS = [("ANTHROPIC", "Claude Sonnet 4", False), ("ANTHROPIC", "Claude Opus 5.5", True),
+# (group, model as in the data, elicited by us in 2026?); every row is ours since Pal et al.'s were taken out
+ROWS = [("ANTHROPIC", "Claude Opus 5.5", True),
         ("ANTHROPIC", "Claude Sonnet 5.5", True), ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", True),
         ("ANTHROPIC", "Claude Haiku 5.5", True),
-        ("OPENAI", "GPT-4o", False), ("OPENAI", "GPT-5", False), ("OPENAI", "GPT-6.1 Sol", True),
+        ("OPENAI", "GPT-6.1 Sol", True),
         ("OPENAI", "GPT-6.1 Terra", True), ("OPENAI", "GPT-6 Luna", True), ("OPENAI", "GPT-6.3 Astra", True),
-        ("GOOGLE AND META", "Gemini 2.5 Pro", False), ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", True),
-        ("GOOGLE AND META", "Llama 3.3 70B", False), ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", True)]
+        ("GOOGLE AND META", "Gemini 2.5 Pro (2026 rerun)", True), ("GOOGLE AND META", "Llama 3.3 70B (2026 rerun)", True)]
 HALO = [withStroke(linewidth=2.8, foreground="white")]   # keeps a number readable where a line runs behind it
 N = int(r.players.max())
 TIE = 5      # ranks: closer than this, a hollow diamond covers the filled one, so a small one is drawn on top
@@ -121,8 +121,8 @@ for ax in axes[:, 0]:                                               # first colu
     for gy, g in groups:
         ax.annotate(g, (0, gy), xycoords=tr, xytext=(-9, 0), textcoords="offset points", ha="right", va="center",
                     fontsize=10, fontweight="bold", color=MUTED, annotation_clip=False)
-fig.text(0.02, 0.14 / H, "Bold names were asked by us in 2026 at each API's default effort unless marked xhigh. "
-         "Pal et al. rows use the paper's own strategies and settings.", fontsize=9.5, color=MUTED, va="bottom")
+fig.text(0.02, 0.14 / H, "All asked by us in 2026, at each API's default effort unless marked xhigh. "
+         "Pal et al.'s five are still in the field, not drawn.", fontsize=9.5, color=MUTED, va="bottom")
 fig.supxlabel(f"Mean rank out of {N} (1 = best)", fontsize=12, color=INK2, y=(BOTTOM - 0.66) / H,
               x=(LEFT + (W - RIGHT)) / 2 / W)
 fig.savefig(out, dpi=DPI)

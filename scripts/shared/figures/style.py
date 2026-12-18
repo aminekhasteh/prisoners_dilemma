@@ -47,7 +47,7 @@ def justify(text, width, fontsize, dpi=200):
     wide = lambda t: r.get_text_width_height_descent(t, prop, False)[0] / dpi
     space = wide("a a") - wide("aa")
     lines, line, used = [], [], 0.0
-    for word in text.split():
+    for word in (w for w in text.split(" ") if w):   # a no-break space (\u00a0) keeps two words together
         w = wide(word)
         if line and used + space + w > width:
             lines.append(line); line, used = [], 0.0
