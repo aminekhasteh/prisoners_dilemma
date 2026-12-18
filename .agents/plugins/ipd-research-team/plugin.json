@@ -1,0 +1,11 @@
+{
+  "name": "ipd-research-team",
+  "displayName": "Prisoner's Dilemma Research Team",
+  "version": "1.0.0",
+  "description": "Dedicated subagents and domain skills for the Upside Down Monkeys IPD-to-LLM-evals Substack series: article outlining, theme_bw paired plotting, remote tournament analysis, mathematical game theory verification, LLM elicitation, and repo curation.",
+  "suggestedPrompts": [
+    "Review or update an Article 3 outline section and sync it to Google Docs in Amin's outline style",
+    "Build or polish a paired theme_bw chart in scripts/article3_newer_llms/figures/ and render it on boo-smol",
+    "Verify a Nash exploitability gap, Markov stationary payoff, or literature citation against studies/STUDIES_INDEX.md"
+  ]
+}
