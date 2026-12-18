@@ -32,7 +32,8 @@ if NEW:
     CLASSIC = {"claude-opus-5-5": "Forgiver", "claude-sonnet-5-5": "close to Always Defect", "claude-haiku-5-5": "GRIM",
                "gpt-6.1-sol": "between Tit for Tat and GRIM", "gpt-6.1-terra": "close to GRIM",
                "gpt-6-luna": "close to Always Defect", "claude-sonnet-5-5-xhigh": "close to GRIM (50 calls)",
-               "gpt-6.3-astra": "close to Tit for Tat"}   # DC is 0.83 where Tit for Tat has 1
+               "gpt-6.3-astra": "close to Tit for Tat",   # DC is 0.83 where Tit for Tat has 1
+               "claude-fable-5-2": "Forgiver"}
     new = lambda m: (label(nw.loc[m, "label"]), CLASSIC[m], color_of(nw.loc[m, "label"]), {c: float(nw.loc[m, c]) for c in COLS})
     ROWS = [("group", "Anthropic"),
             new("claude-opus-5-5"), new("claude-sonnet-5-5"),
@@ -40,8 +41,9 @@ if NEW:
             # (claude/project-thread-xnwceg 92fb974); at default effort it almost never thinks
             # DD is 0.08, so "close to GRIM": a bare name is kept for exact matches (Haiku 5.5 above)
             new("claude-sonnet-5-5-xhigh"),
-            new("claude-haiku-5-5"),
-            ("group", "OpenAI"),
+            new("claude-haiku-5-5")]
+    ROWS += [new(m) for m in ("claude-fable-5-2",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
+    ROWS += [("group", "OpenAI"),
             new("gpt-6.1-sol"), new("gpt-6.1-terra"), new("gpt-6-luna")]
     ROWS += [new(m) for m in ("gpt-6.3-astra",) if m in nw.index]   # elicited after the others (late_llm_memory1.csv)
     TITLE = "How the newer LLMs play with memory-1"   # generic, and names memory-1 (Amin's doc comments, 17 Dec 2026)

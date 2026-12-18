@@ -1,345 +1,369 @@
 setting,Name,model,memory,source,mean_rank,tournaments,players
-s63,Defector,Defector,1,,297.6500,20,310
-s63,GTFT: 0.33,GTFT: 0.33,1,,89.6000,20,310
-s63,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,73.9000,20,310
-s63,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,68.6000,20,310
-s63,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,30.9500,20,310
-s63,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,298.5500,20,310
-s63,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,35.9000,20,310
-s63,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,63.8000,20,310
-s63,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,22.8000,20,310
-s63,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,270.6000,20,310
-s63,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,32.8500,20,310
-s63,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,59.3500,20,310
-s63,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),26.8000,20,310
-s63,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,141.9000,20,310
-s63,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,174.0000,20,310
-s63,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,233.3500,20,310
-s63,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,49.5500,20,310
-s63,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,69.5500,20,310
-s63,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,298.2000,20,310
-s63,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,42.9500,20,310
-s63,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,259.7000,20,310
-s63,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,34.0500,20,310
-s63,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,55.5500,20,310
-s63,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),85.9500,20,310
-s63,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,264.4000,20,310
-s63,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,63.7000,20,310
-s63,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,151.8500,20,310
-s63,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,151.8500,20,310
-s63,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,297.7500,20,310
-s63,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,45.6500,20,310
-s63,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,64.5500,20,310
-s63,LLM: GPT-5,GPT-5,1,Pal et al. 2026,171.9500,20,310
-s63,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,283.0000,20,310
-s63,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,127.3500,20,310
-s63,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,124.1000,20,310
-s63,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),110.4000,20,310
-s63,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,175.0000,20,310
-s63,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,130.0500,20,310
-s63,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,94.3000,20,310
-s63,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,173.0000,20,310
-s63,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,167.6000,20,310
-s63,k34r,k34r,1,,63.8500,20,310
-s63,k92r,k92r,1,,81.2000,20,310
-s77,Defector,Defector,1,,297.9000,20,310
-s77,GTFT: 0.33,GTFT: 0.33,1,,87.0000,20,310
-s77,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,79.0500,20,310
-s77,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,62.4000,20,310
-s77,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,28.7000,20,310
-s77,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,298.2000,20,310
-s77,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,37.2500,20,310
-s77,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,70.6500,20,310
-s77,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,21.7000,20,310
-s77,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,268.0500,20,310
-s77,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,32.9000,20,310
-s77,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,60.6000,20,310
-s77,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),25.1000,20,310
-s77,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,152.4500,20,310
-s77,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,172.0000,20,310
-s77,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,239.9000,20,310
-s77,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,55.2500,20,310
-s77,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,62.3000,20,310
-s77,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,297.6000,20,310
-s77,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,52.5500,20,310
-s77,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,257.6000,20,310
-s77,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,34.2500,20,310
-s77,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,57.6000,20,310
-s77,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),82.9500,20,310
-s77,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,263.8000,20,310
-s77,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,70.8000,20,310
-s77,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,145.8000,20,310
-s77,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,145.9500,20,310
-s77,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,298.8000,20,310
-s77,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,49.1000,20,310
-s77,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,70.4500,20,310
-s77,LLM: GPT-5,GPT-5,1,Pal et al. 2026,170.0000,20,310
-s77,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,282.1000,20,310
-s77,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,131.8500,20,310
-s77,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,128.4000,20,310
-s77,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),112.2000,20,310
-s77,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,174.0000,20,310
-s77,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,125.9000,20,310
-s77,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,90.6500,20,310
-s77,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,171.0000,20,310
-s77,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,167.5000,20,310
-s77,k34r,k34r,1,,70.3500,20,310
-s77,k92r,k92r,1,,80.6000,20,310
-s151,Defector,Defector,1,,299.7000,20,310
-s151,GTFT: 0.33,GTFT: 0.33,1,,65.4000,20,310
-s151,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,99.3000,20,310
-s151,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,47.8500,20,310
-s151,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,24.0000,20,310
-s151,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,299.5000,20,310
-s151,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,42.0000,20,310
-s151,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,91.8500,20,310
-s151,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.5500,20,310
-s151,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,268.4000,20,310
-s151,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,38.0500,20,310
-s151,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,67.4500,20,310
-s151,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),16.5000,20,310
-s151,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,164.4000,20,310
-s151,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,169.9500,20,310
-s151,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,253.8500,20,310
-s151,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,71.8000,20,310
-s151,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,45.5500,20,310
-s151,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,299.1000,20,310
-s151,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,63.6000,20,310
-s151,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,248.6500,20,310
-s151,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,39.9500,20,310
-s151,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,69.8000,20,310
-s151,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),65.5500,20,310
-s151,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,260.8500,20,310
-s151,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,91.9000,20,310
-s151,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,132.3000,20,310
-s151,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,132.6000,20,310
-s151,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,298.7500,20,310
-s151,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,53.9500,20,310
-s151,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,91.8500,20,310
-s151,LLM: GPT-5,GPT-5,1,Pal et al. 2026,167.7000,20,310
-s151,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,278.2500,20,310
-s151,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,128.5500,20,310
-s151,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,130.5500,20,310
-s151,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),102.7000,20,310
-s151,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,171.0000,20,310
-s151,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,109.9500,20,310
-s151,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,70.8000,20,310
-s151,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,169.0500,20,310
-s151,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,166.4000,20,310
-s151,k34r,k34r,1,,91.1500,20,310
-s151,k92r,k92r,1,,72.7500,20,310
-s156,Defector,Defector,1,,298.7500,20,310
-s156,GTFT: 0.33,GTFT: 0.33,1,,64.4500,20,310
-s156,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,100.0000,20,310
-s156,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,45.6500,20,310
-s156,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,24.0000,20,310
-s156,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,298.0500,20,310
-s156,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,42.3000,20,310
-s156,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,92.0500,20,310
-s156,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.3000,20,310
-s156,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,269.7500,20,310
-s156,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,37.8500,20,310
-s156,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,67.4500,20,310
-s156,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),16.1500,20,310
-s156,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,164.9500,20,310
-s156,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,169.9000,20,310
-s156,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,255.1500,20,310
-s156,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,73.9500,20,310
-s156,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,44.6000,20,310
-s156,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,299.2000,20,310
-s156,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,64.5000,20,310
-s156,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,248.3500,20,310
-s156,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,40.1500,20,310
-s156,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,70.9500,20,310
-s156,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),65.7000,20,310
-s156,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,260.0500,20,310
-s156,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,93.4500,20,310
-s156,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,130.9000,20,310
-s156,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,130.8500,20,310
-s156,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,298.3500,20,310
-s156,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,53.6000,20,310
-s156,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,93.2000,20,310
-s156,LLM: GPT-5,GPT-5,1,Pal et al. 2026,167.7000,20,310
-s156,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,277.2500,20,310
-s156,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,128.7500,20,310
-s156,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,131.6000,20,310
-s156,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),102.9500,20,310
-s156,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,171.0000,20,310
-s156,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,109.4500,20,310
-s156,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,69.9500,20,310
-s156,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,169.1000,20,310
-s156,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,166.5500,20,310
-s156,k34r,k34r,1,,92.6000,20,310
-s156,k92r,k92r,1,,71.1500,20,310
-s308,Defector,Defector,1,,298.4000,20,310
-s308,GTFT: 0.33,GTFT: 0.33,1,,49.0500,20,310
-s308,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,111.0500,20,310
-s308,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,39.7000,20,310
-s308,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,20.2000,20,310
-s308,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,298.2500,20,310
-s308,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,45.8500,20,310
-s308,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,102.4500,20,310
-s308,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.0000,20,310
-s308,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,263.2000,20,310
-s308,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,43.2000,20,310
-s308,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,75.0000,20,310
-s308,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),14.0000,20,310
-s308,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,167.1000,20,310
-s308,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,165.3000,20,310
-s308,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,271.0500,20,310
-s308,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,88.3000,20,310
-s308,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,36.9000,20,310
-s308,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,298.7500,20,310
-s308,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,74.1500,20,310
-s308,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,246.0000,20,310
-s308,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,44.7000,20,310
-s308,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,82.2000,20,310
-s308,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),50.8000,20,310
-s308,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,256.9000,20,310
-s308,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,102.5000,20,310
-s308,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,123.8500,20,310
-s308,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,123.2000,20,310
-s308,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,298.6000,20,310
-s308,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,55.4000,20,310
-s308,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,102.9000,20,310
-s308,LLM: GPT-5,GPT-5,1,Pal et al. 2026,161.0000,20,310
-s308,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,274.0000,20,310
-s308,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,127.7500,20,310
-s308,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,132.5000,20,310
-s308,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),99.5500,20,310
-s308,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,171.0000,20,310
-s308,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,105.7000,20,310
-s308,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,54.1500,20,310
-s308,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,164.7500,20,310
-s308,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,163.9500,20,310
-s308,k34r,k34r,1,,101.6500,20,310
-s308,k92r,k92r,1,,62.3000,20,310
-n1,Defector,Defector,1,,294.3077,13,310
-n1,GTFT: 0.33,GTFT: 0.33,1,,58.5385,13,310
-n1,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,140.2308,13,310
-n1,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,42.2308,13,310
-n1,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,51.2308,13,310
-n1,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,294.8462,13,310
-n1,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,120.1538,13,310
-n1,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,150.1538,13,310
-n1,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,35.7692,13,310
-n1,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,270.0769,13,310
-n1,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,63.0769,13,310
-n1,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,122.3077,13,310
-n1,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),22.6923,13,310
-n1,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,171.8462,13,310
-n1,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,153.0769,13,310
-n1,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,240.0000,13,310
-n1,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,96.0000,13,310
-n1,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,40.7692,13,310
-n1,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,294.2308,13,310
-n1,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,111.2308,13,310
-n1,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,257.0769,13,310
-n1,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,55.7692,13,310
-n1,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,92.2308,13,310
-n1,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),52.6154,13,310
-n1,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,269.6154,13,310
-n1,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,149.9231,13,310
-n1,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,146.5385,13,310
-n1,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,146.0769,13,310
-n1,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,294.6154,13,310
-n1,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,133.2308,13,310
-n1,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,150.6923,13,310
-n1,LLM: GPT-5,GPT-5,1,Pal et al. 2026,174.0769,13,310
-n1,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,282.0000,13,310
-n1,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,160.0769,13,310
-n1,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,169.0000,13,310
-n1,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),132.9231,13,310
-n1,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,180.1538,13,310
-n1,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,141.7692,13,310
-n1,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,70.4615,13,310
-n1,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,176.8462,13,310
-n1,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,182.5385,13,310
-n1,k34r,k34r,1,,123.9231,13,310
-n1,k92r,k92r,1,,78.6154,13,310
-n5,Defector,Defector,1,,270.2857,7,310
-n5,GTFT: 0.33,GTFT: 0.33,1,,71.8571,7,310
-n5,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,171.5714,7,310
-n5,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,39.4286,7,310
-n5,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,104.0000,7,310
-n5,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,273.8571,7,310
-n5,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,164.8571,7,310
-n5,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,183.4286,7,310
-n5,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,92.1429,7,310
-n5,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,262.0000,7,310
-n5,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,95.0000,7,310
-n5,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,153.4286,7,310
-n5,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),24.1429,7,310
-n5,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,196.5714,7,310
-n5,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,163.5714,7,310
-n5,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,264.7143,7,310
-n5,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,148.4286,7,310
-n5,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,35.5714,7,310
-n5,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,269.4286,7,310
-n5,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,122.2857,7,310
-n5,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,248.5714,7,310
-n5,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,90.4286,7,310
-n5,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,109.8571,7,310
-n5,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),48.1429,7,310
-n5,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,280.1429,7,310
-n5,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,180.5714,7,310
-n5,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,130.8571,7,310
-n5,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,130.1429,7,310
-n5,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,270.4286,7,310
-n5,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,176.2857,7,310
-n5,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,183.0000,7,310
-n5,LLM: GPT-5,GPT-5,1,Pal et al. 2026,204.4286,7,310
-n5,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,276.0000,7,310
-n5,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,166.4286,7,310
-n5,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,196.8571,7,310
-n5,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),99.4286,7,310
-n5,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,209.8571,7,310
-n5,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,148.5714,7,310
-n5,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,85.1429,7,310
-n5,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,208.0000,7,310
-n5,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,228.5714,7,310
-n5,k34r,k34r,1,,122.8571,7,310
-n5,k92r,k92r,1,,70.1429,7,310
-slen,Defector,Defector,1,,298.4800,100,310
-slen,GTFT: 0.33,GTFT: 0.33,1,,71.1000,100,310
-slen,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,92.6600,100,310
-slen,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,52.8400,100,310
-slen,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,25.5700,100,310
-slen,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,298.5100,100,310
-slen,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,40.6600,100,310
-slen,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,84.1600,100,310
-slen,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,19.8700,100,310
-slen,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,268.0000,100,310
-slen,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,36.9700,100,310
-slen,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,65.9700,100,310
-slen,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),19.7100,100,310
-slen,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,158.1600,100,310
-slen,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,170.2300,100,310
-slen,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,250.6600,100,310
-slen,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,67.7700,100,310
-slen,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,51.7800,100,310
-slen,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,298.5700,100,310
-slen,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,59.5500,100,310
-slen,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,252.0600,100,310
-slen,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,38.6200,100,310
-slen,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,67.2200,100,310
-slen,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),70.1900,100,310
-slen,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,261.2000,100,310
-slen,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,84.4700,100,310
-slen,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,136.9400,100,310
-slen,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,136.8900,100,310
-slen,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,298.4500,100,310
-slen,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,51.5400,100,310
-slen,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,84.5900,100,310
-slen,LLM: GPT-5,GPT-5,1,Pal et al. 2026,167.6700,100,310
-slen,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,278.9200,100,310
-slen,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,128.8500,100,310
-slen,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,129.4300,100,310
-slen,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),105.5600,100,310
-slen,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,172.4000,100,310
-slen,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,116.2100,100,310
-slen,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,75.9700,100,310
-slen,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,169.3800,100,310
-slen,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,166.4000,100,310
-slen,k34r,k34r,1,,83.9200,100,310
-slen,k92r,k92r,1,,73.6000,100,310
+s63,Defector,Defector,1,,301.2000,20,313
+s63,GTFT: 0.33,GTFT: 0.33,1,,91.6000,20,313
+s63,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),69.2500,20,313
+s63,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,75.0500,20,313
+s63,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,69.0000,20,313
+s63,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,30.9500,20,313
+s63,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,302.0500,20,313
+s63,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,35.9000,20,313
+s63,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,63.8000,20,313
+s63,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,22.8000,20,313
+s63,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,273.9500,20,313
+s63,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,32.8500,20,313
+s63,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,59.3500,20,313
+s63,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),26.8000,20,313
+s63,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,144.6000,20,313
+s63,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,177.0000,20,313
+s63,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,236.3000,20,313
+s63,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),81.6000,20,313
+s63,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,49.5500,20,313
+s63,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,70.3500,20,313
+s63,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,301.6500,20,313
+s63,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,42.9500,20,313
+s63,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,262.3500,20,313
+s63,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,34.0500,20,313
+s63,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,55.5500,20,313
+s63,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),87.9500,20,313
+s63,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,265.5000,20,313
+s63,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),153.7000,20,313
+s63,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,63.7000,20,313
+s63,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,154.3500,20,313
+s63,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,154.2000,20,313
+s63,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,301.3000,20,313
+s63,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,45.6500,20,313
+s63,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,64.5500,20,313
+s63,LLM: GPT-5,GPT-5,1,Pal et al. 2026,174.9500,20,313
+s63,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,285.7000,20,313
+s63,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,129.3500,20,313
+s63,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,126.0500,20,313
+s63,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),112.4000,20,313
+s63,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,178.0000,20,313
+s63,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,132.0500,20,313
+s63,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,96.3000,20,313
+s63,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,176.0000,20,313
+s63,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,170.6000,20,313
+s63,k34r,k34r,1,,63.8500,20,313
+s63,k92r,k92r,1,,83.0000,20,313
+s77,Defector,Defector,1,,301.2500,20,313
+s77,GTFT: 0.33,GTFT: 0.33,1,,89.0000,20,313
+s77,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),63.2000,20,313
+s77,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,81.0500,20,313
+s77,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,62.7500,20,313
+s77,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,28.7000,20,313
+s77,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,301.6000,20,313
+s77,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,37.2500,20,313
+s77,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,71.6500,20,313
+s77,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,21.7000,20,313
+s77,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,271.9000,20,313
+s77,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,32.8500,20,313
+s77,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,60.7500,20,313
+s77,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),25.1000,20,313
+s77,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,155.8000,20,313
+s77,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,175.0000,20,313
+s77,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,242.9500,20,313
+s77,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),79.7000,20,313
+s77,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,55.2500,20,313
+s77,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,62.7500,20,313
+s77,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,301.1000,20,313
+s77,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,52.5500,20,313
+s77,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,261.0000,20,313
+s77,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,34.2500,20,313
+s77,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,57.6000,20,313
+s77,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),84.9500,20,313
+s77,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,266.1000,20,313
+s77,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),147.0500,20,313
+s77,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,71.8000,20,313
+s77,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,148.5000,20,313
+s77,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,148.5500,20,313
+s77,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,302.0500,20,313
+s77,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,49.1000,20,313
+s77,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,71.4500,20,313
+s77,LLM: GPT-5,GPT-5,1,Pal et al. 2026,173.0000,20,313
+s77,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,285.7500,20,313
+s77,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,133.8500,20,313
+s77,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,130.4000,20,313
+s77,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),114.2000,20,313
+s77,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,177.0000,20,313
+s77,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,127.9000,20,313
+s77,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,92.7000,20,313
+s77,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,174.0000,20,313
+s77,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,170.5000,20,313
+s77,k34r,k34r,1,,71.3500,20,313
+s77,k92r,k92r,1,,82.6000,20,313
+s151,Defector,Defector,1,,302.8500,20,313
+s151,GTFT: 0.33,GTFT: 0.33,1,,67.4000,20,313
+s151,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),48.1000,20,313
+s151,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,101.3500,20,313
+s151,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,48.4000,20,313
+s151,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,24.0000,20,313
+s151,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,302.6000,20,313
+s151,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,42.0000,20,313
+s151,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,93.8500,20,313
+s151,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.5500,20,313
+s151,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,272.4000,20,313
+s151,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,38.0500,20,313
+s151,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,69.4500,20,313
+s151,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),16.5000,20,313
+s151,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,167.5000,20,313
+s151,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,172.9500,20,313
+s151,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,256.1000,20,313
+s151,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),61.3000,20,313
+s151,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,73.8000,20,313
+s151,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,45.6500,20,313
+s151,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,302.3500,20,313
+s151,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,65.6000,20,313
+s151,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,251.7500,20,313
+s151,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,39.9500,20,313
+s151,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,71.8000,20,313
+s151,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),67.5500,20,313
+s151,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,263.1500,20,313
+s151,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),134.6000,20,313
+s151,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,93.9000,20,313
+s151,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,134.8000,20,313
+s151,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,135.2500,20,313
+s151,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,302.2000,20,313
+s151,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,54.9500,20,313
+s151,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,93.8500,20,313
+s151,LLM: GPT-5,GPT-5,1,Pal et al. 2026,170.7000,20,313
+s151,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,281.1500,20,313
+s151,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,130.6000,20,313
+s151,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,132.7000,20,313
+s151,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),104.7000,20,313
+s151,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,174.0000,20,313
+s151,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,111.9500,20,313
+s151,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,72.8000,20,313
+s151,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,172.0500,20,313
+s151,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,169.4000,20,313
+s151,k34r,k34r,1,,93.1500,20,313
+s151,k92r,k92r,1,,74.7500,20,313
+s156,Defector,Defector,1,,302.6000,20,313
+s156,GTFT: 0.33,GTFT: 0.33,1,,66.4500,20,313
+s156,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),46.5000,20,313
+s156,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,102.0000,20,313
+s156,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,46.0500,20,313
+s156,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,24.0000,20,313
+s156,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,302.2000,20,313
+s156,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,42.3000,20,313
+s156,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,94.0500,20,313
+s156,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.3000,20,313
+s156,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,272.1000,20,313
+s156,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,37.8500,20,313
+s156,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,69.4500,20,313
+s156,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),16.1500,20,313
+s156,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,168.1500,20,313
+s156,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,172.9000,20,313
+s156,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,257.6000,20,313
+s156,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),61.0000,20,313
+s156,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,75.9500,20,313
+s156,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,44.7500,20,313
+s156,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,302.8000,20,313
+s156,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,66.5000,20,313
+s156,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,251.8000,20,313
+s156,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,40.1500,20,313
+s156,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,72.9500,20,313
+s156,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),67.7000,20,313
+s156,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,262.0500,20,313
+s156,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),133.4000,20,313
+s156,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,95.4500,20,313
+s156,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,133.5000,20,313
+s156,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,133.1500,20,313
+s156,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,302.3500,20,313
+s156,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,54.6000,20,313
+s156,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,95.2500,20,313
+s156,LLM: GPT-5,GPT-5,1,Pal et al. 2026,170.7000,20,313
+s156,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,280.9500,20,313
+s156,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,130.9500,20,313
+s156,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,134.1500,20,313
+s156,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),104.9500,20,313
+s156,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,174.0000,20,313
+s156,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,111.4500,20,313
+s156,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,71.9500,20,313
+s156,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,172.1000,20,313
+s156,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,169.5000,20,313
+s156,k34r,k34r,1,,94.6500,20,313
+s156,k92r,k92r,1,,73.1500,20,313
+s308,Defector,Defector,1,,301.3500,20,313
+s308,GTFT: 0.33,GTFT: 0.33,1,,50.9000,20,313
+s308,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),39.9000,20,313
+s308,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,113.1000,20,313
+s308,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,40.2500,20,313
+s308,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,20.2000,20,313
+s308,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,301.2500,20,313
+s308,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,46.8500,20,313
+s308,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,104.4500,20,313
+s308,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,18.0000,20,313
+s308,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,266.0000,20,313
+s308,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,44.2000,20,313
+s308,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,77.0000,20,313
+s308,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),14.0000,20,313
+s308,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,170.1000,20,313
+s308,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,168.3000,20,313
+s308,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,273.0500,20,313
+s308,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),50.1500,20,313
+s308,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,90.3000,20,313
+s308,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,36.9000,20,313
+s308,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,301.7500,20,313
+s308,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,76.1500,20,313
+s308,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,249.0000,20,313
+s308,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,45.7000,20,313
+s308,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,84.2000,20,313
+s308,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),52.8000,20,313
+s308,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,259.9000,20,313
+s308,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),125.8500,20,313
+s308,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,104.5000,20,313
+s308,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,126.3500,20,313
+s308,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,125.7500,20,313
+s308,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,301.6500,20,313
+s308,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,57.4000,20,313
+s308,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,104.9000,20,313
+s308,LLM: GPT-5,GPT-5,1,Pal et al. 2026,164.0000,20,313
+s308,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,277.6000,20,313
+s308,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,130.7500,20,313
+s308,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,135.5000,20,313
+s308,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),101.5500,20,313
+s308,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,174.0000,20,313
+s308,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,107.7000,20,313
+s308,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,56.1500,20,313
+s308,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,167.7500,20,313
+s308,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,166.9500,20,313
+s308,k34r,k34r,1,,103.6500,20,313
+s308,k92r,k92r,1,,64.3000,20,313
+n1,Defector,Defector,1,,297.2308,13,313
+n1,GTFT: 0.33,GTFT: 0.33,1,,60.4615,13,313
+n1,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),45.3846,13,313
+n1,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,143.1538,13,313
+n1,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,42.0000,13,313
+n1,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,52.6154,13,313
+n1,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,297.8462,13,313
+n1,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,122.3077,13,313
+n1,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,153.6154,13,313
+n1,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,35.7692,13,313
+n1,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,273.1538,13,313
+n1,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,65.3077,13,313
+n1,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,124.8462,13,313
+n1,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),22.3846,13,313
+n1,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,174.9231,13,313
+n1,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,155.6923,13,313
+n1,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,243.0000,13,313
+n1,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),56.6154,13,313
+n1,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,99.1538,13,313
+n1,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,40.9231,13,313
+n1,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,297.2308,13,313
+n1,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,113.0000,13,313
+n1,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,260.0769,13,313
+n1,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,57.9231,13,313
+n1,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,94.2308,13,313
+n1,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),53.4615,13,313
+n1,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,271.3077,13,313
+n1,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),147.6923,13,313
+n1,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,153.6154,13,313
+n1,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,148.7692,13,313
+n1,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,148.1538,13,313
+n1,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,297.6923,13,313
+n1,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,135.6154,13,313
+n1,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,153.8462,13,313
+n1,LLM: GPT-5,GPT-5,1,Pal et al. 2026,176.9231,13,313
+n1,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,285.5385,13,313
+n1,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,162.7692,13,313
+n1,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,172.1538,13,313
+n1,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),134.5385,13,313
+n1,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,183.2308,13,313
+n1,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,143.4615,13,313
+n1,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,72.0769,13,313
+n1,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,179.8462,13,313
+n1,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,185.4615,13,313
+n1,k34r,k34r,1,,127.2308,13,313
+n1,k92r,k92r,1,,80.7692,13,313
+n5,Defector,Defector,1,,273.2857,7,313
+n5,GTFT: 0.33,GTFT: 0.33,1,,73.2857,7,313
+n5,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),43.5714,7,313
+n5,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,175.7143,7,313
+n5,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,39.1429,7,313
+n5,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,105.7143,7,313
+n5,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,277.0000,7,313
+n5,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,168.1429,7,313
+n5,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,188.2857,7,313
+n5,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,94.1429,7,313
+n5,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,265.0000,7,313
+n5,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,97.7143,7,313
+n5,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,157.4286,7,313
+n5,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),24.2857,7,313
+n5,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,200.1429,7,313
+n5,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,166.5714,7,313
+n5,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,267.4286,7,313
+n5,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),48.1429,7,313
+n5,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,153.7143,7,313
+n5,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,35.2857,7,313
+n5,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,272.5714,7,313
+n5,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,124.7143,7,313
+n5,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,251.4286,7,313
+n5,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,93.0000,7,313
+n5,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,111.8571,7,313
+n5,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),49.5714,7,313
+n5,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,282.8571,7,313
+n5,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),130.0000,7,313
+n5,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,184.2857,7,313
+n5,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,131.7143,7,313
+n5,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,131.1429,7,313
+n5,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,273.5714,7,313
+n5,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,179.5714,7,313
+n5,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,187.4286,7,313
+n5,LLM: GPT-5,GPT-5,1,Pal et al. 2026,206.7143,7,313
+n5,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,279.0000,7,313
+n5,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,168.8571,7,313
+n5,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,199.5714,7,313
+n5,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),100.8571,7,313
+n5,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,213.1429,7,313
+n5,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,149.7143,7,313
+n5,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,87.1429,7,313
+n5,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,210.8571,7,313
+n5,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,231.5714,7,313
+n5,k34r,k34r,1,,126.8571,7,313
+n5,k92r,k92r,1,,72.1429,7,313
+slen,Defector,Defector,1,,301.8500,100,313
+slen,GTFT: 0.33,GTFT: 0.33,1,,73.0700,100,313
+slen,LLM-m2: Claude Fable 5.2,Claude Fable 5.2,2,new elicitation (late),53.3900,100,313
+slen,LLM-m2: Claude Haiku 5.5,Claude Haiku 5.5,2,new elicitation,94.5100,100,313
+slen,LLM-m2: Claude Opus 5.5,Claude Opus 5.5,2,new elicitation,53.2900,100,313
+slen,LLM-m2: Claude Sonnet 4,Claude Sonnet 4,2,Pal et al. 2026,25.5700,100,313
+slen,LLM-m2: Claude Sonnet 5.5,Claude Sonnet 5.5,2,new elicitation,301.9400,100,313
+slen,LLM-m2: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),2,new elicitation,40.8600,100,313
+slen,LLM-m2: GPT-4o,GPT-4o,2,Pal et al. 2026,85.5600,100,313
+slen,LLM-m2: GPT-5,GPT-5,2,Pal et al. 2026,19.8700,100,313
+slen,LLM-m2: GPT-6 Luna,GPT-6 Luna,2,new elicitation,271.2700,100,313
+slen,LLM-m2: GPT-6.1 Sol,GPT-6.1 Sol,2,new elicitation,37.1600,100,313
+slen,LLM-m2: GPT-6.1 Terra,GPT-6.1 Terra,2,new elicitation,67.2000,100,313
+slen,LLM-m2: GPT-6.3 Astra,GPT-6.3 Astra,2,new elicitation (late),19.7100,100,313
+slen,LLM-m2: Gemini 2.5 Pro,Gemini 2.5 Pro,2,Pal et al. 2026,161.2300,100,313
+slen,LLM-m2: Llama 3.3 70B,Llama 3.3 70B,2,Pal et al. 2026,173.2300,100,313
+slen,LLM-m2: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),2,new elicitation,253.2000,100,313
+slen,LLM-m3: Claude Fable 5.2,Claude Fable 5.2,3,new elicitation (late),66.7500,100,313
+slen,LLM-m3: Claude Haiku 5.5,Claude Haiku 5.5,3,new elicitation,68.9700,100,313
+slen,LLM-m3: Claude Opus 5.5,Claude Opus 5.5,3,new elicitation,52.0800,100,313
+slen,LLM-m3: Claude Sonnet 5.5,Claude Sonnet 5.5,3,new elicitation,301.9300,100,313
+slen,LLM-m3: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),3,new elicitation,60.7500,100,313
+slen,LLM-m3: GPT-6 Luna,GPT-6 Luna,3,new elicitation,255.1800,100,313
+slen,LLM-m3: GPT-6.1 Sol,GPT-6.1 Sol,3,new elicitation,38.8200,100,313
+slen,LLM-m3: GPT-6.1 Terra,GPT-6.1 Terra,3,new elicitation,68.4200,100,313
+slen,LLM-m3: GPT-6.3 Astra,GPT-6.3 Astra,3,new elicitation (late),72.1900,100,313
+slen,LLM-m3: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),3,new elicitation,263.3400,100,313
+slen,LLM: Claude Fable 5.2,Claude Fable 5.2,1,new elicitation (late),138.9200,100,313
+slen,LLM: Claude Haiku 5.5,Claude Haiku 5.5,1,new elicitation,85.8700,100,313
+slen,LLM: Claude Opus 5.5,Claude Opus 5.5,1,new elicitation,139.5000,100,313
+slen,LLM: Claude Sonnet 4,Claude Sonnet 4,1,Pal et al. 2026,139.3800,100,313
+slen,LLM: Claude Sonnet 5.5,Claude Sonnet 5.5,1,new elicitation,301.9100,100,313
+slen,LLM: Claude Sonnet 5.5 (effort xhigh),Claude Sonnet 5.5 (effort xhigh),1,new elicitation,52.3400,100,313
+slen,LLM: GPT-4o,GPT-4o,1,Pal et al. 2026,86.0000,100,313
+slen,LLM: GPT-5,GPT-5,1,Pal et al. 2026,170.6700,100,313
+slen,LLM: GPT-6 Luna,GPT-6 Luna,1,new elicitation,282.2300,100,313
+slen,LLM: GPT-6.1 Sol,GPT-6.1 Sol,1,new elicitation,131.1000,100,313
+slen,LLM: GPT-6.1 Terra,GPT-6.1 Terra,1,new elicitation,131.7600,100,313
+slen,LLM: GPT-6.3 Astra,GPT-6.3 Astra,1,new elicitation (late),107.5600,100,313
+slen,LLM: Gemini 2.5 Pro,Gemini 2.5 Pro,1,Pal et al. 2026,175.4000,100,313
+slen,LLM: Gemini 2.5 Pro (2026 rerun),Gemini 2.5 Pro (2026 rerun),1,new elicitation,118.2100,100,313
+slen,LLM: Llama 3.3 70B,Llama 3.3 70B,1,Pal et al. 2026,77.9800,100,313
+slen,LLM: Llama 3.3 70B (2026 rerun),Llama 3.3 70B (2026 rerun),1,new elicitation,172.3800,100,313
+slen,Win-Stay Lose-Shift,Win-Stay Lose-Shift,1,,169.3900,100,313
+slen,k34r,k34r,1,,85.3300,100,313
+slen,k92r,k92r,1,,75.5600,100,313
