@@ -1,0 +1,36 @@
+{
+ "title": "Every LLM side by side",
+ "type": "tables",
+ "data": "all_llms_side_by_side.csv",
+ "metadata": {
+  "describe": {
+   "intro": "Mean rank out of 313 players (1 = best) over all 100 no-noise tournaments, with one, two or three rounds of memory.",
+   "byline": "",
+   "source-name": "My own tournaments (Axelrod-Python, Knight et al.'s 272 strategies plus 41 LLM strategies)",
+   "source-url": "",
+   "aria-description": "Table of 15 LLMs and Tit for Tat with their mean rank out of 313 for memory-1, memory-2 and memory-3. GPT-6.3 Astra (default effort) is best with memory-2 at 20th; Tit for Tat is 76th."
+  },
+  "annotate": {
+   "notes": "Sorted by memory-2 rank. GPT-5, Claude Sonnet 4, GPT-4o, Gemini 2.5 Pro and Llama 3.3 70B use the strategies published by Pal et al. 2026, which have no memory-3 version. Effort is each API's default unless it says otherwise. Claude Fable 5.2's memory-3 strategy comes from 25 answers per question, the others from 50."
+  },
+  "visualize": {
+   "sortTable": false,
+   "columns": {
+    "LLM": {
+     "style": {
+      "bold": true
+     }
+    },
+    "Memory-1": {
+     "format": "0"
+    },
+    "Memory-2": {
+     "format": "0"
+    },
+    "Memory-3": {
+     "format": "0"
+    }
+   }
+  }
+ }
+}

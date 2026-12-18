@@ -3,7 +3,7 @@ as llm_rank_lines.py.
   noise:  63-turn games at 0, 1 and 5% noise (20, 13 and 7 tournaments)  -> new_llm_rank_noise.png
   length: no noise, games of 63, 77, 151, 156 and 308 turns (20 each)     -> new_llm_rank_by_length.png
 Lines: the memory-2 strategies of GPT-6.3 Astra (navy) and Claude Opus 5.5 (ink) in bold, each with its memory-3
-strategy as a thinner line (hollow diamonds with a dot); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and
+strategy as a thinner line (hollow diamonds with a dot); Claude Fable 5.2's memory-2 strategy (purple, bold); the memory-2 strategies (hollow diamonds) of GPT-6.1 Sol and
 GPT-6.1 Terra in their own colours; and Claude
 Haiku 5.5's memory-1 strategy (filled diamonds), the pure GRIM the article follows. Tit for Tat (k92r) is the thin
 dashed grey line. Pal et al.'s strategies (GPT-5 and Claude Sonnet 4 had lines until 17 Dec 2026) are still in the
@@ -31,13 +31,15 @@ r = pd.read_csv(sys.argv[1]); mode = sys.argv[2]; out = sys.argv[3]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
 s = r.set_index(["setting", "model", "memory"]).mean_rank
-HERO, ASTRA = "Claude Opus 5.5", "GPT-6.3 Astra"
-HEROES = (ASTRA, HERO)   # the two models both titles are about: memory-2 in bold, memory-3 thinner
+HERO, ASTRA, FABLE = "Claude Opus 5.5", "GPT-6.3 Astra", "Claude Fable 5.2"
+HEROES = (ASTRA, HERO, FABLE)   # the models both titles are about: memory-2 in bold, memory-3 thinner (Fable: memory-2 only,
+# as its strategies rank within a few places of Opus 5.5's and a second pair of lines would hide them)
 # (model as in the data, memory, label, colour, line width)
 SERIES = [(ASTRA, 2, label_short(ASTRA) + ", m2", color_of(ASTRA), 3.2),
           (ASTRA, 3, label_short(ASTRA) + ", m3", color_of(ASTRA), 1.7),
           (HERO, 2, label_short(HERO) + ", m2", INK, 3.2),
           (HERO, 3, label_short(HERO) + ", m3", INK, 1.7),
+          (FABLE, 2, label_short(FABLE) + ", m2", color_of(FABLE), 3.2),
           ("GPT-6.1 Sol", 2, label_short("GPT-6.1 Sol") + ", m2", color_of("GPT-6.1 Sol"), 2.0),
           ("GPT-6.1 Terra", 2, label_short("GPT-6.1 Terra") + ", m2", color_of("GPT-6.1 Terra"), 2.0),
           ("Claude Haiku 5.5", 1, label_short("Claude Haiku 5.5") + ", m1", color_of("Claude Haiku 5.5"), 2.0)]
@@ -62,9 +64,9 @@ if mode == "noise":
     ticks = ["No noise", "1% noise", "5% noise"]
     planned = [20, 13, 7]
     xlabel = "Chance that any single move gets flipped by accident"
-    title = "At 5% noise, only Astra and Opus 5.5 still beat Tit for Tat"
+    title = "At 5% noise, only Astra, Opus 5.5 and Fable 5.2 still beat Tit for Tat"
     sub = (f"Mean rank out of {N} players in 63-turn games (20 no-noise, 13 at 1% and 7 at 5%).\n"
-           "Both stay ahead with memory-2 and with memory-3, and neither does with memory-1.")
+           "All three stay ahead with memory-2 and with memory-3, and none does with memory-1.")
     last = r[(r.setting == "n5") & r.Name.str.startswith("LLM")]
     ahead = last[last.mean_rank < s[("n5", TFT, 1)]].Name.tolist()   # the memory-1 strategies are "LLM: <model>"
     assert sorted(ahead) == sorted(f"LLM-m{k}: {m}" for m in HEROES for k in (2, 3)), f"title no longer true, ahead of Tit for Tat at 5% noise: {ahead}"
@@ -73,7 +75,7 @@ else:
     ticks = ["63", "77", "151", "156", "308"]
     planned = [20] * 5
     xlabel = "Game length (turns per match)"
-    title = "In longer games, Astra and Opus 5.5 climb and the GPT-6.1 models slip"
+    title = "In longer games, Astra, Opus and Fable climb and the GPT-6.1 models slip"
     sub = f"Mean rank out of {N} players with no noise (20 tournaments at each of the five game lengths)."
     move = lambda m, mem=2: s[(keys[-1], m, mem)] - s[(keys[0], m, mem)]   # from the shortest games to the longest
     assert (max(move(m, mem) for m in HEROES for mem in (2, 3)) < 0   # every drawn line of the two climbs

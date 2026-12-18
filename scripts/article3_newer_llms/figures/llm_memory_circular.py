@@ -63,8 +63,8 @@ assert not any(kind == "partner" for *_, kind in BARS), "a known strategy is dra
 # the title: memory-2 beats memory-1 in every setting drawn for all shown models but one
 every = lambda m, better, worse: all(value(m, better, k) < value(m, worse, k) for k in range(len(SETTINGS)))
 lifted = [m for m in SHOWN if every(m, 2, 1)]
-assert len(lifted) == len(SHOWN) - 1 == 5, f"title no longer true: memory-2 beats memory-1 everywhere for {lifted}"
-TITLE = "A second round of memory lifts five of the six models in every setting"
+assert len(lifted) == len(SHOWN) - 1 == 6, f"title no longer true: memory-2 beats memory-1 everywhere for {lifted}"
+TITLE = "A second round of memory lifts six of the seven models in every setting"
 
 DOTTED, DASHED = (0, (1.0, 1.1)), (0, (4, 2.2))
 TFT_INK = "#6f6e69"                          # a shade darker than Tit for Tat's grey on the line charts: the arc crosses bars

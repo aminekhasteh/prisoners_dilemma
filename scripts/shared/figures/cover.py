@@ -26,14 +26,16 @@ if NEW:   # the models we asked in 2026, one group per maker (no Pal et al. rows
     nw = pd.concat([pd.read_csv(f) for f in NEW.split(",")]).set_index("label")
     new = lambda m, col=None: (label(m), None, col or color_of(m), nw.loc[m, OUTCOMES])
     llama_key = "Llama 3.3 70B (2026 rerun)"
-    GROUPS = [[new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")],
+    GROUPS = [[new("Claude Opus 5.5"), new("Claude Sonnet 5.5"), new("Claude Haiku 5.5")]
+              + [new(m) for m in ("Claude Fable 5.2",) if m in nw.index],   # elicited after the others
               [new("GPT-6.1 Sol"), new("GPT-6.1 Terra"), new("GPT-6 Luna")]
               + [new(m) for m in ("GPT-6.3 Astra",) if m in nw.index],   # elicited after the others
               [("Llama 3.3 70B (no thinking, my answers)", None, color_of(llama_key), nw.loc[llama_key, OUTCOMES])]]
     NROWS = sum(len(g) for g in GROUPS)
-    COUNT = {7: "seven", 8: "eight"}[NROWS]
+    COUNT = {7: "seven", 8: "eight", 9: "nine"}[NROWS]
     # row pitch, bar height, name size, effort size, first row, bottom of the rule
-    PITCH, BH, NAME_PT, SUB_PT, Y_FIRST, Y_RULE = {7: (9.6, 5.6, 22, 14, 89.5, 14), 8: (8.9, 5.4, 22, 14, 90.5, 12)}[NROWS]
+    PITCH, BH, NAME_PT, SUB_PT, Y_FIRST, Y_RULE = {7: (9.6, 5.6, 22, 14, 89.5, 14), 8: (8.9, 5.4, 22, 14, 90.5, 12),
+                                                9: (8.2, 5.0, 21, 13.5, 91.0, 10)}[NROWS]
     GROUP_GAP, DIAMOND_R = 3.4, 2.1
     BAR_KEY = "probability of cooperating"
     NOTE = ("How %s LLMs would play the\nIterated Prisoner's Dilemma.\n"

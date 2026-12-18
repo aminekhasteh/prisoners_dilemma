@@ -73,7 +73,11 @@ for idx, (ax, (key, head)) in enumerate(zip(axes, SET)):
 end_labels(axes[-1], 3.0, labels, fontsize=10.2, pad=0.16, key=0.28, line=1.45)
 fig.supylabel(f"Mean rank out of {N} (1 = best)", fontsize=11.5, color=INK2, x=0.014, y=(BOTTOM + top) / 2)
 fig.supxlabel("Rounds of memory the strategy looks at", fontsize=11.5, color=INK2, y=0.068, x=(LEFT + RIGHT) / 2)
-fig.text(LEFT, 0.015, "Memory-1 and -2 pool two prompt wordings while memory-3 used one, and Sonnet 5.5 (xhigh effort) used one wording for memory-1 and another for memory-2 and -3.",
+NOTE = ("Memory-1 and -2 pool two prompt wordings while memory-3 used one, and Sonnet 5.5 (xhigh effort) used one wording "
+        "for memory-1 and another for memory-2 and -3.")
+if "Claude Fable 5.2" in models:   # its memory-3 run asked each question 25 times (its API balance)
+    NOTE += "\nFable 5.2's memory-3 strategy comes from 25 answers per question, the others from 50."
+fig.text(LEFT, 0.015, NOTE,
          fontsize=9.5, color=MUTED, va="bottom")
 fig.savefig(out, dpi=DPI)
 print("ok", out, models)

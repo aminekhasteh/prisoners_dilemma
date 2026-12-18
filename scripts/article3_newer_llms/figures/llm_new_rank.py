@@ -29,7 +29,7 @@ SETTINGS = [(k, t) for k, t in (("s63", "63 turns, no noise"), ("slen", "All len
                                 ("n1", "63 turns, 1% noise"), ("n5", "63 turns, 5% noise"))
             if (r.setting == k).any()]
 # (group, model as in the data, elicited by us in 2026?); every row is ours since Pal et al.'s were taken out
-ROWS = [("ANTHROPIC", "Claude Opus 5.5", True),
+ROWS = [("ANTHROPIC", "Claude Opus 5.5", True), ("ANTHROPIC", "Claude Fable 5.2", True),
         ("ANTHROPIC", "Claude Sonnet 5.5", True), ("ANTHROPIC", "Claude Sonnet 5.5 (effort xhigh)", True),
         ("ANTHROPIC", "Claude Haiku 5.5", True),
         ("OPENAI", "GPT-6.1 Sol", True),
@@ -56,8 +56,9 @@ PH = 0.4 * (y + 1.05)                                    # one panel: the y axis
 fig = plt.figure(figsize=(W, 4))                         # the height is set once the header's is known
 better = lambda m, k: all(r[(r.setting == st) & (r.model == m) & (r.memory == k)].mean_rank.iloc[0]
                          < r[(r.setting == st) & (r.model == m) & (r.memory == 1)].mean_rank.iloc[0] for st, _ in SETTINGS)
-assert all(better(m, 2) for m in ("Claude Opus 5.5", "GPT-6.3 Astra", "GPT-6.1 Sol", "GPT-6.1 Terra")), "title no longer true"
-TITLE = ("More memory lifts Opus 5.5, Astra and both GPT-6.1 models in every setting" if n > 1
+assert all(better(m, 2) for m in ("Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.3 Astra", "GPT-6.1 Sol", "GPT-6.1 Terra")), \
+    "title no longer true"
+TITLE = ("More memory lifts Opus, Fable, Astra and both GPT-6.1s in every setting" if n > 1
          else "The newer LLMs, some climb, some fall to the bottom")
 HEAD = 2.02                                              # title, two subtitle lines, the key and the panel titles
 H = HEAD + nr * PH + (nr - 1) * HGAP + BOTTOM

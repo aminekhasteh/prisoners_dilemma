@@ -1,7 +1,7 @@
-"""Ranks of every LLM player in one field of the newer models: the 310-player field (Knight's 272 + Pal's 5
-memory-1 and 5 memory-2 + 28 from our 2026 elicitations, GPT-6.3 Astra's three among them), or the 307-player field
-it grew from. Usage: python3 prep_new.py RESULTS_DIR OUT_DIR
-RESULTS_DIR = results/article3_newer_llms/field_310_astra (or field_307_final), OUT_DIR =
+"""Ranks of every LLM player in one field of the newer models: the 313-player field (Knight's 272 + Pal's 5
+memory-1 and 5 memory-2 + 31 from our 2026 elicitations, GPT-6.3 Astra's and Claude Fable 5.2's three each among
+them), or the 310- and 307-player fields it grew from. Usage: python3 prep_new.py RESULTS_DIR OUT_DIR
+RESULTS_DIR = results/article3_newer_llms/field_313_fable (or field_310_astra, field_307_final), OUT_DIR =
 data/article3_newer_llms/figure_inputs. Reads standard_per_tournament.csv (all five lengths; if it is missing,
 standard63_per_tournament.csv, 63 turns only), noise1_per_tournament.csv and noise5_per_tournament.csv, whichever
 exist. Writes OUT_DIR/new_ranks.csv: one row per (setting, player) for every LLM player, Tit for Tat (k92r) and the
