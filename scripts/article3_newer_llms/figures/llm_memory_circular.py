@@ -3,8 +3,8 @@ comment, 17 Dec 2026: the 63-turn games with the other lengths, as the circular 
 layout is Part 1's llm_m2_circular.py: bars around a ring in groups, guide rings labelled in the gap at the top, the
 key in the middle, and Tit for Tat as a dashed grey arc across each group.
 
-One group of bars per setting, clockwise from the top: no noise at 63, 77, 151, 156 and 308 turns (20 tournaments
-each), then 63-turn games at 1% and 5% noise (13 and 7 tournaments). The bars stand in the same order in every group:
+One group of bars per setting, clockwise from the top: 63-turn games without noise and at 1% and 5% noise (20, 13
+and 7 tournaments), then games of 77 and 308 turns without noise (20 tournaments each). The bars stand in the same order in every group:
 every model asked for memory-1, -2 and -3, best memory-2 rank first at 63 turns. A bar is the model's memory-2
 strategy, filled in its colour, with the number at its tip. On each bar sit two diamonds in the series' code, in ink
 so they read on the bar's colour: filled for its memory-1 strategy and hollow with a dot for its memory-3 strategy. A diamond past the bar's tip ranked better
@@ -34,11 +34,13 @@ r = pd.read_csv(sys.argv[1]); out = sys.argv[2]
 DPI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--dpi=")), 200))
 N = int(r.players.max())
 rank = r.set_index(["setting", "model", "memory"]).mean_rank
-# (setting, the group's name, the line under it, tournaments)
-SETTINGS = [("s63", "63 turns", "no noise", 20), ("s77", "77 turns", "no noise", 20), ("s151", "151 turns", "no noise", 20),
-            ("s156", "156 turns", "no noise", 20), ("s308", "308 turns", "no noise", 20), ("n1", "1% noise", "63 turns", 13),
-            ("n5", "5% noise", "63 turns", 7)]
-LENGTHS = 5                                  # the first five groups: no noise, one per game length
+# (setting, the group's name, the line under it, tournaments): the 63-turn games without and with noise, then the
+# longer games without noise (Amin's doc comment, 17 Dec 10:45 PM ET: 151 and 156 turns left out). Noise was only run
+# at 63 turns. A wider gap separates the two blocks.
+SETTINGS = [("s63", "63 turns", "no noise", 20), ("n1", "63 turns", "1% noise", 13), ("n5", "63 turns", "5% noise", 7),
+            ("s77", "77 turns", "no noise", 20), ("s308", "308 turns", "no noise", 20)]
+BLOCK = 3                                    # the first three groups are the 63-turn games
+LENGTH_KEYS = ["s63", "s77", "s151", "s156", "s308"]   # the known-strategy test uses all five lengths, as on the line charts
 for key, name, _, planned in SETTINGS:       # the subtitle gives these counts
     found = int(r[r.setting == key].tournaments.max())
     assert found == planned, f"subtitle no longer true: {found} tournaments at {name}, not {planned}"
@@ -55,7 +57,7 @@ BARS = []                                    # (model or known strategy, label, 
 for m in SHOWN:
     BARS.append((m, label_short(m), color_of(m), "model"))
     p = classic_of(m)
-    if p and p != TFT and very_similar([value(m, 2, k) for k in range(LENGTHS)], [value(p, 1, k) for k in range(LENGTHS)]):
+    if p and p != TFT and very_similar([float(rank[(k, m, 2)]) for k in LENGTH_KEYS], [float(rank[(k, p, 1)]) for k in LENGTH_KEYS]):
         BARS.append((p, p, color_of(m), "partner"))
 assert not any(kind == "partner" for *_, kind in BARS), "a known strategy is drawn now: name it in the note"
 # the title: memory-2 beats memory-1 everywhere for all shown models but one, and memory-3 is better than memory-2
@@ -106,7 +108,7 @@ fig.text(*at(0, 0.17), "rank", transform=inch, ha="center", va="center", fontsiz
 
 slot = TOP_GAP / 2
 for k, (_, name, under, _) in enumerate(SETTINGS):
-    if k == LENGTHS: slot += NOISE_GAP - GAP
+    if k == BLOCK: slot += NOISE_GAP - GAP
     start = slot
     for model, _, c, kind in BARS:
         th = (slot + 0.5) * step
