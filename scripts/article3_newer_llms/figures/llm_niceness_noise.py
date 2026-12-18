@@ -3,11 +3,14 @@
 Left panel: Axelrod niceness across memory-1, memory-2, and memory-3 (exact probability of never defecting first over
 63 mutual-cooperation rounds, computed directly from elicited move probabilities). Highlights how Llama 3.3 70B flips
 from nice at memory-1 to nasty at memory-2 and memory-3.
-Right panel: Overall tournament cooperation rate across 0%, 1%, and 5% noise against the 310-player field
-(GPT-6.3 Astra field), comparing headline LLMs against Tit for Tat, Grudger (GRIM), and Always Defect.
+Right panel: Overall tournament cooperation rate across 0%, 1%, and 5% noise against the field in field_dir
+(make_all.sh passes field_313_fable), comparing headline LLMs against Tit for Tat, Grudger (GRIM), and Always Defect.
 
 Usage:
-    python3 llm_niceness_noise.py data_dir field_310_astra_dir out.png [--dpi=200]
+    python3 llm_niceness_noise.py data_dir field_dir out.png [--dpi=200]
+
+Each footnote starts at its own panel's left edge, and the title and subtitle span the chart's full width (Amin's doc
+comment, 18 Dec 2026).
 """
 import sys
 from pathlib import Path
@@ -18,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import paths  # noqa: E402
 paths.add_to_path(paths.SCRIPTS_SHARED_FIGURES)
 from style import (setup, plt, INK, INK2, MUTED, LINE, GREY, COOP, DEFECT, TFT, header, bw,  # noqa: E402
-                   color_of, label_short, diamonds, tft_line, twin_line, end_labels)
+                   color_of, label_short, diamonds, tft_line, twin_line, end_labels, justify)
 
 DATA3 = Path(sys.argv[1])
 FIELD = Path(sys.argv[2])
@@ -122,11 +125,14 @@ LEFT_A, RIGHT_A = 0.215, 0.445
 LEFT_B, RIGHT_B = 0.515, 0.790
 BOTTOM = 0.145
 
+# The title and subtitle run the full width of the chart (Amin's doc comment, 18 Dec 2026): header() only reserves
+# their space here, and they are drawn at the end, once the chart's right edge (its end labels) is known.
+HEAD_X = 0.03
+TITLE = "Nice first moves do not guarantee cooperation under noise"
+SUB = (f"Left shows exact probability of never defecting first over 63 mutual rounds across memory depths; "
+       f"right tracks overall cooperation across all {N_OPP} opponents as tournament noise rises.")
 top = header(
-    fig, 0.03,
-    "Nice first moves do not guarantee cooperation under noise",
-    f"Left shows exact probability of never defecting first over 63 mutual rounds across memory depths;\n"
-    f"right tracks overall cooperation across all {N_OPP} opponents as tournament noise rises.",
+    fig, HEAD_X, " ", " \n \n",   # room for the larger title and the subtitle drawn at the end
     [("m1", INK2, "memory-1"),
      ("m2", INK2, "memory-2 (headline)"),
      ("tft", GREY, "Tit for Tat"),
@@ -194,7 +200,7 @@ for j, (cname, _, p1, p2, p3, col) in enumerate(CLASSICS):
     for col_x, p in enumerate((p1, p2, p3)):
         draw_pill(ax_a, col_x, y, p)
 
-fig.text(0.03, 0.025,
+fig.text(LEFT_A, 0.025,   # under its own panel (Amin's doc comment, 18 Dec 2026)
          "Left pills mark blue as strictly nice (100%),\n"
          "pale blue as 98%, and orange as nasty (0-3%).",
          fontsize=9.2, color=MUTED, linespacing=1.35)
@@ -260,6 +266,27 @@ fig.text(LEFT_B, 0.025,
          "Right solid lines use memory-2 (Gemini uses memory-1).\n"
          "Dashed green shows Llama 3.3 70B memory-1 (nice).",
          fontsize=9.2, color=MUTED, linespacing=1.35)
+
+# the header, now that the chart's width is known: the title is sized to span it (16.5 to 28 pt), and the subtitle is
+# wrapped and justified at the same width
+r = fig.canvas.get_renderer()
+span = fig.get_tightbbox(r).x1 - HEAD_X * W   # inches, from the header's left edge to the chart's right edge
+
+
+def wide(txt, pt, weight="normal"):
+    """Width in inches of txt as this figure draws it."""
+    t = fig.text(0, 0, txt, fontsize=pt, fontweight=weight)
+    w = t.get_window_extent(r).width / fig.dpi
+    t.remove()
+    return w
+
+
+title_pt = min(28.0, max(16.5, 16.5 * span / wide(TITLE, 16.5, "bold")))
+fig.text(HEAD_X, 1 - 0.62 / H, TITLE, fontsize=title_pt, fontweight="bold", color=INK, va="baseline")
+SUB_PT = 12.5
+for i, line in enumerate(justify(SUB, span, SUB_PT, fig.dpi)):   # wrapped at the full width, every line but the last
+    for word, x in line:                                          # spread to it, as in a justified paragraph
+        fig.text(HEAD_X + x / W, 1 - (0.80 + 0.235 * i) / H, word, fontsize=SUB_PT, color=MUTED, va="top")
 
 fig.savefig(out, dpi=DPI, bbox_inches="tight", pad_inches=0.15)
 plt.close(fig)
