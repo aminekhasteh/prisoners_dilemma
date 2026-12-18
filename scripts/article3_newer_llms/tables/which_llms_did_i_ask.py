@@ -10,6 +10,7 @@ before rounding, so a row can be a cent off the sum of TRACKER.md's rounded cell
 
 Datawrapper does not document the table keys under "visualize". The ones used here were confirmed on the first
 publish (16 Dec 2026): all were stored and show in the published table.
+Claude Fable 5.2's runs (17 Dec 2026) come from PR 50; its memory-3 run asked each question 25 times instead of 50.
 Usage: python3 which_llms_did_i_ask.py"""
 import csv, json, sys
 from pathlib import Path
@@ -29,6 +30,8 @@ MODELS = [
     ("GPT-6.1 Terra", "default reasoning effort", ["gpt-6.1-terra_clean", "gpt-6.1-terra_si", "gpt-6.1-terra_clean_m3"]),
     ("GPT-6 Luna", "default reasoning effort", ["gpt-6-luna_clean", "gpt-6-luna_si", "gpt-6-luna_clean_m3"]),
     ("GPT-6.3 Astra", "default reasoning effort", ["gpt-6.3-astra_clean", "gpt-6.3-astra_si", "gpt-6.3-astra_clean_m3"]),
+    # memory-3 at 25 answers per question, not 50 (its API balance; the note under the table says so)
+    ("Claude Fable 5.2", "high (its default)", ["claude-fable-5-2_clean", "claude-fable-5-2_si", "claude-fable-5-2_clean_m3"]),
     ("Claude Sonnet 5.5, thinking harder", "xhigh", ["claude-sonnet-5-5_si_effort-xhigh", "claude-sonnet-5-5_clean_effort-xhigh_m2",
                                                     "claude-sonnet-5-5_clean_effort-xhigh_m3"]),
     ("Llama 3.3 70B", "no effort setting, temperature 0", ["llama-3.3-70b", "llama-3.3-70b_si", "llama-3.3-70b_clean_m3"]),
@@ -64,7 +67,8 @@ spec = {
         },
         "annotate": {
             "notes": f"{calls:,} API calls for ${total:.2f} in total, across memory-1, memory-2 and memory-3. "
-                     "Cost is tokens used times each provider's list price. Llama's cost is approximate.",
+                     "Cost is tokens used times each provider's list price. Llama's cost is approximate. "
+                     "Claude Fable 5.2 answered each memory-3 question 25 times instead of 50.",
         },
         "visualize": {
             "sortTable": True,
