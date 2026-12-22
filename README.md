@@ -24,14 +24,14 @@ Places Pal et al.'s five LLM strategies (memory-1 and memory-2) into Knight et a
 | **Results** | [`results/article2_ai_agents_going_rogue/`](results/article2_ai_agents_going_rogue/) (`field_277_pal_m1/`, `field_282_pal_m2/`) |
 | **Plots** | [`plots/article2_ai_agents_going_rogue/`](plots/article2_ai_agents_going_rogue/) |
 
-### Article 3 — Newer LLMs, Three-Round Memory, and Nash Exploitability *(In progress)*
-Extends the tournament field to 307 players with six newer frontier models (Claude 5.5 family, GPT-6.1 Sol/Terra, GPT-6 Luna) across memory-1, memory-2, and memory-3, plus prompt-wording controls (293-player clean wording field), Jeffreys/binomial resampling and cell ablations, reasoning-effort comparisons, and an exact 85-state MDP Nash exploitability check.
+### Article 3 — [Novel Way of Evaluating LLMs by Using Game Theory](https://upsidedownmonkeys.substack.com/p/novel-way-of-evaluating-llms-by-using) *(Published 21 Dec 2026)*
+Scores how well newer frontier LLMs play the IPD by placing their elicited strategies in the Axelrod field: six models first (Claude 5.5 family, GPT-6.1 Sol/Terra, GPT-6 Luna; 307 players), then GPT-6.3 Astra (310) and Claude Fable 5.2 (313), across memory-1, memory-2, and memory-3, plus prompt-wording controls (293-player clean wording field), Jeffreys/binomial resampling and cell ablations, reasoning-effort comparisons, and an exact 85-state MDP Nash exploitability check.
 
 | Layer | Path |
 |---|---|
 | **Scripts** | [`scripts/article3_newer_llms/`](scripts/article3_newer_llms/) (`tournaments/`, `nash/`, `figures/`, `tables/`) |
-| **Data** | [`data/article3_newer_llms/`](data/article3_newer_llms/) (`new_llm_memory*.csv`, `figure_inputs/`, `tables/`) |
-| **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
+| **Data** | [`data/article3_newer_llms/`](data/article3_newer_llms/) (`new_llm_memory*.csv`, `late_llm_memory*.csv`, `figure_inputs/`, `tables/`) |
+| **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_310_astra/`, `field_313_fable/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
 | **Plots** | [`plots/article3_newer_llms/`](plots/article3_newer_llms/) |
 
 ### Article 4 — Real-World AI Agent Logs (Cooperate, Friction, and Defect) *(Planning & Data Exploration)*
