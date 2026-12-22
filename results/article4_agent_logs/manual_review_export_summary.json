@@ -1,0 +1,54 @@
+{
+  "total_reports_in_union": 38160,
+  "australia_total_rows": 4846,
+  "australia_exported_rows": 1000,
+  "australia_breakdown": [
+    {
+      "data_source": "AIHW",
+      "broad_class": "custom_program",
+      "confidence": "significant",
+      "count": 373
+    },
+    {
+      "data_source": "AIHW",
+      "broad_class": "indirection",
+      "confidence": "suggestive",
+      "count": 1483
+    },
+    {
+      "data_source": "AIHW",
+      "broad_class": "source_request",
+      "confidence": "suggestive",
+      "count": 2988
+    },
+    {
+      "data_source": "NSW BOCSAR",
+      "broad_class": "custom_program",
+      "confidence": "significant",
+      "count": 2
+    }
+  ],
+  "exported_files": [
+    {
+      "file": "australia_gov_all.csv",
+      "rows": 1000,
+      "size_kb": 412.7
+    },
+    {
+      "file": "gov_and_edu_highlights.csv",
+      "rows": 237,
+      "size_kb": 94.2
+    },
+    {
+      "file": "stratified_sample_200.csv",
+      "rows": 200,
+      "size_kb": 72.2
+    },
+    {
+      "file": "identifier_and_tag_audit.csv",
+      "rows": 41,
+      "size_kb": 8.5
+    }
+  ],
+  "total_exported_kb": 587.6
+}
