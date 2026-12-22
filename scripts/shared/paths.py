@@ -19,6 +19,7 @@ DATA_ART1_195 = DATA / "article1_how_nice_game_theory" / "v2_195"
 DATA_ART1_272 = DATA / "article1_how_nice_game_theory" / "knight_272"
 DATA_ART2 = DATA / "article2_ai_agents_going_rogue"
 DATA_ART3 = DATA / "article3_newer_llms"
+DATA_ART4 = DATA / "article4_agent_logs"
 DATA_ELICIT = DATA / "elicitation"
 
 # Committed analysis results by article
@@ -26,11 +27,13 @@ RES_ART1_195 = RESULTS / "article1_how_nice_game_theory" / "v2_195"
 RES_ART1_272 = RESULTS / "article1_how_nice_game_theory" / "knight_272"
 RES_ART2 = RESULTS / "article2_ai_agents_going_rogue"
 RES_ART3 = RESULTS / "article3_newer_llms"
+RES_ART4 = RESULTS / "article4_agent_logs"
 
 # Rendered figures by article
 PLOTS_ART1 = PLOTS / "article1_how_nice_game_theory"
 PLOTS_ART2 = PLOTS / "article2_ai_agents_going_rogue"
 PLOTS_ART3 = PLOTS / "article3_newer_llms"
+PLOTS_ART4 = PLOTS / "article4_agent_logs"
 
 # Shared script folders for cross-module imports
 SCRIPTS_SHARED = SCRIPTS / "shared"
@@ -38,6 +41,7 @@ SCRIPTS_SHARED_FIGURES = SCRIPTS_SHARED / "figures"
 SCRIPTS_ART1_272 = SCRIPTS / "article1_how_nice_game_theory" / "knight_272_rerun"
 SCRIPTS_ART2_TOURN = SCRIPTS / "article2_ai_agents_going_rogue" / "tournaments"
 SCRIPTS_ART3_TOURN = SCRIPTS / "article3_newer_llms" / "tournaments"
+SCRIPTS_ART4 = SCRIPTS / "article4_agent_logs"
 
 # Tournament groups and expected counts: (subdir under results/, total pair files across Std/Noise1/Noise5)
 TOURNAMENT_GROUPS = {
