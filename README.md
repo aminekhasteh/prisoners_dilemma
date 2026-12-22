@@ -34,6 +34,16 @@ Extends the tournament field to 307 players with six newer frontier models (Clau
 | **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
 | **Plots** | [`plots/article3_newer_llms/`](plots/article3_newer_llms/) |
 
+### Article 4 — Real-World AI Agent Logs (Cooperate, Friction, and Defect) *(Planning & Data Exploration)*
+Downloads and profiles Transluce's `urlquery.net` agent-activity metadata index (`38,160` reports, including `4,844` `AIHW` and `2` `NSW BOCSAR` Australian government entries) to establish episode-level `Cooperate / Friction / Defect` behavioral sequences and manual calibration packs.
+
+| Layer | Path |
+|---|---|
+| **Scripts** | [`scripts/article4_agent_logs/`](scripts/article4_agent_logs/) (`fetch_and_inspect.py`, `export_manual_samples.py`, `figures/`) |
+| **Data** | [`data/article4_agent_logs/`](data/article4_agent_logs/) (`coding_rubric.md`, `manual_review/` CSVs; raw archive gitignored in `data/external/transluce_agent_activity/`) |
+| **Results** | [`results/article4_agent_logs/`](results/article4_agent_logs/) (`dataset_profile.md`, `dataset_profile.json`, `manual_review_export_summary.json`) |
+| **Plots** | [`plots/article4_agent_logs/`](plots/article4_agent_logs/) *(planned Phase 4)* |
+
 ## Shared & Reference Directories
 
 | Path | Contents |
@@ -76,3 +86,4 @@ Replaying the 195-strategy Zenodo dataset (`data/external/10246247/`) or running
 4. Knight, V., Campbell, O., Harper, M., Gaffney, T. J., & Glynatsi, N. E. (2025). Reviving, reproducing, and revisiting Axelrod's second tournament ([arXiv:2510.15438](https://arxiv.org/abs/2510.15438), [Zenodo 17250038](https://zenodo.org/records/17250038)).
 5. Pal, S., Mallela, A., Hilbe, C., Pracher, L., Wei, C., Fu, F., Schnell, S., & Nowak, M. A. (2026). Strategies of cooperation and defection in five large language models ([arXiv:2601.09849](https://arxiv.org/abs/2601.09849)).
 6. The Axelrod project developers. [Axelrod-Python library](https://github.com/Axelrod-Python/Axelrod) and [strategy index](https://axelrod.readthedocs.io/en/latest/reference/strategy_index.html).
+7. Transluce AI (2026). *Early rogue AI agent activity and attempts to hack found on urlquery.net* ([transluce.org/agent-activity](https://transluce.org/agent-activity), dataset snapshot `urlquery-agent-activity-2026-09-23.zip`).

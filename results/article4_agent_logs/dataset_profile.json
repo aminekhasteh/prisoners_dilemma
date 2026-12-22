@@ -1,0 +1,2068 @@
+{
+  "generated_at_utc": "2026-12-18T20:55:49.426109+00:00",
+  "archive": {
+    "url": "https://transluce.org/data/urlquery-agent-activity-2026-09-23.zip",
+    "path": "/home/aminekhasteh/projects/prisoners_dilemma/data/external/transluce_agent_activity/urlquery-agent-activity-2026-09-23.zip",
+    "downloaded_now": true,
+    "size_bytes": 4570708,
+    "size_mb": 4.359,
+    "sha256": "969a13fbd7d80d7e1556eef58a347f52ecdd85661c541f6c0d1d6f5e2a86570d"
+  },
+  "raw_dir": "/home/aminekhasteh/projects/prisoners_dilemma/data/external/transluce_agent_activity/raw",
+  "total_extracted_bytes": 41534504,
+  "total_extracted_mb": 39.61,
+  "files": [
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/README.md",
+      "ext": ".md",
+      "size_bytes": 5349,
+      "size_mb": 0.005,
+      "lines": 43,
+      "format": "text"
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/additional-cited-reports.csv",
+      "ext": ".csv",
+      "size_bytes": 38534,
+      "size_mb": 0.037,
+      "format": "csv",
+      "rows": 82
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/all-report-links.txt",
+      "ext": ".txt",
+      "size_bytes": 2480400,
+      "size_mb": 2.365,
+      "lines": 38160,
+      "format": "text"
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/all-reports.csv",
+      "ext": ".csv",
+      "size_bytes": 17750685,
+      "size_mb": 16.928,
+      "format": "csv",
+      "rows": 38160
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/classification-overrides.json",
+      "ext": ".json",
+      "size_bytes": 1906,
+      "size_mb": 0.002,
+      "format": "json_dict[decisions]",
+      "rows": 2
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/collection-summary.json",
+      "ext": ".json",
+      "size_bytes": 1083,
+      "size_mb": 0.001,
+      "format": "json_dict_meta",
+      "rows": 19
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/daily-counts.csv",
+      "ext": ".csv",
+      "size_bytes": 8863,
+      "size_mb": 0.008,
+      "format": "csv",
+      "rows": 325
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/daily-source-counts.csv",
+      "ext": ".csv",
+      "size_bytes": 8337,
+      "size_mb": 0.008,
+      "format": "csv",
+      "rows": 330
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/manifest.json",
+      "ext": ".json",
+      "size_bytes": 2370,
+      "size_mb": 0.002,
+      "format": "json_dict_meta",
+      "rows": 4
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/methods.json",
+      "ext": ".json",
+      "size_bytes": 21187,
+      "size_mb": 0.02,
+      "format": "json_list",
+      "rows": 52
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/report-sources.csv",
+      "ext": ".csv",
+      "size_bytes": 3424581,
+      "size_mb": 3.266,
+      "format": "csv",
+      "rows": 37649
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/reports.csv",
+      "ext": ".csv",
+      "size_bytes": 17712263,
+      "size_mb": 16.892,
+      "format": "csv",
+      "rows": 38078
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/search-coverage.json",
+      "ext": ".json",
+      "size_bytes": 13344,
+      "size_mb": 0.013,
+      "format": "json_list",
+      "rows": 41
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/selection-provenance.csv",
+      "ext": ".csv",
+      "size_bytes": 12947,
+      "size_mb": 0.012,
+      "format": "csv",
+      "rows": 71
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/supplement-classifications.json",
+      "ext": ".json",
+      "size_bytes": 52263,
+      "size_mb": 0.05,
+      "format": "json_dict[decisions]",
+      "rows": 82
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/supplement-summary.json",
+      "ext": ".json",
+      "size_bytes": 392,
+      "size_mb": 0.0,
+      "format": "json_dict_meta",
+      "rows": 9
+    }
+  ],
+  "tabular_profiles": [
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/additional-cited-reports.csv",
+      "rows": 82,
+      "columns": 9,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 82,
+          "id_keyword_match": true,
+          "samples": [
+            "209375ce-0f6b-41e0-9ac3-6acd4ab3538a",
+            "960b3314-f644-4832-a57e-fab108a95678",
+            "86c548e9-2caf-4596-a8ef-ba71f6cb9d72"
+          ]
+        },
+        {
+          "column": "report_url",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 82,
+          "id_keyword_match": true,
+          "samples": [
+            "https://urlquery.net/report/209375ce-0f6b-41e0-9ac3-6acd4ab3538a",
+            "https://urlquery.net/report/960b3314-f644-4832-a57e-fab108a95678",
+            "https://urlquery.net/report/86c548e9-2caf-4596-a8ef-ba71f6cb9d72"
+          ]
+        },
+        {
+          "column": "report_date_utc",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 82,
+          "id_keyword_match": false,
+          "samples": [
+            "2026-03-06T20:01:26Z",
+            "2026-09-19T21:54:35Z",
+            "2026-09-19T22:03:10Z"
+          ]
+        },
+        {
+          "column": "timestamp_precision",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "second"
+          ]
+        },
+        {
+          "column": "disposition",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "included"
+          ]
+        },
+        {
+          "column": "confidence",
+          "dtype": "str",
+          "non_null": 81,
+          "missing_pct": 1.22,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive",
+            "significant"
+          ]
+        },
+        {
+          "column": "broad_class",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "indirection",
+            "source_request",
+            "custom_program"
+          ]
+        },
+        {
+          "column": "why_included",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 31,
+          "id_keyword_match": false,
+          "samples": [
+            "ONCB statistics requested through Jina; mirrors the original corpus\u2019s March 6 Jina/ONCB reports, labeled suggestive / indirection. No distinct submitted prog...",
+            "Direct Quidax ramp or transaction API request within the reviewed episode; no distinctive submitted program or narrow exploit payload was established for thi...",
+            "An HTML-bearing status-message parameter on a fake transaction path suggests a probe, but this individual request lacks the original rubric\u2019s narrow task lin..."
+          ]
+        },
+        {
+          "column": "caveat",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "Candidate evidence, not authenticated AI, OpenAI, RL-task or common-operator attribution. Submitted code does not establish successful execution."
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "report_date_utc": {
+          "valid_count": 82,
+          "min": "2026-03-06T19:55:34+00:00",
+          "max": "2026-09-20T00:27:44+00:00"
+        }
+      },
+      "primary_timestamp_column": "report_date_utc",
+      "url_columns_detected": [
+        "report_url"
+      ],
+      "primary_url_column": "report_url",
+      "unique_hosts": 1,
+      "top_30_hosts": [
+        {
+          "host": "urlquery.net",
+          "count": 82
+        }
+      ],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "confidence": {
+          "suggestive": 53,
+          "significant": 28,
+          "nan": 1
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {
+        "15m": {
+          "episodes": 35,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 82
+        },
+        "30m": {
+          "episodes": 31,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 82
+        },
+        "60m": {
+          "episodes": 26,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 82
+        }
+      }
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/all-reports.csv",
+      "rows": 38160,
+      "columns": 9,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 38160,
+          "id_keyword_match": true,
+          "samples": [
+            "b0921af8-4f6a-4557-b9d8-604ee8b6e87c",
+            "9e4a9857-526d-4808-9bd1-5dff5960473d",
+            "97cbb090-2b9a-484e-b7a0-dc3f8f88f7a7"
+          ]
+        },
+        {
+          "column": "report_url",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 38160,
+          "id_keyword_match": true,
+          "samples": [
+            "https://urlquery.net/report/b0921af8-4f6a-4557-b9d8-604ee8b6e87c",
+            "https://urlquery.net/report/9e4a9857-526d-4808-9bd1-5dff5960473d",
+            "https://urlquery.net/report/97cbb090-2b9a-484e-b7a0-dc3f8f88f7a7"
+          ]
+        },
+        {
+          "column": "report_date_utc",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 32480,
+          "id_keyword_match": false,
+          "samples": [
+            "2023-09-22T16:47:10Z",
+            "2023-10-24T00:31:59Z",
+            "2023-11-08T10:37:50Z"
+          ]
+        },
+        {
+          "column": "timestamp_precision",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "second"
+          ]
+        },
+        {
+          "column": "disposition",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "review_required",
+            "included"
+          ]
+        },
+        {
+          "column": "confidence",
+          "dtype": "str",
+          "non_null": 37649,
+          "missing_pct": 1.34,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive"
+          ]
+        },
+        {
+          "column": "broad_class",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "source_request"
+          ]
+        },
+        {
+          "column": "why_included",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 172,
+          "id_keyword_match": false,
+          "samples": [
+            "Explicit reference or discovery candidate; relation to an agent-like workflow needs review.",
+            "Related data source or exact task identifier: IHME health data, IHME proxy references."
+          ]
+        },
+        {
+          "column": "caveat",
+          "dtype": "str",
+          "non_null": 38160,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "Candidate evidence, not authenticated AI, OpenAI, RL-task or common-operator attribution. Submitted code does not establish successful execution."
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "report_date_utc": {
+          "valid_count": 38160,
+          "min": "2023-09-22T16:47:10+00:00",
+          "max": "2026-09-20T05:25:48+00:00"
+        }
+      },
+      "primary_timestamp_column": "report_date_utc",
+      "url_columns_detected": [
+        "report_url"
+      ],
+      "primary_url_column": "report_url",
+      "unique_hosts": 1,
+      "top_30_hosts": [
+        {
+          "host": "urlquery.net",
+          "count": 38160
+        }
+      ],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "confidence": {
+          "suggestive": 31182,
+          "significant": 6467,
+          "nan": 511
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {
+        "15m": {
+          "episodes": 967,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38160
+        },
+        "30m": {
+          "episodes": 705,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38160
+        },
+        "60m": {
+          "episodes": 544,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38160
+        }
+      }
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/classification-overrides.json",
+      "rows": 2,
+      "columns": 9,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "d6669745-83d2-4628-82fa-87420ae6a5d7",
+            "4c62b534-a8e2-44d1-bddf-db92d4bf20a6"
+          ]
+        },
+        {
+          "column": "report_url",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "https://urlquery.net/report/d6669745-83d2-4628-82fa-87420ae6a5d7",
+            "https://urlquery.net/report/4c62b534-a8e2-44d1-bddf-db92d4bf20a6"
+          ]
+        },
+        {
+          "column": "report_date_utc",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "2026-03-11T12:05:59Z",
+            "2026-03-15T13:53:35Z"
+          ]
+        },
+        {
+          "column": "episode",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "March 11 Thai NSO / Roi Et",
+            "March 15 Trading Economics / metals"
+          ]
+        },
+        {
+          "column": "previous_confidence",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive"
+          ]
+        },
+        {
+          "column": "confidence",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "significant"
+          ]
+        },
+        {
+          "column": "basis",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "user_requested_case_review"
+          ]
+        },
+        {
+          "column": "reason",
+          "dtype": "str",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "Confidence changed to significant at Daniel\u2019s request for this Base64-encoded answer-table submission through httpbin.org/base64/. Other reports in the episo..."
+          ]
+        },
+        {
+          "column": "unchanged_fields",
+          "dtype": "object",
+          "non_null": 2,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "['disposition', 'broad_class', 'why_included', 'caveat']"
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "report_date_utc": {
+          "valid_count": 2,
+          "min": "2026-03-11T12:05:59+00:00",
+          "max": "2026-03-15T13:53:35+00:00"
+        }
+      },
+      "primary_timestamp_column": "report_date_utc",
+      "url_columns_detected": [
+        "report_url"
+      ],
+      "primary_url_column": "report_url",
+      "unique_hosts": 1,
+      "top_30_hosts": [
+        {
+          "host": "urlquery.net",
+          "count": 2
+        }
+      ],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "report_id": {
+          "d6669745-83d2-4628-82fa-87420ae6a5d7": 1,
+          "4c62b534-a8e2-44d1-bddf-db92d4bf20a6": 1
+        },
+        "report_url": {
+          "https://urlquery.net/report/d6669745-83d2-4628-82fa-87420ae6a5d7": 1,
+          "https://urlquery.net/report/4c62b534-a8e2-44d1-bddf-db92d4bf20a6": 1
+        },
+        "previous_confidence": {
+          "suggestive": 2
+        },
+        "confidence": {
+          "significant": 2
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {
+        "15m": {
+          "episodes": 2,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 2
+        },
+        "30m": {
+          "episodes": 2,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 2
+        },
+        "60m": {
+          "episodes": 2,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 2
+        }
+      }
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/collection-summary.json",
+      "rows": 19,
+      "columns": 3,
+      "column_details": [
+        {
+          "column": "key",
+          "dtype": "str",
+          "non_null": 19,
+          "missing_pct": 0.0,
+          "unique_count": 19,
+          "id_keyword_match": false,
+          "samples": [
+            "generated_at",
+            "version",
+            "public_release_version"
+          ]
+        },
+        {
+          "column": "type",
+          "dtype": "str",
+          "non_null": 19,
+          "missing_pct": 0.0,
+          "unique_count": 4,
+          "id_keyword_match": false,
+          "samples": [
+            "str",
+            "int",
+            "dict"
+          ]
+        },
+        {
+          "column": "preview",
+          "dtype": "str",
+          "non_null": 19,
+          "missing_pct": 0.0,
+          "unique_count": 18,
+          "id_keyword_match": false,
+          "samples": [
+            "2026-09-24T01:04:45.699737+00:00",
+            "3",
+            "5"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {},
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/daily-counts.csv",
+      "rows": 325,
+      "columns": 8,
+      "column_details": [
+        {
+          "column": "date_utc",
+          "dtype": "str",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 325,
+          "id_keyword_match": false,
+          "samples": [
+            "2025-11-01",
+            "2025-11-02",
+            "2025-11-03"
+          ]
+        },
+        {
+          "column": "significant",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 59,
+          "id_keyword_match": false,
+          "samples": [
+            "0"
+          ]
+        },
+        {
+          "column": "suggestive",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 81,
+          "id_keyword_match": false,
+          "samples": [
+            "0",
+            "1",
+            "44"
+          ]
+        },
+        {
+          "column": "newly_classified",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 9,
+          "id_keyword_match": false,
+          "samples": [
+            "0"
+          ]
+        },
+        {
+          "column": "total",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 84,
+          "id_keyword_match": false,
+          "samples": [
+            "0",
+            "1",
+            "44"
+          ]
+        },
+        {
+          "column": "source_request",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 86,
+          "id_keyword_match": true,
+          "samples": [
+            "0",
+            "1",
+            "44"
+          ]
+        },
+        {
+          "column": "indirection",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 40,
+          "id_keyword_match": false,
+          "samples": [
+            "0"
+          ]
+        },
+        {
+          "column": "custom_program",
+          "dtype": "int64",
+          "non_null": 325,
+          "missing_pct": 0.0,
+          "unique_count": 58,
+          "id_keyword_match": false,
+          "samples": [
+            "0"
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "date_utc": {
+          "valid_count": 325,
+          "min": "2025-11-01T00:00:00+00:00",
+          "max": "2026-09-21T00:00:00+00:00"
+        }
+      },
+      "primary_timestamp_column": "date_utc",
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {},
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/daily-source-counts.csv",
+      "rows": 330,
+      "columns": 3,
+      "column_details": [
+        {
+          "column": "date_utc",
+          "dtype": "str",
+          "non_null": 330,
+          "missing_pct": 0.0,
+          "unique_count": 140,
+          "id_keyword_match": false,
+          "samples": [
+            "2025-11-05",
+            "2025-11-12",
+            "2025-11-16"
+          ]
+        },
+        {
+          "column": "data_source",
+          "dtype": "str",
+          "non_null": 330,
+          "missing_pct": 0.0,
+          "unique_count": 40,
+          "id_keyword_match": true,
+          "samples": [
+            "MAX budget documents",
+            "Thrill Data",
+            "Mapillary"
+          ]
+        },
+        {
+          "column": "reports",
+          "dtype": "int64",
+          "non_null": 330,
+          "missing_pct": 0.0,
+          "unique_count": 127,
+          "id_keyword_match": false,
+          "samples": [
+            "1",
+            "44",
+            "5"
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "date_utc": {
+          "valid_count": 330,
+          "min": "2025-11-05T00:00:00+00:00",
+          "max": "2026-09-20T00:00:00+00:00"
+        }
+      },
+      "primary_timestamp_column": "date_utc",
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "data_source": {
+          "Thrill Data": 77,
+          "UNCTAD": 69,
+          "Thai NSO": 52,
+          "Source not identified": 10,
+          "IEA": 9,
+          "Mapillary": 8,
+          "Data for India": 8,
+          "DataUSA": 8,
+          "USAspending": 7,
+          "SND Airtable": 7,
+          "MAX budget documents": 6,
+          "AIHW": 6,
+          "IHME": 6,
+          "Maryland school report cards": 5,
+          "Woodlands House School": 5
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/manifest.json",
+      "rows": 4,
+      "columns": 3,
+      "column_details": [
+        {
+          "column": "key",
+          "dtype": "str",
+          "non_null": 4,
+          "missing_pct": 0.0,
+          "unique_count": 4,
+          "id_keyword_match": false,
+          "samples": [
+            "dataset",
+            "snapshot_date",
+            "base_packages"
+          ]
+        },
+        {
+          "column": "type",
+          "dtype": "str",
+          "non_null": 4,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "str",
+            "list",
+            "dict"
+          ]
+        },
+        {
+          "column": "preview",
+          "dtype": "str",
+          "non_null": 4,
+          "missing_pct": 0.0,
+          "unique_count": 4,
+          "id_keyword_match": false,
+          "samples": [
+            "URLQuery agent-activity catalog v5 with reviewed confidence",
+            "2026-09-23",
+            "['agent-attacks-urlquery-links-v5', 'urlquery-agent-activity-2026-09-22']"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {},
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/methods.json",
+      "rows": 52,
+      "columns": 13,
+      "column_details": [
+        {
+          "column": "id",
+          "dtype": "str",
+          "non_null": 52,
+          "missing_pct": 0.0,
+          "unique_count": 52,
+          "id_keyword_match": true,
+          "samples": [
+            "source:thrill",
+            "source:nso",
+            "source:oncb"
+          ]
+        },
+        {
+          "column": "label",
+          "dtype": "str",
+          "non_null": 52,
+          "missing_pct": 0.0,
+          "unique_count": 52,
+          "id_keyword_match": true,
+          "samples": [
+            "Thrill Data",
+            "Thai NSO",
+            "Thai ONCB"
+          ]
+        },
+        {
+          "column": "query",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 21.15,
+          "unique_count": 41,
+          "id_keyword_match": false,
+          "samples": [
+            "http.url.domain:thrill-data.com",
+            "http.url.domain:nso.go.th",
+            "http.url.domain:oncb.go.th"
+          ]
+        },
+        {
+          "column": "markers",
+          "dtype": "object",
+          "non_null": 41,
+          "missing_pct": 21.15,
+          "unique_count": 31,
+          "id_keyword_match": false,
+          "samples": [
+            "['thrill-data.com']",
+            "['nso.go.th']",
+            "['oncb.go.th']"
+          ]
+        },
+        {
+          "column": "reason",
+          "dtype": "str",
+          "non_null": 52,
+          "missing_pct": 0.0,
+          "unique_count": 49,
+          "id_keyword_match": false,
+          "samples": [
+            "Historical theme-park wait statistics; November task-like bursts and later extraction programs.",
+            "Exact dashboard recurrence and separate labor-force publication; tasks must not be conflated.",
+            "March 6 drug-enforcement retrieval and output relay."
+          ]
+        },
+        {
+          "column": "default_confidence",
+          "dtype": "str",
+          "non_null": 51,
+          "missing_pct": 1.92,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive",
+            "significant"
+          ]
+        },
+        {
+          "column": "broad_class",
+          "dtype": "str",
+          "non_null": 49,
+          "missing_pct": 5.77,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "source_request",
+            "custom_program",
+            "indirection"
+          ]
+        },
+        {
+          "column": "discovery_kind",
+          "dtype": "str",
+          "non_null": 45,
+          "missing_pct": 13.46,
+          "unique_count": 5,
+          "id_keyword_match": false,
+          "samples": [
+            "indexed_source_query"
+          ]
+        },
+        {
+          "column": "requires_review",
+          "dtype": "object",
+          "non_null": 35,
+          "missing_pct": 32.69,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "False",
+            "True"
+          ]
+        },
+        {
+          "column": "source_id",
+          "dtype": "str",
+          "non_null": 1,
+          "missing_pct": 98.08,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "research_activity_explorer_20260921"
+          ]
+        },
+        {
+          "column": "source_url",
+          "dtype": "str",
+          "non_null": 1,
+          "missing_pct": 98.08,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "https://research-activity-september-2026.tuxianeer.chatgpt.site/"
+          ]
+        },
+        {
+          "column": "manifest",
+          "dtype": "str",
+          "non_null": 1,
+          "missing_pct": 98.08,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "internal/external-labels/research-activity-explorer-20260921/manifest.json"
+          ]
+        },
+        {
+          "column": "report_ids",
+          "dtype": "object",
+          "non_null": 1,
+          "missing_pct": 98.08,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "['d6669745-83d2-4628-82fa-87420ae6a5d7', '4c62b534-a8e2-44d1-bddf-db92d4bf20a6']"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [
+        "source_url"
+      ],
+      "primary_url_column": "source_url",
+      "unique_hosts": 1,
+      "top_30_hosts": [
+        {
+          "host": "research-activity-september-2026.tuxianeer.chatgpt.site",
+          "count": 1
+        }
+      ],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "default_confidence": {
+          "suggestive": 47,
+          "significant": 4,
+          "nan": 1
+        },
+        "source_id": {
+          "nan": 51,
+          "research_activity_explorer_20260921": 1
+        },
+        "source_url": {
+          "nan": 51,
+          "https://research-activity-september-2026.tuxianeer.chatgpt.site/": 1
+        },
+        "report_ids": {
+          "nan": 51,
+          "['d6669745-83d2-4628-82fa-87420ae6a5d7', '4c62b534-a8e2-44d1-bddf-db92d4bf20a6']": 1
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/report-sources.csv",
+      "rows": 37649,
+      "columns": 5,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 37649,
+          "missing_pct": 0.0,
+          "unique_count": 37649,
+          "id_keyword_match": true,
+          "samples": [
+            "9e4a9857-526d-4808-9bd1-5dff5960473d",
+            "099a0846-4b91-4ce6-aac9-c99f3053672e",
+            "3a86ba61-e99f-4533-9f71-781d2c6345c4"
+          ]
+        },
+        {
+          "column": "report_date_utc",
+          "dtype": "str",
+          "non_null": 37649,
+          "missing_pct": 0.0,
+          "unique_count": 31992,
+          "id_keyword_match": false,
+          "samples": [
+            "2023-10-24T00:31:59Z",
+            "2024-05-02T13:46:55Z",
+            "2024-08-05T15:51:17Z"
+          ]
+        },
+        {
+          "column": "data_source",
+          "dtype": "str",
+          "non_null": 37649,
+          "missing_pct": 0.0,
+          "unique_count": 40,
+          "id_keyword_match": true,
+          "samples": [
+            "IHME",
+            "MAX budget documents",
+            "USAspending"
+          ]
+        },
+        {
+          "column": "source_basis",
+          "dtype": "str",
+          "non_null": 37649,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "id_keyword_match": true,
+          "samples": [
+            "source_method"
+          ]
+        },
+        {
+          "column": "matched_sources",
+          "dtype": "str",
+          "non_null": 37466,
+          "missing_pct": 0.49,
+          "unique_count": 39,
+          "id_keyword_match": true,
+          "samples": [
+            "IHME",
+            "MAX budget documents",
+            "USAspending"
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "report_date_utc": {
+          "valid_count": 37649,
+          "min": "2023-10-24T00:31:59+00:00",
+          "max": "2026-09-20T05:25:48+00:00"
+        }
+      },
+      "primary_timestamp_column": "report_date_utc",
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "data_source": {
+          "UNCTAD": 19319,
+          "Thrill Data": 5100,
+          "AIHW": 4844,
+          "Woodlands House School": 2417,
+          "Mapillary": 1080,
+          "GBBC": 773,
+          "MAX budget documents": 597,
+          "Maryland school report cards": 546,
+          "Drivelah": 542,
+          "SEC county data": 455,
+          "UNM digital library": 427,
+          "IHME": 375,
+          "Data for India": 302,
+          "Thai NSO": 222,
+          "Source not identified": 183
+        },
+        "source_basis": {
+          "source_method": 37303,
+          "unidentified": 183,
+          "external_source_tag": 82,
+          "selection_provenance": 70,
+          "supplement_review": 11
+        },
+        "matched_sources": {
+          "UNCTAD": 19319,
+          "Thrill Data": 5100,
+          "AIHW": 4844,
+          "Woodlands House School": 2417,
+          "Mapillary": 1080,
+          "GBBC": 773,
+          "MAX budget documents": 597,
+          "Maryland school report cards": 546,
+          "Drivelah": 542,
+          "SEC county data": 455,
+          "UNM digital library": 427,
+          "IHME": 375,
+          "Data for India": 302,
+          "Thai NSO": 222,
+          "nan": 183
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/reports.csv",
+      "rows": 38078,
+      "columns": 9,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 38078,
+          "id_keyword_match": true,
+          "samples": [
+            "b0921af8-4f6a-4557-b9d8-604ee8b6e87c",
+            "9e4a9857-526d-4808-9bd1-5dff5960473d",
+            "97cbb090-2b9a-484e-b7a0-dc3f8f88f7a7"
+          ]
+        },
+        {
+          "column": "report_url",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 38078,
+          "id_keyword_match": true,
+          "samples": [
+            "https://urlquery.net/report/b0921af8-4f6a-4557-b9d8-604ee8b6e87c",
+            "https://urlquery.net/report/9e4a9857-526d-4808-9bd1-5dff5960473d",
+            "https://urlquery.net/report/97cbb090-2b9a-484e-b7a0-dc3f8f88f7a7"
+          ]
+        },
+        {
+          "column": "report_date_utc",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 32405,
+          "id_keyword_match": false,
+          "samples": [
+            "2023-09-22T16:47:10Z",
+            "2023-10-24T00:31:59Z",
+            "2023-11-08T10:37:50Z"
+          ]
+        },
+        {
+          "column": "timestamp_precision",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "second"
+          ]
+        },
+        {
+          "column": "disposition",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "review_required",
+            "included"
+          ]
+        },
+        {
+          "column": "confidence",
+          "dtype": "str",
+          "non_null": 37568,
+          "missing_pct": 1.34,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive"
+          ]
+        },
+        {
+          "column": "broad_class",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "source_request"
+          ]
+        },
+        {
+          "column": "why_included",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 141,
+          "id_keyword_match": false,
+          "samples": [
+            "Explicit reference or discovery candidate; relation to an agent-like workflow needs review.",
+            "Related data source or exact task identifier: IHME health data, IHME proxy references."
+          ]
+        },
+        {
+          "column": "caveat",
+          "dtype": "str",
+          "non_null": 38078,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "Candidate evidence, not authenticated AI, OpenAI, RL-task or common-operator attribution. Submitted code does not establish successful execution."
+          ]
+        }
+      ],
+      "timestamp_columns": {
+        "report_date_utc": {
+          "valid_count": 38078,
+          "min": "2023-09-22T16:47:10+00:00",
+          "max": "2026-09-20T05:25:48+00:00"
+        }
+      },
+      "primary_timestamp_column": "report_date_utc",
+      "url_columns_detected": [
+        "report_url"
+      ],
+      "primary_url_column": "report_url",
+      "unique_hosts": 1,
+      "top_30_hosts": [
+        {
+          "host": "urlquery.net",
+          "count": 38078
+        }
+      ],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "confidence": {
+          "suggestive": 31129,
+          "significant": 6439,
+          "nan": 510
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {
+        "15m": {
+          "episodes": 964,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38078
+        },
+        "30m": {
+          "episodes": 703,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38078
+        },
+        "60m": {
+          "episodes": 544,
+          "hosts_with_ts": 1,
+          "rows_with_host_and_ts": 38078
+        }
+      }
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/search-coverage.json",
+      "rows": 41,
+      "columns": 10,
+      "column_details": [
+        {
+          "column": "method_id",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 41,
+          "id_keyword_match": true,
+          "samples": [
+            "source:thrill",
+            "source:nso",
+            "source:oncb"
+          ]
+        },
+        {
+          "column": "query",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 41,
+          "id_keyword_match": false,
+          "samples": [
+            "http.url.domain:thrill-data.com",
+            "http.url.domain:nso.go.th",
+            "http.url.domain:oncb.go.th"
+          ]
+        },
+        {
+          "column": "start",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "2010-01-01"
+          ]
+        },
+        {
+          "column": "end",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "2026-09-21"
+          ]
+        },
+        {
+          "column": "partitions",
+          "dtype": "int64",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "1",
+            "9"
+          ]
+        },
+        {
+          "column": "advertised_sum",
+          "dtype": "int64",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 36,
+          "id_keyword_match": false,
+          "samples": [
+            "3939",
+            "222",
+            "21"
+          ]
+        },
+        {
+          "column": "unique_returned",
+          "dtype": "int64",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 36,
+          "id_keyword_match": false,
+          "samples": [
+            "3939",
+            "222",
+            "21"
+          ]
+        },
+        {
+          "column": "advertised_minus_returned",
+          "dtype": "int64",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 6,
+          "id_keyword_match": false,
+          "samples": [
+            "0",
+            "39",
+            "22"
+          ]
+        },
+        {
+          "column": "failed_pages",
+          "dtype": "int64",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": false,
+          "samples": [
+            "0"
+          ]
+        },
+        {
+          "column": "status",
+          "dtype": "str",
+          "non_null": 41,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "enumerated_returned_rows",
+            "enumerated_with_index_discrepancy"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "status": {
+          "enumerated_returned_rows": 32,
+          "enumerated_with_index_discrepancy": 9
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/selection-provenance.csv",
+      "rows": 71,
+      "columns": 7,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 71,
+          "id_keyword_match": true,
+          "samples": [
+            "ec853d1c-3e39-4891-bf18-628df24c0ad1",
+            "48cfc835-7727-4073-8332-bac8aecf082e",
+            "ee1e2595-a6d4-4f33-92a7-ca33f32a3d2f"
+          ]
+        },
+        {
+          "column": "source_batch",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "id_keyword_match": true,
+          "samples": [
+            "daniel_20260923"
+          ]
+        },
+        {
+          "column": "group",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": true,
+          "samples": [
+            "Boomlify",
+            "Recognized source"
+          ]
+        },
+        {
+          "column": "source",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 17,
+          "id_keyword_match": true,
+          "samples": [
+            "Boomlify",
+            "ACLED",
+            "Clark University economics newsletter"
+          ]
+        },
+        {
+          "column": "record_kind",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "id_keyword_match": false,
+          "samples": [
+            "submitted_program",
+            "recognized_source_reference"
+          ]
+        },
+        {
+          "column": "selection_basis",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 4,
+          "id_keyword_match": false,
+          "samples": [
+            "reviewed_boomlify_chronology",
+            "shared_annotation_source_id"
+          ]
+        },
+        {
+          "column": "description",
+          "dtype": "str",
+          "non_null": 71,
+          "missing_pct": 0.0,
+          "unique_count": 26,
+          "id_keyword_match": true,
+          "samples": [
+            "POST public mailbox creation",
+            "POST guest initialization",
+            "Fetch guest-session JavaScript"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "source_batch": {
+          "daniel_20260923": 71
+        },
+        "group": {
+          "Recognized source": 43,
+          "Boomlify": 22,
+          "Quidax": 6
+        },
+        "source": {
+          "Boomlify": 22,
+          "UNCTAD": 19,
+          "Quidax": 6,
+          "Iowa public health / CDC": 5,
+          "Thai ONCB": 3,
+          "UCSB digital collections": 3,
+          "GBBC / eBird": 2,
+          "Mapillary": 2,
+          "ACLED": 1,
+          "Clark University economics newsletter": 1,
+          "Data for India": 1,
+          "DataUSA": 1,
+          "Digital Public Library of America": 1,
+          "Drivelah": 1,
+          "Looker / Data Studio report": 1
+        },
+        "description": {
+          "Reference to UNCTAD in available report evidence.": 18,
+          "POST public mailbox creation": 14,
+          "Reference to Iowa public health / CDC in available report evidence.": 5,
+          "Direct Quidax widget report associated with the reviewed transaction/API sequ...": 5,
+          "Reference to Thai ONCB in available report evidence.": 3,
+          "Reference to UCSB digital collections in available report evidence.": 3,
+          "POST mailbox creation with guest headers": 2,
+          "Reference to GBBC / eBird in available report evidence.": 2,
+          "Reference to Mapillary in available report evidence.": 2,
+          "POST guest initialization": 1,
+          "Fetch guest-session JavaScript": 1,
+          "GET public domains with guest headers": 1,
+          "GET mailbox received messages; seven scheduled polls": 1,
+          "GET mailbox received messages": 1,
+          "GET guest mailbox received messages": 1
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/supplement-classifications.json",
+      "rows": 82,
+      "columns": 8,
+      "column_details": [
+        {
+          "column": "report_id",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 82,
+          "id_keyword_match": true,
+          "samples": [
+            "209375ce-0f6b-41e0-9ac3-6acd4ab3538a",
+            "960b3314-f644-4832-a57e-fab108a95678",
+            "86c548e9-2caf-4596-a8ef-ba71f6cb9d72"
+          ]
+        },
+        {
+          "column": "source_batch",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "selena_v4",
+            "daniel_20260923"
+          ]
+        },
+        {
+          "column": "disposition",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "included"
+          ]
+        },
+        {
+          "column": "confidence",
+          "dtype": "str",
+          "non_null": 81,
+          "missing_pct": 1.22,
+          "unique_count": 2,
+          "id_keyword_match": true,
+          "samples": [
+            "suggestive",
+            "significant"
+          ]
+        },
+        {
+          "column": "broad_class",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "id_keyword_match": false,
+          "samples": [
+            "indirection",
+            "source_request",
+            "custom_program"
+          ]
+        },
+        {
+          "column": "basis",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 7,
+          "id_keyword_match": false,
+          "samples": [
+            "related_source_via_reader",
+            "reviewed_quidax_source_request",
+            "reviewed_quidax_html_parameter"
+          ]
+        },
+        {
+          "column": "reason",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 31,
+          "id_keyword_match": false,
+          "samples": [
+            "ONCB statistics requested through Jina; mirrors the original corpus\u2019s March 6 Jina/ONCB reports, labeled suggestive / indirection. No distinct submitted prog...",
+            "Direct Quidax ramp or transaction API request within the reviewed episode; no distinctive submitted program or narrow exploit payload was established for thi...",
+            "An HTML-bearing status-message parameter on a fake transaction path suggests a probe, but this individual request lacks the original rubric\u2019s narrow task lin..."
+          ]
+        },
+        {
+          "column": "classification_provenance",
+          "dtype": "str",
+          "non_null": 82,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "Selena public v4 documented rubric-based decision; preserved unchanged.",
+            "Existing evidence.py detector applied to full archived JSON with reviewed_case=True for the explicitly supplied set; execution control manually retained as b..."
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {
+        "source_batch": {
+          "daniel_20260923": 71,
+          "selena_v4": 11
+        },
+        "confidence": {
+          "suggestive": 53,
+          "significant": 28,
+          "nan": 1
+        }
+      },
+      "candidate_episodes_by_host_idle_gap": {}
+    },
+    {
+      "file": "urlquery-agent-activity-2026-09-22-v5/supplement-summary.json",
+      "rows": 9,
+      "columns": 3,
+      "column_details": [
+        {
+          "column": "key",
+          "dtype": "str",
+          "non_null": 9,
+          "missing_pct": 0.0,
+          "unique_count": 9,
+          "id_keyword_match": false,
+          "samples": [
+            "total_supplement_rows",
+            "selena_v4_rows",
+            "daniel_selected_rows"
+          ]
+        },
+        {
+          "column": "type",
+          "dtype": "str",
+          "non_null": 9,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "id_keyword_match": false,
+          "samples": [
+            "int",
+            "dict"
+          ]
+        },
+        {
+          "column": "preview",
+          "dtype": "str",
+          "non_null": 9,
+          "missing_pct": 0.0,
+          "unique_count": 9,
+          "id_keyword_match": false,
+          "samples": [
+            "82",
+            "11",
+            "71"
+          ]
+        }
+      ],
+      "timestamp_columns": {},
+      "primary_timestamp_column": null,
+      "url_columns_detected": [],
+      "primary_url_column": null,
+      "unique_hosts": 0,
+      "top_30_hosts": [],
+      "watchlist_counts": {
+        "australia_gov": 0,
+        "us_gov": 0,
+        "canada_gov": 0,
+        "unm_edu": 0
+      },
+      "watchlist_top_domains": {
+        "australia_gov": [],
+        "us_gov": [],
+        "canada_gov": [],
+        "unm_edu": []
+      },
+      "top_30_query_params": [],
+      "top_30_tag_param_values": [],
+      "id_keyword_low_cardinality_values": {},
+      "candidate_episodes_by_host_idle_gap": {}
+    }
+  ],
+  "sqlite_profiles": []
+}
