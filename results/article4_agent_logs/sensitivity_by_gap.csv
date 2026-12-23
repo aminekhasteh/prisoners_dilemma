@@ -1,0 +1,9 @@
+scope,setting,n_events,n_episodes,n_multi_episodes,pct_start_C,pct_ever_escalated,pct_start_C_then_escalate,median_steps_to_first_esc,p_C_to_C,p_C_to_D1,p_C_to_D2,lock_in_rate_step_pct,deescalation_rate_step_pct,pct_escalated_end_in_D
+AIHW,15m_all_included,4844,59,52,67.8,64.41,47.5,5.0,0.8621,0.0999,0.038,77.73,22.27,39.47
+AIHW,30m_all_included,4844,24,22,66.67,79.17,68.75,6.0,0.861,0.1,0.039,77.61,22.39,36.84
+AIHW,60m_all_included,4844,12,10,75.0,66.67,55.56,6.0,0.8606,0.1004,0.039,77.56,22.44,25.0
+AIHW,30m_significant_episodes,373,14,14,64.29,100.0,,,,,,,,42.86
+ALL,15m_all_included,37649,1280,818,81.64,34.69,20.0,8.0,0.8813,0.0543,0.0645,71.96,28.04,63.06
+ALL,30m_all_included,37649,884,601,83.14,37.44,24.76,10.0,0.8812,0.0543,0.0645,71.81,28.19,57.7
+ALL,60m_all_included,37649,666,457,84.38,39.19,27.94,13.0,0.8811,0.0544,0.0645,71.71,28.29,55.56
+ALL,30m_significant_episodes,6467,227,203,61.67,100.0,,,,,,,,58.59
