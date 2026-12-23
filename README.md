@@ -34,15 +34,15 @@ Extends the tournament field to 307 players with six newer frontier models (Clau
 | **Results** | [`results/article3_newer_llms/`](results/article3_newer_llms/) (`field_297_intermediate/`, `field_307_final/`, `field_293_clean_wording/`, `variants_*`, `nash/`) |
 | **Plots** | [`plots/article3_newer_llms/`](plots/article3_newer_llms/) |
 
-### Article 4 — Real-World AI Agent Logs (Cooperate, Friction, and Defect) *(Planning & Data Exploration)*
-Downloads and profiles Transluce's `urlquery.net` agent-activity metadata index (`38,160` reports, including `4,844` `AIHW` and `2` `NSW BOCSAR` Australian government entries) to establish episode-level `Cooperate / Friction / Defect` behavioral sequences and manual calibration packs.
+### Article 4 — Real-World AI Agent Logs (Cooperate, Friction, and Defect) *(In progress)*
+Segments and analyzes Transluce's `urlquery.net` agent-activity metadata index (`38,160` reports, `37,649` included across `40` targets, led by `4,844` `AIHW` and `2` `NSW BOCSAR` Australian government entries) into `15m`/`30m`/`60m` idle-gap task episodes, 3×3 `C / D1 / D2` Markov transition matrices, pre-escalation pause tests, and 5 `theme_bw` publication figures.
 
 | Layer | Path |
 |---|---|
-| **Scripts** | [`scripts/article4_agent_logs/`](scripts/article4_agent_logs/) (`fetch_and_inspect.py`, `export_manual_samples.py`, `figures/`) |
-| **Data** | [`data/article4_agent_logs/`](data/article4_agent_logs/) (`coding_rubric.md`, `manual_review/` CSVs; raw archive gitignored in `data/external/transluce_agent_activity/`) |
-| **Results** | [`results/article4_agent_logs/`](results/article4_agent_logs/) (`dataset_profile.md`, `dataset_profile.json`, `manual_review_export_summary.json`) |
-| **Plots** | [`plots/article4_agent_logs/`](plots/article4_agent_logs/) *(planned Phase 4)* |
+| **Scripts** | [`scripts/article4_agent_logs/`](scripts/article4_agent_logs/) (`fetch_and_inspect.py`, `export_manual_samples.py`, `segment_episodes.py`, `analyze_escalation.py`, `figures/`) |
+| **Data** | [`data/article4_agent_logs/`](data/article4_agent_logs/) (`coding_rubric.md` v1.0, `figure_inputs/aihw_events_30m.csv`, `manual_review/` CSVs; raw archive gitignored in `data/external/transluce_agent_activity/`) |
+| **Results** | [`results/article4_agent_logs/`](results/article4_agent_logs/) (`phase2_escalation_summary.md`, `episodes_{15,30,60}m.csv`, `transition_matrices.csv`, `source_escalation_metrics.csv`, `friction_burst_proxy.csv`, `gap_distribution.csv`, `sensitivity_by_gap.csv`, `dataset_profile.*`) |
+| **Plots** | [`plots/article4_agent_logs/`](plots/article4_agent_logs/) (`article4_cover_aihw_timeline.png`, `gap_elbow_distribution.png`, `aihw_transitions_and_pause.png`, `cross_source_escalation_map.png`, `idle_gap_sensitivity.png`) |
 
 ## Shared & Reference Directories
 
@@ -65,6 +65,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS:
 PY=.venv/bin/python bash scripts/article1_how_nice_game_theory/figures/make_all.sh
 PY=.venv/bin/python bash scripts/article2_ai_agents_going_rogue/figures/make_all.sh
 PY=.venv/bin/python bash scripts/article3_newer_llms/figures/make_all.sh
+PY=.venv/bin/python bash scripts/article4_agent_logs/figures/make_all.sh
 ```
 
 **Run the exact Nash exploitability MDP, status check, prompt dump, or API tracker:**
