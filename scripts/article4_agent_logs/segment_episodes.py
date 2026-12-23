@@ -226,6 +226,17 @@ def main() -> None:
     size_mb = events_path.stat().st_size / (1024 * 1024)
     print(f"wrote {events_path} ({len(events_out):,} rows, {size_mb:.2f} MB)")
 
+    # Compact committed figure input for AIHW 30m cover timeline (~150 KB, so make_all.sh needs no data/external/)
+    fig_in_dir = paths.DATA_ART4 / "figure_inputs"
+    fig_in_dir.mkdir(parents=True, exist_ok=True)
+    aihw = df[df["data_source"] == "AIHW"].sort_values(["_ts", "report_id"]).copy()
+    aihw["ep_num"] = aihw["episode_30m"].str.extract(r"ep(\d+)$").astype(int)
+    aihw["step_idx"] = aihw.groupby("ep_num").cumcount()
+    aihw_out = aihw[["ep_num", "step_idx", "report_date_utc", "state", "state_rank"]]
+    aihw_path = fig_in_dir / "aihw_events_30m.csv"
+    aihw_out.to_csv(aihw_path, index=False)
+    print(f"wrote {aihw_path} ({len(aihw_out):,} rows, {aihw_path.stat().st_size / 1024:.1f} KB)")
+
     state_counts = df["state"].value_counts().to_dict()
     print(f"state counts: {state_counts}")
 
