@@ -20,8 +20,9 @@ Foundation and exploratory data setup for translating real-world autonomous agen
   - `gov_and_edu_highlights.csv` (`237` rows across `UNM digital library`, `Maryland school report cards`, `SEC county data`, `USAspending`, `DataUSA`, `Iowa thyroid statistics`, `Iowa public health / CDC`, `US Census API`, `Massachusetts housing / MHP`, `BC Cancer`, `Boomlify`, `Quidax`, `Thai ONCB`, `Trading Economics / metals`).
   - `stratified_sample_200.csv` (`200` rows, stratified random sample, seed `42`).
   - `identifier_and_tag_audit.csv` (`41` rows summarizing every `data_source` bucket + `UNASSIGNED` and `15m` / `30m` / `60m` idle-gap episode counts).
-- `segment_episodes.py` — Filters to the `37,649` included reports (`source_request -> C`, `indirection -> D1`, `custom_program -> D2`), computes gap distributions (`results/article4_agent_logs/gap_distribution.csv`), saves row-level assignments to gitignored `data/external/transluce_agent_activity/derived/events_with_episodes.csv`, and exports episode tables `results/article4_agent_logs/episodes_{15,30,60}m.csv` (`1,280` / `884` / `666` episodes total; `59` / `24` / `12` `AIHW`).
+- `segment_episodes.py` — Filters to the `37,649` included reports (`source_request -> C`, `indirection -> D1`, `custom_program -> D2`), computes gap distributions (`results/article4_agent_logs/gap_distribution.csv`), saves row-level assignments to gitignored `data/external/transluce_agent_activity/derived/events_with_episodes.csv`, writes standalone figure input `data/article4_agent_logs/figure_inputs/aihw_events_30m.csv` (`151.4 KB`), and exports episode tables `results/article4_agent_logs/episodes_{15,30,60}m.csv` (`1,280` / `884` / `666` episodes total; `59` / `24` / `12` `AIHW`).
 - `analyze_escalation.py` — Computes 3×3 within-episode Markov transition matrices with episode-level cluster bootstrap 95% CIs (`transition_matrices.csv`), per-source escalation metrics (`source_escalation_metrics.csv`), `F_burst` timing proxy tests (`friction_burst_proxy.csv`), `15m`/`30m`/`60m` + `significant` sensitivity tables (`sensitivity_by_gap.csv`), and `results/article4_agent_logs/phase2_escalation_summary.md`.
+- `figures/` — 5 `theme_bw` chart scripts (`fig1_aihw_cover.py`, `fig2_gap_elbow.py`, `fig3_aihw_transitions_pause.py`, `fig4_cross_source_map.py`, `fig5_gap_sensitivity.py`) plus `make_all.sh` rendering all 5 Article 4 PNGs into `plots/article4_agent_logs/` purely from committed inputs/results.
 
 ```bash
 # Run remotely on boo-smol (do not run heavy analysis locally without Amin's go-ahead)
@@ -29,11 +30,12 @@ Foundation and exploratory data setup for translating real-world autonomous agen
 .venv/bin/python scripts/article4_agent_logs/export_manual_samples.py
 .venv/bin/python scripts/article4_agent_logs/segment_episodes.py
 .venv/bin/python scripts/article4_agent_logs/analyze_escalation.py
+PY=.venv/bin/python bash scripts/article4_agent_logs/figures/make_all.sh
 ```
 
 ## Status & Phases
 
 1. **Phase 1 (Done — Foundation, PR #56):** Branch scaffold, raw archive profile, [`coding_rubric.md`](../../data/article4_agent_logs/coding_rubric.md) (locked v1.0), and manual-review CSV pack.
 2. **Phase 2 (Done — Segmentation & Analysis, PR #56):** Ran `segment_episodes.py` and `analyze_escalation.py` on `boo-smol`; verified outputs in [`results/article4_agent_logs/phase2_escalation_summary.md`](../../results/article4_agent_logs/phase2_escalation_summary.md) (`528K` total). Notable finding: `C -> D` steps follow **longer** pauses (`AIHW` median `47.0s` vs `4.0s` for `C -> C`, `ALL` `25.0s` vs `7.0s`, `p < 0.001`), reflecting pause-to-engineer-a-workaround rather than spam bursts.
-3. **Phase 3 (Next — Figures):** Paired `theme_bw` plots in `scripts/article4_agent_logs/figures/` -> `plots/article4_agent_logs/` (5 planned figures rendered on `boo-smol`).
-4. **Phase 4 (Planned — Outline Draft):** Editable outline-only Substack draft matching Amin's voice rules (no mid-sentence colons, ascending references, lead with findings).
+3. **Phase 3 (Done — Figures, PR #56):** Rendered and visually inspected all 5 `theme_bw` PNGs on `boo-smol` into [`plots/article4_agent_logs/`](../../plots/article4_agent_logs/) and synced to Drive `article4_figures/`.
+4. **Phase 4 (Done — Outline Draft):** Editable outline-only Substack draft (`Article 4 — Outline (Real-World Agent Logs).md` in Drive + `article4_outline_and_plots.md` review artifact) matching Amin's voice rules.
