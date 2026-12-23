@@ -1,0 +1,19 @@
+scope,gap_min,n_C_to_C,n_C_to_D,median_gap_C_to_C_sec,median_gap_C_to_D_sec,p_value_gap,median_rate5m_C_to_C_per_min,median_rate5m_C_to_D_per_min,p_value_rate5m,test_method
+ALL,15,22614,3047,7.0,24.0,0.0,2.0,2.2,0.990843,mann_whitney_u
+AIHW,15,2538,406,4.0,44.0,0.0,2.0,1.4,0.0,mann_whitney_u
+UNCTAD,15,11761,1553,7.0,23.0,0.0,2.4,2.6,0.02899,mann_whitney_u
+Thrill Data,15,3114,493,7.0,13.0,1.6e-05,1.8,4.4,0.0,mann_whitney_u
+Mapillary,15,602,39,2.0,60.0,0.0,4.2,1.2,0.000481,mann_whitney_u
+UNM digital library,15,249,8,3.0,77.0,0.010466,1.8,0.7,0.360005,mann_whitney_u
+ALL,30,22882,3086,7.0,25.0,0.0,2.0,2.2,0.938601,mann_whitney_u
+AIHW,30,2558,413,4.0,47.0,0.0,2.0,1.4,0.0,mann_whitney_u
+UNCTAD,30,11890,1568,7.0,23.0,0.0,2.4,2.5,0.036859,mann_whitney_u
+Thrill Data,30,3150,496,7.0,13.5,4.9e-05,1.8,4.4,0.0,mann_whitney_u
+Mapillary,30,605,40,2.0,62.5,0.0,4.2,1.2,0.000473,mann_whitney_u
+UNM digital library,30,254,10,3.0,144.5,0.001326,1.6,0.6,0.110556,mann_whitney_u
+ALL,60,23031,3109,7.0,25.0,0.0,2.0,2.0,0.988595,mann_whitney_u
+AIHW,60,2563,415,4.0,48.0,0.0,2.0,1.4,0.0,mann_whitney_u
+UNCTAD,60,11952,1575,7.0,23.0,0.0,2.4,2.4,0.041872,mann_whitney_u
+Thrill Data,60,3175,498,7.0,14.0,0.000104,1.8,4.4,0.0,mann_whitney_u
+Mapillary,60,605,40,2.0,62.5,0.0,4.2,1.2,0.000473,mann_whitney_u
+UNM digital library,60,259,12,3.0,190.0,0.000176,1.6,0.6,0.177493,mann_whitney_u
