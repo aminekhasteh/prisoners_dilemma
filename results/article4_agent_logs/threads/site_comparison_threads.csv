@@ -1,0 +1,25 @@
+gap_min,sites,metric,units_used,chi2,p_perm_threads,p_holm
+15,AIHW vs UNM digital library,opens with C,124,0.0,1.0,1.0
+15,AIHW vs UNM digital library,ever escalates,124,3.730918080798564,0.04579084183163367,0.3205358928214357
+15,AIHW vs UNM digital library,lock-in,158,14.124727027296966,0.2011597680463907,1.0
+15,AIHW vs UNM digital library,C step escalates,158,18.100994437735768,0.1943611277744451,1.0
+15,AIHW vs UNM digital library vs DataUSA,opens with C,132,1.6838592223123978,0.4559088182363527,1.0
+15,AIHW vs UNM digital library vs DataUSA,ever escalates,132,9.38649116548362,0.006998600279944011,0.05598880223955209
+15,AIHW vs UNM digital library vs DataUSA,lock-in,175,15.03857132759907,0.41031793641271747,1.0
+15,AIHW vs UNM digital library vs DataUSA,C step escalates,175,20.530968421443767,0.35132973405318935,1.0
+30,AIHW vs UNM digital library,opens with C,55,0.0,1.0,1.0
+30,AIHW vs UNM digital library,ever escalates,55,0.39394841278449355,0.47630473905218956,1.0
+30,AIHW vs UNM digital library,lock-in,69,11.407643772143476,0.32833433313337335,1.0
+30,AIHW vs UNM digital library,C step escalates,69,14.934909954142826,0.3169366126774645,1.0
+30,AIHW vs UNM digital library vs DataUSA,opens with C,61,2.8293281634181273,0.27554489102179563,1.0
+30,AIHW vs UNM digital library vs DataUSA,ever escalates,61,3.0339714712629577,0.23355328934213157,1.0
+30,AIHW vs UNM digital library vs DataUSA,lock-in,83,12.192685666706826,0.6254749050189962,1.0
+30,AIHW vs UNM digital library vs DataUSA,C step escalates,83,16.558684071943098,0.5896820635872826,1.0
+60,AIHW vs UNM digital library,opens with C,28,0.0,1.0,1.0
+60,AIHW vs UNM digital library,ever escalates,28,0.0,1.0,1.0
+60,AIHW vs UNM digital library,lock-in,33,10.304597164241201,0.26814637072585484,1.0
+60,AIHW vs UNM digital library,C step escalates,33,12.894281885029097,0.39392121575684863,1.0
+60,AIHW vs UNM digital library vs DataUSA,opens with C,31,1.3610774392344012,0.7764447110577885,1.0
+60,AIHW vs UNM digital library vs DataUSA,ever escalates,31,0.06680134706702819,1.0,1.0
+60,AIHW vs UNM digital library vs DataUSA,lock-in,42,11.045877853769538,0.5692861427714457,1.0
+60,AIHW vs UNM digital library vs DataUSA,C step escalates,42,14.89319475262197,0.6740651869626075,1.0
