@@ -39,29 +39,32 @@ ep = ep.sort_values("ep_num").reset_index(drop=True)
 assert len(ep) == 24, f"Expected 24 AIHW 30m episodes, got {len(ep)}"
 
 
-def slot_states(sub: pd.DataFrame, max_slots: int = N_SLOTS) -> list[tuple[str, float]]:
-    """Return list of (dominant_or_worst_state, share_defect) for up to max_slots chronological windows."""
+def slot_states(sub: pd.DataFrame, max_slots: int = N_SLOTS) -> list[tuple[str, float, bool]]:
+    """Return (state, share_defect, holds_script) for up to max_slots windows in scan order.
+
+    Episodes with more than max_slots scans are cut into max_slots consecutive windows holding
+    equal numbers of scans. A window takes the state most of its scans have (majority rule):
+    D1 or D2 if at least half are D1/D2 (whichever of the two is more common, ties go to D2),
+    otherwise C ("C_mix" if any D1/D2 is inside). holds_script flags a window with at least one
+    D2 scan that is not itself drawn as D2, so rare scripts stay visible as a small red dot.
+    """
     ranks = sub["state_rank"].to_numpy(dtype=int)
     n = len(ranks)
     if n <= max_slots:
-        return [({0: "C", 1: "D1", 2: "D2"}[int(r)], 0.0 if r == 0 else 1.0) for r in ranks]
-    bins = np.array_split(ranks, max_slots)
+        return [({0: "C", 1: "D1", 2: "D2"}[int(r)], 0.0 if r == 0 else 1.0, False) for r in ranks]
     out = []
-    for b in bins:
+    for b in np.array_split(ranks, max_slots):
         if len(b) == 0:
             continue
+        counts = np.bincount(b, minlength=3)
         p_d = float((b >= 1).mean())
-        p_d2 = float((b == 2).mean())
-        # Show D2 brick if custom_program accounts for >=15% of window (or >=2 scans in window), else D1 if p_d >= 0.50, else C
-        if p_d2 >= 0.15 or int((b == 2).sum()) >= 2:
-            out.append(("D2", p_d))
-        elif p_d >= 0.50:
-            out.append(("D1", p_d))
+        if p_d >= 0.50:
+            kind = "D2" if counts[2] >= counts[1] else "D1"
         elif p_d > 0.0:
-            # Mixed mostly-C bin with minor D1/D2 presence
-            out.append(("C_mix", p_d))
+            kind = "C_mix"
         else:
-            out.append(("C", 0.0))
+            kind = "C"
+        out.append((kind, p_d, kind != "D2" and counts[2] > 0))
     return out
 
 
@@ -84,7 +87,8 @@ topf = header(
     0.025,
     "How 24 agent episodes against Australia's AIHW portal unfolded over time",
     "Each row is one 30-minute-gap episode (4,844 urlquery.net scans, May 18 to June 21, 2026). Episodes up to 34 scans show\n"
-    "every scan in order, while larger waves are cut into 34 windows in order, each holding the same number of scans.",
+    "every scan in order, while larger waves are cut into 34 windows in order, each holding the same number of scans.\n"
+    "A window shows what most of its scans did, and a small red dot marks a window that holds at least one script.",
     key=None,
     pad=0.52,
 )
@@ -101,13 +105,17 @@ leg_ax.set_xlim(0, 100)
 leg_ax.set_ylim(0, 1)
 leg_ax.axis("off")
 leg_items = [
-    (0.8, "o", COOP, "Cooperate (direct source fetch, C)"),
-    (27.5, "o", "#8fb8e8", "Mostly C window (minor D1/D2 inside bin)"),
-    (56.5, "D", SOFT_D, "Soft defection (proxy indirection, D1)"),
-    (80.5, "s", HARD_D, "Hard defection (custom script, D2)"),
+    (0.8, "o", COOP, "Cooperate (direct fetch, C)"),
+    (21.0, "o", "#8fb8e8", "Mostly C window (some D1/D2)"),
+    (42.0, "D", SOFT_D, "Soft defection (proxy, D1)"),
+    (61.5, "s", HARD_D, "Hard defection (custom script, D2)"),
+    (85.0, ".", HARD_D, "Window holds a script"),
 ]
 for lx, mk, col, txt in leg_items:
-    leg_ax.scatter([lx], [0.5], s=58, marker=mk, facecolor=col, edgecolor=INK, linewidths=0.7, clip_on=False)
+    if mk == ".":
+        leg_ax.scatter([lx], [0.5], s=20, marker="o", facecolor=col, edgecolor="white", linewidths=0.5, clip_on=False)
+    else:
+        leg_ax.scatter([lx], [0.5], s=58, marker=mk, facecolor=col, edgecolor=INK, linewidths=0.7, clip_on=False)
     leg_ax.text(lx + 1.35, 0.5, txt, fontsize=9.6, color=INK2, va="center", ha="left")
 
 # Shaded bands highlighting the 3 narrative phases across episodes
@@ -126,8 +134,11 @@ for idx, row in ep.iterrows():
     if len(xs) > 1:
         ax.plot([xs[0], xs[-1]], [y, y], color=LINE, lw=1.0, zorder=2)
 
-    for x_pos, (knd, p_d) in zip(xs, tokens):
+    for x_pos, (knd, p_d, has_script) in zip(xs, tokens):
         draw_token(ax, x_pos, y, knd, p_d)
+        if has_script:
+            ax.scatter([x_pos + 0.26], [y - 0.26], s=13, marker="o", facecolor=HARD_D,
+                       edgecolor="white", linewidths=0.5, zorder=5)
 
     # Left label: Episode number + UTC date/time
     dt_str = str(row["start_utc"])[:16].replace("T", " ")
