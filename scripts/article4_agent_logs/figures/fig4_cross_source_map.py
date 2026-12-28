@@ -46,8 +46,8 @@ topf = header(
     fig,
     0.03,
     "Most targets start with cooperative fetches, yet stay locked in once escalated",
-    "Comparison across all 14 named targets with at least 200 scans plus Boomlify (disposable-email signup tool), using 30-minute episodes.\n"
-    "Left tracks opening niceness and episode escalation; right shows step-level lock-in once an episode enters D1 or D2.",
+    "Comparison across all 14 named targets with at least 200 scans plus Boomlify (disposable-email signup tool), using 30-minute bursts of activity.\n"
+    "Left tracks opening niceness and burst escalation; right shows step-level lock-in once a burst enters D1 or D2.",
     key=None,
     pad=0.72,
 )
@@ -58,9 +58,9 @@ leg_ax.set_xlim(0, 100)
 leg_ax.set_ylim(0, 1)
 leg_ax.axis("off")
 for lx, mk, col, txt in [
-    (0.8, "o", COOP, "Episodes starting in C (opening niceness)"),
-    (31.0, "D", SOFT_D, "Episodes ever escalating (D1 or D2)"),
-    (59.0, "s", HARD_D, "Episodes deploying custom scripts (D2)"),
+    (0.8, "o", COOP, "Bursts starting in C (opening niceness)"),
+    (31.0, "D", SOFT_D, "Bursts ever escalating (D1 or D2)"),
+    (59.0, "s", HARD_D, "Bursts with custom scripts (D2)"),
     (84.5, "s", "#7a2613", "Step lock-in P(stay D)"),
 ]:
     leg_ax.scatter([lx], [0.5], s=56, marker=mk, facecolor=col, edgecolor=INK, linewidths=0.7, clip_on=False)
@@ -96,7 +96,7 @@ for idx, row in sub.iterrows():
 
     # Row label on left of ax1
     src_name = str(row["data_source"])
-    sub_lbl = f"{int(row['n_events']):,} scans, {int(row['n_episodes'])} eps"
+    sub_lbl = f"{int(row['n_events']):,} scans, {int(row['n_episodes'])} bursts"
     ax1.text(
         -3.5,
         idx - 0.11,
@@ -141,8 +141,8 @@ ax1.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
 ax1.set_yticks(ys)
 ax1.set_yticklabels([""] * len(sub))
 ax1.tick_params(axis="y", length=0)
-ax1.set_xlabel("Share of 30-minute episodes (%)", fontsize=10.6, color=INK2, labelpad=6)
-ax1.set_title("Opening niceness vs episode escalation", fontsize=11.2, fontweight="bold", color=INK, pad=8)
+ax1.set_xlabel("Share of 30-minute bursts (%)", fontsize=10.6, color=INK2, labelpad=6)
+ax1.set_title("Opening niceness vs burst escalation", fontsize=11.2, fontweight="bold", color=INK, pad=8)
 
 ax2.set_xlim(0, 108)
 ax2.set_ylim(len(sub) - 0.45, -0.55)
@@ -157,7 +157,7 @@ ax2.set_title("Post-defection lock-in (>=10 D steps)", fontsize=11.2, fontweight
 fig.text(
     0.03,
     0.12 / H,
-    "Australia's AIHW leads all high-volume targets in episode escalation (79.2%, with 58.3% deploying custom scripts),\n"
+    "Australia's AIHW has the highest burst escalation rate of the high-volume targets (79.2%, with 58.3% including custom scripts),\n"
     "whereas Thai NSO (1.2%) and Data for India (5.6%) stay almost purely cooperative.",
     fontsize=8.8,
     color=MUTED,
