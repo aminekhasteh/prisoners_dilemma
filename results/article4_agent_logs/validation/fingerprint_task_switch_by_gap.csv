@@ -1,0 +1,22 @@
+gap_bin,pairs,share_task_changes,site
+0s,380,0.018421052631578946,AIHW
+1-5s,2088,0.02490421455938697,AIHW
+5-60s,1022,0.14677103718199608,AIHW
+1-5m,697,0.24390243902439024,AIHW
+5-15m,135,0.24444444444444444,AIHW
+15-30m,31,0.2903225806451613,AIHW
+>30m (episode break),20,0.4,AIHW
+0s,116,0.0,UNM digital library
+1-5s,143,0.0,UNM digital library
+5-60s,64,0.0,UNM digital library
+1-5m,32,0.0,UNM digital library
+5-15m,19,0.0,UNM digital library
+15-30m,10,0.0,UNM digital library
+>30m (episode break),13,0.0,UNM digital library
+0s,7,0.0,DataUSA
+1-5s,6,0.0,DataUSA
+5-60s,14,0.0,DataUSA
+1-5m,7,0.0,DataUSA
+5-15m,11,0.0,DataUSA
+15-30m,2,0.0,DataUSA
+>30m (episode break),6,0.16666666666666666,DataUSA
