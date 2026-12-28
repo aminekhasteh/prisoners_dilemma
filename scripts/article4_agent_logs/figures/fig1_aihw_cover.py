@@ -1,7 +1,7 @@
 """Figure 1 (Cover) — Chronological strip of all 24 AIHW 30-minute episodes (4,844 scans).
 
 Shows every AIHW episode from May 18 to June 21, 2026 as a normalized sequence of up to 36 chronological
-tokens (exact scans when n <= 36; equal chronological bins when n > 36), encoding Cooperate (C, blue circle),
+tokens (exact scans when n <= 34; 34 consecutive bins with equal scan counts when n > 34), encoding Cooperate (C, blue circle),
 Soft Defection / Indirection (D1, amber diamond), and Hard Defection / Custom Script (D2, vermilion brick).
 
 Usage:
@@ -84,7 +84,7 @@ topf = header(
     0.025,
     "How 24 agent episodes against Australia's AIHW portal unfolded over time",
     "Each row is one 30-minute-gap episode (4,844 urlquery.net scans, May 18 to June 21, 2026). Episodes up to 34 scans show\n"
-    "every scan in order, while larger waves divide their timeline into 34 equal chronological windows.",
+    "every scan in order, while larger waves are cut into 34 windows in order, each holding the same number of scans.",
     key=None,
     pad=0.52,
 )
@@ -180,7 +180,7 @@ ax.set_xticks([1, 5, 10, 15, 20, 25, 30, 34])
 ax.set_xticklabels(["1", "5", "10", "15", "20", "25", "30", "34"])
 ax.set_yticks([])
 ax.tick_params(axis="x", labelsize=9.8)
-ax.set_xlabel("Chronological scan step (1 to 34 scans, or 34 equal time windows for larger waves)", fontsize=10.8, color=INK2, labelpad=7)
+ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows with equal numbers of scans for larger waves)", fontsize=10.8, color=INK2, labelpad=7)
 
 fig.text(
     0.025,
