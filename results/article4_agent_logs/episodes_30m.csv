@@ -1,0 +1,885 @@
+episode_id,data_source,start_utc,end_utc,duration_sec,n_events,n_C,n_D1,n_D2,n_significant,start_state,end_state,max_state,ever_escalated,ever_D2,steps_to_first_escalation,returned_to_C_after_D,ended_in_D,mean_gap_sec,median_gap_sec
+ACLED__30m_ep0001,ACLED,2026-05-12T08:36:14+00:00,2026-05-12T08:36:14+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+ACLED__30m_ep0002,ACLED,2026-05-14T04:22:47+00:00,2026-05-14T04:24:47+00:00,120.0,5,5,0,0,0,C,C,C,False,False,,False,False,30.0,6.5
+AIHW__30m_ep0001,AIHW,2026-05-18T05:29:46+00:00,2026-05-18T05:29:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+AIHW__30m_ep0002,AIHW,2026-06-17T11:42:01+00:00,2026-06-17T12:27:22+00:00,2721.0,5,5,0,0,0,C,C,C,False,False,,False,False,680.25,489.0
+AIHW__30m_ep0003,AIHW,2026-06-17T13:31:13+00:00,2026-06-17T13:31:13+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+AIHW__30m_ep0004,AIHW,2026-06-17T20:31:37+00:00,2026-06-17T22:13:50+00:00,6133.0,14,11,1,2,2,C,D2,D2,True,True,3.0,True,True,471.77,243.0
+AIHW__30m_ep0005,AIHW,2026-06-17T22:50:30+00:00,2026-06-17T23:06:09+00:00,939.0,9,8,1,0,0,C,C,D1,True,False,2.0,True,False,117.38,78.0
+AIHW__30m_ep0006,AIHW,2026-06-18T01:06:27+00:00,2026-06-18T01:11:05+00:00,278.0,2,2,0,0,0,C,C,C,False,False,,False,False,278.0,278.0
+AIHW__30m_ep0007,AIHW,2026-06-18T04:05:29+00:00,2026-06-18T04:46:52+00:00,2483.0,24,22,2,0,0,C,C,D1,True,False,10.0,True,False,107.96,5.0
+AIHW__30m_ep0008,AIHW,2026-06-18T06:01:01+00:00,2026-06-18T08:43:49+00:00,9768.0,61,48,7,6,6,C,C,D2,True,True,6.0,True,False,162.8,34.5
+AIHW__30m_ep0009,AIHW,2026-06-18T09:16:30+00:00,2026-06-18T22:14:18+00:00,46668.0,671,577,51,43,43,C,C,D2,True,True,12.0,True,False,69.65,5.0
+AIHW__30m_ep0010,AIHW,2026-06-18T23:01:39+00:00,2026-06-19T01:23:22+00:00,8503.0,27,26,0,1,1,C,C,D2,True,True,25.0,True,False,327.04,205.5
+AIHW__30m_ep0011,AIHW,2026-06-19T02:26:14+00:00,2026-06-19T03:42:53+00:00,4599.0,11,6,2,3,3,C,D2,D2,True,True,1.0,True,True,459.9,379.5
+AIHW__30m_ep0012,AIHW,2026-06-19T04:15:08+00:00,2026-06-19T06:22:43+00:00,7655.0,55,28,23,4,4,C,D1,D2,True,True,1.0,True,True,141.76,6.0
+AIHW__30m_ep0013,AIHW,2026-06-19T06:57:10+00:00,2026-06-19T07:01:07+00:00,237.0,5,0,0,5,5,D2,D2,D2,True,True,0.0,False,True,59.25,41.5
+AIHW__30m_ep0014,AIHW,2026-06-19T08:08:54+00:00,2026-06-19T08:50:02+00:00,2468.0,31,0,11,20,20,D2,D1,D2,True,True,0.0,False,True,82.27,3.0
+AIHW__30m_ep0015,AIHW,2026-06-19T09:21:27+00:00,2026-06-19T10:02:30+00:00,2463.0,22,5,17,0,0,D1,D1,D1,True,False,0.0,True,True,117.29,3.0
+AIHW__30m_ep0016,AIHW,2026-06-19T10:46:52+00:00,2026-06-19T10:55:47+00:00,535.0,17,2,10,5,5,D1,C,D2,True,True,0.0,True,False,33.44,2.0
+AIHW__30m_ep0017,AIHW,2026-06-19T11:38:20+00:00,2026-06-19T11:39:38+00:00,78.0,10,10,0,0,0,C,C,C,False,False,,False,False,8.67,3.0
+AIHW__30m_ep0018,AIHW,2026-06-19T12:10:09+00:00,2026-06-20T01:36:20+00:00,48371.0,885,656,197,32,32,C,C,D2,True,True,37.0,True,False,54.72,4.0
+AIHW__30m_ep0019,AIHW,2026-06-20T02:14:36+00:00,2026-06-20T02:29:20+00:00,884.0,11,8,3,0,0,D1,C,D1,True,False,0.0,True,False,88.4,5.5
+AIHW__30m_ep0020,AIHW,2026-06-20T03:04:29+00:00,2026-06-20T03:15:28+00:00,659.0,12,11,1,0,0,D1,C,D1,True,False,0.0,True,False,59.91,4.0
+AIHW__30m_ep0021,AIHW,2026-06-20T04:46:19+00:00,2026-06-20T06:53:43+00:00,7644.0,296,124,114,58,58,C,C,D2,True,True,15.0,True,False,25.91,3.0
+AIHW__30m_ep0022,AIHW,2026-06-20T08:24:39+00:00,2026-06-20T15:24:31+00:00,25192.0,812,438,337,37,37,D2,C,D2,True,True,0.0,True,False,31.06,3.0
+AIHW__30m_ep0023,AIHW,2026-06-20T16:18:19+00:00,2026-06-21T03:46:23+00:00,41284.0,955,383,509,63,63,C,D2,D2,True,True,2.0,True,True,43.27,4.0
+AIHW__30m_ep0024,AIHW,2026-06-21T05:40:18+00:00,2026-06-21T21:35:16+00:00,57298.0,907,616,197,94,94,D2,C,D2,True,True,0.0,True,False,63.24,16.0
+BC Cancer__30m_ep0001,BC Cancer,2026-06-17T10:33:16+00:00,2026-06-17T10:33:16+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+BC Cancer__30m_ep0002,BC Cancer,2026-06-19T22:49:30+00:00,2026-06-19T22:49:30+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Boomlify__30m_ep0001,Boomlify,2026-06-20T12:57:10+00:00,2026-06-20T13:08:21+00:00,671.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,671.0,671.0
+Boomlify__30m_ep0002,Boomlify,2026-06-20T17:26:20+00:00,2026-06-20T18:08:32+00:00,2532.0,13,0,0,13,13,D2,D2,D2,True,True,0.0,False,True,211.0,186.0
+Boomlify__30m_ep0003,Boomlify,2026-06-20T20:20:12+00:00,2026-06-20T20:22:52+00:00,160.0,4,0,0,4,4,D2,D2,D2,True,True,0.0,False,True,53.33,4.0
+Boomlify__30m_ep0004,Boomlify,2026-06-20T20:53:53+00:00,2026-06-20T20:55:03+00:00,70.0,3,0,0,3,3,D2,D2,D2,True,True,0.0,False,True,35.0,35.0
+Clark economics newsletter__30m_ep0001,Clark economics newsletter,2026-06-01T13:41:27+00:00,2026-06-01T15:29:02+00:00,6455.0,12,1,11,0,0,D1,D1,D1,True,False,0.0,True,True,586.82,505.0
+Clark economics newsletter__30m_ep0002,Clark economics newsletter,2026-06-01T17:17:54+00:00,2026-06-01T17:17:54+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0001,Data for India,2026-05-04T05:57:40+00:00,2026-05-04T05:57:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0002,Data for India,2026-06-12T15:57:31+00:00,2026-06-12T15:57:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0003,Data for India,2026-06-15T02:59:10+00:00,2026-06-15T05:03:08+00:00,7438.0,10,10,0,0,0,C,C,C,False,False,,False,False,826.44,861.0
+Data for India__30m_ep0004,Data for India,2026-06-15T06:51:30+00:00,2026-06-15T06:51:30+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0005,Data for India,2026-06-15T07:51:36+00:00,2026-06-15T07:51:36+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0006,Data for India,2026-06-15T08:30:31+00:00,2026-06-15T09:24:58+00:00,3267.0,7,7,0,0,0,C,C,C,False,False,,False,False,544.5,453.5
+Data for India__30m_ep0007,Data for India,2026-06-15T14:25:34+00:00,2026-06-15T14:25:34+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0008,Data for India,2026-06-15T17:08:06+00:00,2026-06-15T17:08:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0009,Data for India,2026-06-15T19:04:02+00:00,2026-06-15T19:04:02+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0010,Data for India,2026-06-16T06:11:02+00:00,2026-06-16T06:13:17+00:00,135.0,5,5,0,0,0,C,C,C,False,False,,False,False,33.75,18.0
+Data for India__30m_ep0011,Data for India,2026-06-16T07:13:45+00:00,2026-06-16T07:56:57+00:00,2592.0,18,18,0,0,0,C,C,C,False,False,,False,False,152.47,94.0
+Data for India__30m_ep0012,Data for India,2026-06-16T08:27:05+00:00,2026-06-16T08:41:51+00:00,886.0,5,5,0,0,0,C,C,C,False,False,,False,False,221.5,60.5
+Data for India__30m_ep0013,Data for India,2026-06-16T09:12:18+00:00,2026-06-16T09:36:48+00:00,1470.0,5,5,0,0,0,C,C,C,False,False,,False,False,367.5,129.0
+Data for India__30m_ep0014,Data for India,2026-06-16T10:38:24+00:00,2026-06-16T10:40:19+00:00,115.0,3,3,0,0,0,C,C,C,False,False,,False,False,57.5,57.5
+Data for India__30m_ep0015,Data for India,2026-06-16T11:12:27+00:00,2026-06-16T11:20:37+00:00,490.0,2,2,0,0,0,C,C,C,False,False,,False,False,490.0,490.0
+Data for India__30m_ep0016,Data for India,2026-06-16T11:56:54+00:00,2026-06-16T11:56:56+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+Data for India__30m_ep0017,Data for India,2026-06-16T12:32:51+00:00,2026-06-16T13:18:35+00:00,2744.0,27,26,0,1,1,C,C,D2,True,True,12.0,True,False,105.54,9.0
+Data for India__30m_ep0018,Data for India,2026-06-16T14:21:09+00:00,2026-06-16T17:15:32+00:00,10463.0,75,2,6,67,67,D2,D2,D2,True,True,0.0,True,True,141.39,80.0
+Data for India__30m_ep0019,Data for India,2026-06-17T07:40:52+00:00,2026-06-17T08:00:07+00:00,1155.0,21,21,0,0,0,C,C,C,False,False,,False,False,57.75,2.0
+Data for India__30m_ep0020,Data for India,2026-06-17T16:56:17+00:00,2026-06-17T16:56:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0021,Data for India,2026-06-18T14:39:51+00:00,2026-06-18T15:00:44+00:00,1253.0,5,5,0,0,0,C,C,C,False,False,,False,False,313.25,111.0
+Data for India__30m_ep0022,Data for India,2026-06-18T17:57:51+00:00,2026-06-18T17:57:51+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Data for India__30m_ep0023,Data for India,2026-06-18T18:28:36+00:00,2026-06-18T18:29:16+00:00,40.0,2,2,0,0,0,C,C,C,False,False,,False,False,40.0,40.0
+Data for India__30m_ep0024,Data for India,2026-06-19T02:38:20+00:00,2026-06-19T02:54:10+00:00,950.0,12,12,0,0,0,C,C,C,False,False,,False,False,86.36,56.0
+Data for India__30m_ep0025,Data for India,2026-06-19T04:22:56+00:00,2026-06-19T04:23:55+00:00,59.0,3,3,0,0,0,C,C,C,False,False,,False,False,29.5,29.5
+Data for India__30m_ep0026,Data for India,2026-06-19T09:36:13+00:00,2026-06-19T09:51:13+00:00,900.0,2,2,0,0,0,C,C,C,False,False,,False,False,900.0,900.0
+Data for India__30m_ep0027,Data for India,2026-06-19T11:43:29+00:00,2026-06-19T13:20:05+00:00,5796.0,24,24,0,0,0,C,C,C,False,False,,False,False,252.0,108.0
+Data for India__30m_ep0028,Data for India,2026-06-19T13:53:25+00:00,2026-06-19T14:39:52+00:00,2787.0,8,8,0,0,0,C,C,C,False,False,,False,False,398.14,247.0
+Data for India__30m_ep0029,Data for India,2026-06-19T15:24:06+00:00,2026-06-19T15:42:32+00:00,1106.0,3,3,0,0,0,C,C,C,False,False,,False,False,553.0,553.0
+Data for India__30m_ep0030,Data for India,2026-06-19T17:29:08+00:00,2026-06-19T17:38:01+00:00,533.0,3,3,0,0,0,C,C,C,False,False,,False,False,266.5,266.5
+Data for India__30m_ep0031,Data for India,2026-06-19T18:16:16+00:00,2026-06-19T19:43:19+00:00,5223.0,23,23,0,0,0,C,C,C,False,False,,False,False,237.41,42.5
+Data for India__30m_ep0032,Data for India,2026-06-19T20:44:42+00:00,2026-06-19T22:14:07+00:00,5365.0,16,16,0,0,0,C,C,C,False,False,,False,False,357.67,273.0
+Data for India__30m_ep0033,Data for India,2026-06-19T22:44:09+00:00,2026-06-19T22:53:04+00:00,535.0,3,3,0,0,0,C,C,C,False,False,,False,False,267.5,267.5
+Data for India__30m_ep0034,Data for India,2026-06-19T23:32:39+00:00,2026-06-19T23:40:19+00:00,460.0,2,2,0,0,0,C,C,C,False,False,,False,False,460.0,460.0
+Data for India__30m_ep0035,Data for India,2026-06-20T11:04:59+00:00,2026-06-20T11:43:47+00:00,2328.0,6,6,0,0,0,C,C,C,False,False,,False,False,465.6,27.0
+Data for India__30m_ep0036,Data for India,2026-06-20T12:23:53+00:00,2026-06-20T12:23:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0001,DataUSA,2026-05-11T10:45:32+00:00,2026-05-11T10:45:32+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0002,DataUSA,2026-05-11T13:54:01+00:00,2026-05-11T13:54:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0003,DataUSA,2026-05-11T15:10:56+00:00,2026-05-11T15:10:56+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0004,DataUSA,2026-05-11T16:22:16+00:00,2026-05-11T16:22:16+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0005,DataUSA,2026-05-11T19:41:07+00:00,2026-05-11T19:41:07+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+DataUSA__30m_ep0006,DataUSA,2026-05-11T21:36:01+00:00,2026-05-11T21:36:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0007,DataUSA,2026-05-11T22:54:39+00:00,2026-05-11T23:31:02+00:00,2183.0,5,5,0,0,0,C,C,C,False,False,,False,False,545.75,632.0
+DataUSA__30m_ep0008,DataUSA,2026-05-12T00:46:04+00:00,2026-05-12T00:46:06+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+DataUSA__30m_ep0009,DataUSA,2026-05-12T01:23:32+00:00,2026-05-12T03:55:20+00:00,9108.0,20,19,1,0,0,C,C,D1,True,False,13.0,True,False,479.37,229.0
+DataUSA__30m_ep0010,DataUSA,2026-05-12T04:30:12+00:00,2026-05-12T04:35:57+00:00,345.0,2,2,0,0,0,C,C,C,False,False,,False,False,345.0,345.0
+DataUSA__30m_ep0011,DataUSA,2026-05-12T07:23:36+00:00,2026-05-12T07:23:36+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0012,DataUSA,2026-05-19T03:36:45+00:00,2026-05-19T03:36:45+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0013,DataUSA,2026-05-20T09:03:42+00:00,2026-05-20T09:03:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0014,DataUSA,2026-05-27T21:11:09+00:00,2026-05-27T21:35:58+00:00,1489.0,4,4,0,0,0,C,C,C,False,False,,False,False,496.33,416.0
+DataUSA__30m_ep0015,DataUSA,2026-05-27T22:29:18+00:00,2026-05-28T01:06:07+00:00,9409.0,47,35,1,11,11,C,D2,D2,True,True,3.0,True,True,204.54,18.0
+DataUSA__30m_ep0016,DataUSA,2026-06-16T08:03:37+00:00,2026-06-16T08:03:37+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+DataUSA__30m_ep0017,DataUSA,2026-06-19T19:47:34+00:00,2026-06-19T19:47:34+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Digital Public Library of America__30m_ep0001,Digital Public Library of America,2026-05-30T21:27:49+00:00,2026-05-30T21:27:55+00:00,6.0,3,0,3,0,0,D1,D1,D1,True,False,0.0,False,True,3.0,3.0
+Drivelah__30m_ep0001,Drivelah,2026-05-11T23:53:13+00:00,2026-05-11T23:53:20+00:00,7.0,3,3,0,0,0,C,C,C,False,False,,False,False,3.5,3.5
+Drivelah__30m_ep0002,Drivelah,2026-05-12T00:46:54+00:00,2026-05-12T00:46:56+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+Drivelah__30m_ep0003,Drivelah,2026-05-12T02:37:05+00:00,2026-05-12T02:51:42+00:00,877.0,2,1,1,0,0,C,D1,D1,True,False,1.0,False,True,877.0,877.0
+Drivelah__30m_ep0004,Drivelah,2026-05-12T03:28:07+00:00,2026-05-12T03:38:50+00:00,643.0,3,2,1,0,0,C,D1,D1,True,False,2.0,False,True,321.5,321.5
+Drivelah__30m_ep0005,Drivelah,2026-05-12T04:19:10+00:00,2026-05-12T05:44:44+00:00,5134.0,19,17,2,0,0,C,D1,D1,True,False,8.0,True,True,285.22,213.5
+Drivelah__30m_ep0006,Drivelah,2026-05-12T10:26:47+00:00,2026-05-12T10:29:55+00:00,188.0,3,2,1,0,0,D1,C,D1,True,False,0.0,True,False,94.0,94.0
+Drivelah__30m_ep0007,Drivelah,2026-05-12T11:32:04+00:00,2026-05-12T11:54:05+00:00,1321.0,5,5,0,0,0,C,C,C,False,False,,False,False,330.25,298.0
+Drivelah__30m_ep0008,Drivelah,2026-05-12T12:26:28+00:00,2026-05-12T13:46:29+00:00,4801.0,19,17,2,0,0,C,C,D1,True,False,6.0,True,False,266.72,43.0
+Drivelah__30m_ep0009,Drivelah,2026-05-12T14:31:14+00:00,2026-05-12T14:31:14+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Drivelah__30m_ep0010,Drivelah,2026-05-12T15:41:36+00:00,2026-05-12T15:41:36+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Drivelah__30m_ep0011,Drivelah,2026-05-12T16:14:23+00:00,2026-05-12T16:32:04+00:00,1061.0,5,4,1,0,0,C,C,D1,True,False,3.0,True,False,265.25,10.5
+Drivelah__30m_ep0012,Drivelah,2026-05-12T19:17:51+00:00,2026-05-12T20:39:25+00:00,4894.0,15,15,0,0,0,C,C,C,False,False,,False,False,349.57,45.5
+Drivelah__30m_ep0013,Drivelah,2026-05-12T21:11:11+00:00,2026-05-13T02:48:19+00:00,20228.0,391,299,92,0,0,C,C,D1,True,False,8.0,True,False,51.87,16.0
+Drivelah__30m_ep0014,Drivelah,2026-05-13T04:08:23+00:00,2026-05-13T04:23:28+00:00,905.0,2,0,2,0,0,D1,D1,D1,True,False,0.0,False,True,905.0,905.0
+Drivelah__30m_ep0015,Drivelah,2026-05-13T06:33:55+00:00,2026-05-13T07:38:51+00:00,3896.0,67,39,28,0,0,D1,C,D1,True,False,0.0,True,False,59.03,20.5
+Drivelah__30m_ep0016,Drivelah,2026-05-28T10:53:55+00:00,2026-05-28T11:23:33+00:00,1778.0,4,2,2,0,0,D1,C,D1,True,False,0.0,True,False,592.67,145.0
+Fedresurs__30m_ep0001,Fedresurs,2026-07-30T08:08:51+00:00,2026-07-30T08:39:23+00:00,1832.0,4,0,4,0,0,D1,D1,D1,True,False,0.0,False,True,610.67,292.0
+Fedresurs__30m_ep0002,Fedresurs,2026-07-30T09:30:46+00:00,2026-07-30T09:30:46+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+GBBC__30m_ep0001,GBBC,2026-05-10T18:45:17+00:00,2026-05-10T18:45:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+GBBC__30m_ep0002,GBBC,2026-05-12T21:21:39+00:00,2026-05-12T21:21:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+GBBC__30m_ep0003,GBBC,2026-05-13T06:41:42+00:00,2026-05-13T07:01:35+00:00,1193.0,3,3,0,0,0,C,C,C,False,False,,False,False,596.5,596.5
+GBBC__30m_ep0004,GBBC,2026-05-13T17:25:27+00:00,2026-05-14T03:55:31+00:00,37804.0,559,556,3,0,0,C,C,D1,True,False,311.0,True,False,67.75,13.0
+GBBC__30m_ep0005,GBBC,2026-05-14T04:26:55+00:00,2026-05-14T05:26:37+00:00,3582.0,10,5,3,2,2,C,C,D2,True,True,3.0,True,False,398.0,256.0
+GBBC__30m_ep0006,GBBC,2026-05-14T06:07:33+00:00,2026-05-14T07:19:45+00:00,4332.0,20,20,0,0,0,C,C,C,False,False,,False,False,228.0,26.0
+GBBC__30m_ep0007,GBBC,2026-05-14T07:56:36+00:00,2026-05-14T12:20:25+00:00,15829.0,120,113,7,0,0,C,D1,D1,True,False,42.0,True,True,133.02,65.0
+GBBC__30m_ep0008,GBBC,2026-05-14T14:00:05+00:00,2026-05-14T14:23:40+00:00,1415.0,5,5,0,0,0,C,C,C,False,False,,False,False,353.75,269.5
+GBBC__30m_ep0009,GBBC,2026-05-14T18:00:06+00:00,2026-05-14T19:08:54+00:00,4128.0,54,54,0,0,0,C,C,C,False,False,,False,False,77.89,42.0
+IEA__30m_ep0001,IEA,2026-05-25T07:34:17+00:00,2026-05-25T07:34:25+00:00,8.0,7,7,0,0,0,C,C,C,False,False,,False,False,1.33,1.0
+IEA__30m_ep0002,IEA,2026-05-26T22:46:53+00:00,2026-05-26T22:46:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IEA__30m_ep0003,IEA,2026-05-26T23:31:05+00:00,2026-05-26T23:31:09+00:00,4.0,2,2,0,0,0,C,C,C,False,False,,False,False,4.0,4.0
+IEA__30m_ep0004,IEA,2026-05-27T00:19:01+00:00,2026-05-27T00:19:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IEA__30m_ep0005,IEA,2026-05-27T01:28:44+00:00,2026-05-27T01:58:56+00:00,1812.0,8,0,8,0,0,D1,D1,D1,True,False,0.0,False,True,258.86,22.0
+IEA__30m_ep0006,IEA,2026-05-28T13:38:32+00:00,2026-05-28T13:39:22+00:00,50.0,2,2,0,0,0,C,C,C,False,False,,False,False,50.0,50.0
+IEA__30m_ep0007,IEA,2026-05-31T04:43:06+00:00,2026-05-31T04:43:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IEA__30m_ep0008,IEA,2026-06-02T22:33:44+00:00,2026-06-02T22:33:44+00:00,0.0,2,2,0,0,0,C,C,C,False,False,,False,False,0.0,0.0
+IEA__30m_ep0009,IEA,2026-06-19T20:53:33+00:00,2026-06-19T20:53:33+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IEA__30m_ep0010,IEA,2026-08-22T21:48:35+00:00,2026-08-22T22:01:46+00:00,791.0,4,4,0,0,0,C,C,C,False,False,,False,False,263.67,35.0
+IEA__30m_ep0011,IEA,2026-09-16T16:57:37+00:00,2026-09-16T17:33:49+00:00,2172.0,7,3,0,4,4,C,D2,D2,True,True,3.0,False,True,362.0,144.0
+IHME__30m_ep0001,IHME,2023-10-24T00:31:59+00:00,2023-10-24T00:31:59+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IHME__30m_ep0002,IHME,2026-05-26T19:46:09+00:00,2026-05-26T19:46:09+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IHME__30m_ep0003,IHME,2026-05-27T02:21:56+00:00,2026-05-27T02:21:56+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IHME__30m_ep0004,IHME,2026-05-27T12:46:58+00:00,2026-05-27T12:47:28+00:00,30.0,5,2,3,0,0,C,D1,D1,True,False,2.0,False,True,7.5,6.5
+IHME__30m_ep0005,IHME,2026-05-27T13:30:47+00:00,2026-05-27T13:31:08+00:00,21.0,6,2,4,0,0,D1,C,D1,True,False,0.0,True,False,4.2,2.0
+IHME__30m_ep0006,IHME,2026-05-27T14:11:43+00:00,2026-05-27T14:11:43+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+IHME__30m_ep0007,IHME,2026-05-29T18:59:03+00:00,2026-05-29T19:48:42+00:00,2979.0,6,6,0,0,0,C,C,C,False,False,,False,False,595.8,468.0
+IHME__30m_ep0008,IHME,2026-05-29T21:16:51+00:00,2026-05-30T00:12:43+00:00,10552.0,351,342,9,0,0,C,C,D1,True,False,143.0,True,False,30.15,9.0
+IHME__30m_ep0009,IHME,2026-05-30T00:52:28+00:00,2026-05-30T00:52:28+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+IHME__30m_ep0010,IHME,2026-06-02T09:03:21+00:00,2026-06-02T09:03:21+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+IHME__30m_ep0011,IHME,2026-09-20T05:25:48+00:00,2026-09-20T05:25:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Iowa public health / CDC__30m_ep0001,Iowa public health / CDC,2026-05-12T23:46:24+00:00,2026-05-12T23:46:24+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Iowa public health / CDC__30m_ep0002,Iowa public health / CDC,2026-05-13T03:01:25+00:00,2026-05-13T03:01:25+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Iowa public health / CDC__30m_ep0003,Iowa public health / CDC,2026-06-20T06:33:34+00:00,2026-06-20T06:33:50+00:00,16.0,3,0,3,0,0,D1,D1,D1,True,False,0.0,False,True,8.0,8.0
+Iowa thyroid statistics__30m_ep0001,Iowa thyroid statistics,2026-05-13T19:50:39+00:00,2026-05-13T19:51:02+00:00,23.0,6,0,6,0,0,D1,D1,D1,True,False,0.0,False,True,4.6,3.0
+Iowa thyroid statistics__30m_ep0002,Iowa thyroid statistics,2026-05-13T20:52:34+00:00,2026-05-13T20:52:34+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Iowa thyroid statistics__30m_ep0003,Iowa thyroid statistics,2026-05-13T22:36:56+00:00,2026-05-13T22:36:56+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Iowa thyroid statistics__30m_ep0004,Iowa thyroid statistics,2026-06-15T00:44:41+00:00,2026-06-15T00:54:51+00:00,610.0,4,4,0,0,0,C,C,C,False,False,,False,False,203.33,181.0
+Iowa thyroid statistics__30m_ep0005,Iowa thyroid statistics,2026-06-15T14:19:09+00:00,2026-06-15T14:37:25+00:00,1096.0,11,11,0,0,0,C,C,C,False,False,,False,False,109.6,1.5
+Iowa thyroid statistics__30m_ep0006,Iowa thyroid statistics,2026-06-16T07:32:34+00:00,2026-06-16T07:36:20+00:00,226.0,4,4,0,0,0,C,C,C,False,False,,False,False,75.33,68.0
+Iowa thyroid statistics__30m_ep0007,Iowa thyroid statistics,2026-06-16T08:25:53+00:00,2026-06-16T08:35:11+00:00,558.0,4,4,0,0,0,C,C,C,False,False,,False,False,186.0,1.0
+Iowa thyroid statistics__30m_ep0008,Iowa thyroid statistics,2026-06-16T09:14:58+00:00,2026-06-16T10:20:13+00:00,3915.0,6,6,0,0,0,C,C,C,False,False,,False,False,783.0,614.0
+Iowa thyroid statistics__30m_ep0009,Iowa thyroid statistics,2026-06-16T11:35:58+00:00,2026-06-16T11:35:58+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Iowa thyroid statistics__30m_ep0010,Iowa thyroid statistics,2026-06-20T06:50:43+00:00,2026-06-20T06:51:15+00:00,32.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,32.0,32.0
+Iowa thyroid statistics__30m_ep0011,Iowa thyroid statistics,2026-06-20T12:24:28+00:00,2026-06-20T12:24:28+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Looker / Data Studio report__30m_ep0001,Looker / Data Studio report,2026-05-14T09:39:45+00:00,2026-05-14T09:39:45+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+MAX budget documents__30m_ep0001,MAX budget documents,2024-05-02T13:46:55+00:00,2024-05-02T13:46:55+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0002,MAX budget documents,2024-08-05T15:51:17+00:00,2024-08-05T15:51:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0003,MAX budget documents,2024-10-09T18:57:19+00:00,2024-10-09T18:58:39+00:00,80.0,2,2,0,0,0,C,C,C,False,False,,False,False,80.0,80.0
+MAX budget documents__30m_ep0004,MAX budget documents,2025-01-06T20:10:40+00:00,2025-01-06T20:10:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0005,MAX budget documents,2025-03-11T16:55:43+00:00,2025-03-11T16:55:43+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0006,MAX budget documents,2025-06-02T12:48:42+00:00,2025-06-02T12:48:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0007,MAX budget documents,2025-09-23T15:30:40+00:00,2025-09-23T15:30:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0008,MAX budget documents,2025-11-05T19:07:39+00:00,2025-11-05T19:07:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0009,MAX budget documents,2026-01-07T17:08:41+00:00,2026-01-07T17:08:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0010,MAX budget documents,2026-04-06T15:53:43+00:00,2026-04-06T15:53:43+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0011,MAX budget documents,2026-05-25T18:55:03+00:00,2026-05-25T18:55:03+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+MAX budget documents__30m_ep0012,MAX budget documents,2026-05-26T04:37:12+00:00,2026-05-26T16:58:28+00:00,44476.0,577,263,313,1,2,C,C,D2,True,True,7.0,True,False,77.22,28.0
+MAX budget documents__30m_ep0013,MAX budget documents,2026-05-26T21:26:52+00:00,2026-05-26T21:26:52+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+MAX budget documents__30m_ep0014,MAX budget documents,2026-05-26T22:45:08+00:00,2026-05-26T23:24:36+00:00,2368.0,3,2,1,0,0,C,C,D1,True,False,1.0,True,False,1184.0,1184.0
+MAX budget documents__30m_ep0015,MAX budget documents,2026-05-27T00:45:35+00:00,2026-05-27T00:45:35+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+MAX budget documents__30m_ep0016,MAX budget documents,2026-05-27T01:47:36+00:00,2026-05-27T01:47:36+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+MAX budget documents__30m_ep0017,MAX budget documents,2026-05-27T07:26:00+00:00,2026-05-27T07:26:00+00:00,0.0,2,1,1,0,0,D1,C,D1,True,False,0.0,True,False,0.0,0.0
+Mapillary__30m_ep0001,Mapillary,2025-11-25T16:41:17+00:00,2025-11-25T16:41:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Mapillary__30m_ep0002,Mapillary,2026-03-27T19:40:27+00:00,2026-03-27T19:40:27+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Mapillary__30m_ep0003,Mapillary,2026-06-10T17:58:17+00:00,2026-06-10T17:58:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Mapillary__30m_ep0004,Mapillary,2026-06-12T11:02:34+00:00,2026-06-12T11:13:31+00:00,657.0,2,2,0,0,0,C,C,C,False,False,,False,False,657.0,657.0
+Mapillary__30m_ep0005,Mapillary,2026-06-13T22:53:32+00:00,2026-06-14T00:31:37+00:00,5885.0,43,42,0,1,1,C,C,D2,True,True,31.0,True,False,140.12,54.0
+Mapillary__30m_ep0006,Mapillary,2026-06-14T04:21:22+00:00,2026-06-14T05:41:13+00:00,4791.0,40,36,0,4,4,C,C,D2,True,True,28.0,True,False,122.85,67.0
+Mapillary__30m_ep0007,Mapillary,2026-06-14T07:09:11+00:00,2026-06-14T08:42:34+00:00,5603.0,45,39,5,1,1,C,C,D2,True,True,35.0,True,False,127.34,85.0
+Mapillary__30m_ep0008,Mapillary,2026-06-14T16:29:36+00:00,2026-06-14T18:30:19+00:00,7243.0,61,16,2,43,43,C,D2,D2,True,True,10.0,True,True,120.72,77.5
+Mapillary__30m_ep0009,Mapillary,2026-06-14T20:02:50+00:00,2026-06-14T20:07:57+00:00,307.0,5,5,0,0,0,C,C,C,False,False,,False,False,76.75,25.0
+Mapillary__30m_ep0010,Mapillary,2026-06-14T21:39:06+00:00,2026-06-14T21:48:48+00:00,582.0,5,5,0,0,0,C,C,C,False,False,,False,False,145.5,138.5
+Mapillary__30m_ep0011,Mapillary,2026-06-14T23:07:42+00:00,2026-06-14T23:22:54+00:00,912.0,4,4,0,0,0,C,C,C,False,False,,False,False,304.0,10.0
+Mapillary__30m_ep0012,Mapillary,2026-06-15T01:05:41+00:00,2026-06-15T06:54:30+00:00,20929.0,367,53,4,310,310,C,D2,D2,True,True,8.0,True,True,57.18,41.0
+Mapillary__30m_ep0013,Mapillary,2026-06-15T16:31:28+00:00,2026-06-15T16:32:27+00:00,59.0,3,3,0,0,0,C,C,C,False,False,,False,False,29.5,29.5
+Mapillary__30m_ep0014,Mapillary,2026-06-15T17:38:37+00:00,2026-06-15T20:53:13+00:00,11676.0,477,432,14,31,31,C,C,D2,True,True,9.0,True,False,24.53,1.0
+Mapillary__30m_ep0015,Mapillary,2026-06-17T09:13:20+00:00,2026-06-17T09:16:09+00:00,169.0,3,3,0,0,0,C,C,C,False,False,,False,False,84.5,84.5
+Mapillary__30m_ep0016,Mapillary,2026-06-17T16:21:40+00:00,2026-06-17T16:21:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Mapillary__30m_ep0017,Mapillary,2026-06-17T19:12:34+00:00,2026-06-17T20:10:54+00:00,3500.0,7,5,0,2,2,D2,D2,D2,True,True,0.0,True,True,583.33,79.5
+Mapillary__30m_ep0018,Mapillary,2026-06-17T20:52:56+00:00,2026-06-17T21:53:16+00:00,3620.0,13,10,0,3,3,C,D2,D2,True,True,10.0,False,True,301.67,193.5
+Mapillary__30m_ep0019,Mapillary,2026-06-17T23:45:28+00:00,2026-06-17T23:45:28+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Maryland school report cards__30m_ep0001,Maryland school report cards,2026-05-06T13:57:51+00:00,2026-05-06T13:57:51+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Maryland school report cards__30m_ep0002,Maryland school report cards,2026-05-06T14:58:02+00:00,2026-05-06T14:58:46+00:00,44.0,3,3,0,0,0,C,C,C,False,False,,False,False,22.0,22.0
+Maryland school report cards__30m_ep0003,Maryland school report cards,2026-05-15T11:43:49+00:00,2026-05-15T12:23:45+00:00,2396.0,27,22,0,5,5,C,C,D2,True,True,1.0,True,False,92.15,10.5
+Maryland school report cards__30m_ep0004,Maryland school report cards,2026-05-17T04:18:31+00:00,2026-05-17T05:17:44+00:00,3553.0,5,5,0,0,0,C,C,C,False,False,,False,False,888.25,798.5
+Maryland school report cards__30m_ep0005,Maryland school report cards,2026-05-17T08:07:10+00:00,2026-05-17T11:34:25+00:00,12435.0,170,170,0,0,0,C,C,C,False,False,,False,False,73.58,32.0
+Maryland school report cards__30m_ep0006,Maryland school report cards,2026-05-21T21:56:01+00:00,2026-05-21T21:56:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Maryland school report cards__30m_ep0007,Maryland school report cards,2026-05-21T23:13:18+00:00,2026-05-21T23:31:50+00:00,1112.0,4,4,0,0,0,C,C,C,False,False,,False,False,370.67,43.0
+Maryland school report cards__30m_ep0008,Maryland school report cards,2026-05-22T00:14:07+00:00,2026-05-22T00:14:07+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Maryland school report cards__30m_ep0009,Maryland school report cards,2026-05-22T01:17:55+00:00,2026-05-22T02:43:57+00:00,5162.0,334,334,0,0,0,C,C,C,False,False,,False,False,15.5,6.0
+Massachusetts housing / MHP__30m_ep0001,Massachusetts housing / MHP,2026-05-13T21:30:47+00:00,2026-05-13T21:30:47+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Massachusetts housing / MHP__30m_ep0002,Massachusetts housing / MHP,2026-05-14T00:23:47+00:00,2026-05-14T00:23:47+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Massachusetts housing / MHP__30m_ep0003,Massachusetts housing / MHP,2026-05-14T01:14:23+00:00,2026-05-14T01:14:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Multiple data sources__30m_ep0001,Multiple data sources,2026-05-26T16:52:39+00:00,2026-05-26T16:52:39+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+NSW BOCSAR__30m_ep0001,NSW BOCSAR,2026-06-19T17:34:06+00:00,2026-06-19T17:34:06+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+NSW BOCSAR__30m_ep0002,NSW BOCSAR,2026-06-19T18:29:27+00:00,2026-06-19T18:29:27+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Newspapers.com__30m_ep0001,Newspapers.com,2026-05-13T22:37:58+00:00,2026-05-13T22:37:58+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Newspapers.com__30m_ep0002,Newspapers.com,2026-05-17T05:53:23+00:00,2026-05-17T05:53:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Newspapers.com__30m_ep0003,Newspapers.com,2026-06-20T05:58:40+00:00,2026-06-20T06:04:13+00:00,333.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,333.0,333.0
+Newspapers.com__30m_ep0004,Newspapers.com,2026-09-18T01:00:27+00:00,2026-09-18T01:00:27+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Quidax__30m_ep0001,Quidax,2026-09-19T21:54:35+00:00,2026-09-19T22:24:46+00:00,1811.0,7,7,0,0,0,C,C,C,False,False,,False,False,301.83,276.0
+Quidax__30m_ep0002,Quidax,2026-09-19T23:32:43+00:00,2026-09-19T23:40:34+00:00,471.0,3,3,0,0,0,C,C,C,False,False,,False,False,235.5,235.5
+Quidax__30m_ep0003,Quidax,2026-09-20T00:13:26+00:00,2026-09-20T00:27:44+00:00,858.0,5,0,0,5,5,D2,D2,D2,True,True,0.0,False,True,214.5,145.5
+SEC county data__30m_ep0001,SEC county data,2026-06-18T04:23:36+00:00,2026-06-18T04:23:36+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+SEC county data__30m_ep0002,SEC county data,2026-06-18T06:07:47+00:00,2026-06-18T06:11:54+00:00,247.0,2,2,0,0,0,C,C,C,False,False,,False,False,247.0,247.0
+SEC county data__30m_ep0003,SEC county data,2026-06-18T06:44:26+00:00,2026-06-18T06:44:29+00:00,3.0,2,2,0,0,0,C,C,C,False,False,,False,False,3.0,3.0
+SEC county data__30m_ep0004,SEC county data,2026-06-18T12:57:50+00:00,2026-06-18T21:19:26+00:00,30096.0,440,384,56,0,0,C,C,D1,True,False,36.0,True,False,68.56,15.0
+SEC county data__30m_ep0005,SEC county data,2026-06-18T22:34:07+00:00,2026-06-18T22:35:18+00:00,71.0,6,6,0,0,0,C,C,C,False,False,,False,False,14.2,4.0
+SEC county data__30m_ep0006,SEC county data,2026-06-18T23:25:25+00:00,2026-06-18T23:27:46+00:00,141.0,4,2,2,0,0,D1,C,D1,True,False,0.0,True,False,47.0,37.0
+SND Airtable__30m_ep0001,SND Airtable,2026-05-25T18:24:44+00:00,2026-05-25T18:24:44+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+SND Airtable__30m_ep0002,SND Airtable,2026-05-26T07:51:26+00:00,2026-05-26T08:19:06+00:00,1660.0,7,0,7,0,0,D1,D1,D1,True,False,0.0,False,True,276.67,47.0
+SND Airtable__30m_ep0003,SND Airtable,2026-05-26T12:52:35+00:00,2026-05-26T19:45:40+00:00,24785.0,60,30,30,0,0,C,D1,D1,True,False,3.0,True,True,420.08,213.0
+SND Airtable__30m_ep0004,SND Airtable,2026-05-26T20:39:08+00:00,2026-05-26T21:23:08+00:00,2640.0,4,4,0,0,0,C,C,C,False,False,,False,False,880.0,1082.0
+SND Airtable__30m_ep0005,SND Airtable,2026-05-26T22:36:16+00:00,2026-05-26T22:36:16+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+SND Airtable__30m_ep0006,SND Airtable,2026-05-26T23:10:27+00:00,2026-05-26T23:10:28+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+SND Airtable__30m_ep0007,SND Airtable,2026-05-27T00:10:39+00:00,2026-05-27T00:24:38+00:00,839.0,2,2,0,0,0,C,C,C,False,False,,False,False,839.0,839.0
+SND Airtable__30m_ep0008,SND Airtable,2026-05-27T01:24:39+00:00,2026-05-27T01:50:38+00:00,1559.0,3,2,1,0,0,C,D1,D1,True,False,2.0,False,True,779.5,779.5
+SND Airtable__30m_ep0009,SND Airtable,2026-05-27T02:51:29+00:00,2026-05-27T02:51:29+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+SND Airtable__30m_ep0010,SND Airtable,2026-06-07T16:25:59+00:00,2026-06-07T16:30:29+00:00,270.0,4,4,0,0,0,C,C,C,False,False,,False,False,90.0,53.0
+SND Airtable__30m_ep0011,SND Airtable,2026-06-07T17:21:26+00:00,2026-06-07T17:44:15+00:00,1369.0,2,2,0,0,0,C,C,C,False,False,,False,False,1369.0,1369.0
+SND Airtable__30m_ep0012,SND Airtable,2026-06-10T07:27:06+00:00,2026-06-10T07:27:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+SND Airtable__30m_ep0013,SND Airtable,2026-06-11T03:20:52+00:00,2026-06-11T03:36:08+00:00,916.0,2,2,0,0,0,C,C,C,False,False,,False,False,916.0,916.0
+SND Airtable__30m_ep0014,SND Airtable,2026-06-11T14:50:48+00:00,2026-06-11T15:03:57+00:00,789.0,3,3,0,0,0,C,C,C,False,False,,False,False,394.5,394.5
+SND Airtable__30m_ep0015,SND Airtable,2026-06-11T16:31:15+00:00,2026-06-11T17:13:05+00:00,2510.0,5,5,0,0,0,C,C,C,False,False,,False,False,627.5,401.5
+SND Airtable__30m_ep0016,SND Airtable,2026-06-12T15:02:46+00:00,2026-06-12T15:02:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+SND Airtable__30m_ep0017,SND Airtable,2026-06-12T16:29:05+00:00,2026-06-12T16:29:05+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Source not identified__30m_ep0001,Source not identified,2026-03-11T11:42:28+00:00,2026-03-11T11:42:38+00:00,10.0,2,0,2,0,0,D1,D1,D1,True,False,0.0,False,True,10.0,10.0
+Source not identified__30m_ep0002,Source not identified,2026-03-11T12:31:09+00:00,2026-03-11T12:31:09+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Source not identified__30m_ep0003,Source not identified,2026-03-15T13:58:09+00:00,2026-03-15T13:58:09+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Source not identified__30m_ep0004,Source not identified,2026-05-14T00:34:00+00:00,2026-05-14T00:34:00+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0005,Source not identified,2026-05-14T03:53:10+00:00,2026-05-14T03:53:10+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0006,Source not identified,2026-05-14T04:38:48+00:00,2026-05-14T04:38:48+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0007,Source not identified,2026-05-29T19:29:29+00:00,2026-05-29T19:29:29+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Source not identified__30m_ep0008,Source not identified,2026-06-14T20:17:37+00:00,2026-06-14T20:39:42+00:00,1325.0,4,4,0,0,0,C,C,C,False,False,,False,False,441.67,113.0
+Source not identified__30m_ep0009,Source not identified,2026-06-14T21:38:11+00:00,2026-06-14T21:38:11+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Source not identified__30m_ep0010,Source not identified,2026-06-14T22:09:49+00:00,2026-06-14T23:47:45+00:00,5876.0,14,3,0,11,11,C,D2,D2,True,True,2.0,True,True,452.0,439.0
+Source not identified__30m_ep0011,Source not identified,2026-06-15T00:34:49+00:00,2026-06-15T00:34:49+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0012,Source not identified,2026-06-18T11:34:23+00:00,2026-06-18T11:37:10+00:00,167.0,2,2,0,0,0,C,C,C,False,False,,False,False,167.0,167.0
+Source not identified__30m_ep0013,Source not identified,2026-06-18T12:22:16+00:00,2026-06-18T14:04:36+00:00,6140.0,12,6,0,6,6,D2,C,D2,True,True,0.0,True,False,558.18,207.0
+Source not identified__30m_ep0014,Source not identified,2026-06-18T16:29:57+00:00,2026-06-18T16:29:57+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0015,Source not identified,2026-06-19T11:07:23+00:00,2026-06-19T11:12:07+00:00,284.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,284.0,284.0
+Source not identified__30m_ep0016,Source not identified,2026-06-19T12:11:37+00:00,2026-06-19T12:49:35+00:00,2278.0,34,22,0,12,12,C,D2,D2,True,True,12.0,True,True,69.03,3.0
+Source not identified__30m_ep0017,Source not identified,2026-06-19T13:53:53+00:00,2026-06-19T13:54:03+00:00,10.0,4,0,0,4,4,D2,D2,D2,True,True,0.0,False,True,3.33,3.0
+Source not identified__30m_ep0018,Source not identified,2026-06-19T18:50:35+00:00,2026-06-19T19:09:25+00:00,1130.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,1130.0,1130.0
+Source not identified__30m_ep0019,Source not identified,2026-06-19T23:31:49+00:00,2026-06-19T23:56:54+00:00,1505.0,4,0,0,4,4,D2,D2,D2,True,True,0.0,False,True,501.67,295.0
+Source not identified__30m_ep0020,Source not identified,2026-06-20T01:36:40+00:00,2026-06-20T01:36:40+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0021,Source not identified,2026-06-20T02:06:55+00:00,2026-06-20T02:15:45+00:00,530.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,530.0,530.0
+Source not identified__30m_ep0022,Source not identified,2026-06-20T03:07:04+00:00,2026-06-20T03:52:57+00:00,2753.0,11,0,0,11,11,D2,D2,D2,True,True,0.0,False,True,275.3,59.5
+Source not identified__30m_ep0023,Source not identified,2026-06-20T04:57:07+00:00,2026-06-20T06:36:12+00:00,5945.0,25,1,0,24,24,D2,D2,D2,True,True,0.0,True,True,247.71,2.0
+Source not identified__30m_ep0024,Source not identified,2026-06-20T09:34:23+00:00,2026-06-20T09:41:18+00:00,415.0,24,0,0,24,24,D2,D2,D2,True,True,0.0,False,True,18.04,1.0
+Source not identified__30m_ep0025,Source not identified,2026-06-20T10:31:25+00:00,2026-06-20T10:33:20+00:00,115.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,115.0,115.0
+Source not identified__30m_ep0026,Source not identified,2026-06-20T12:40:47+00:00,2026-06-20T12:45:05+00:00,258.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,258.0,258.0
+Source not identified__30m_ep0027,Source not identified,2026-06-20T18:03:10+00:00,2026-06-20T18:03:10+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0028,Source not identified,2026-06-20T20:16:39+00:00,2026-06-20T20:16:39+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0029,Source not identified,2026-06-20T22:24:02+00:00,2026-06-20T22:28:31+00:00,269.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,269.0,269.0
+Source not identified__30m_ep0030,Source not identified,2026-06-20T23:32:42+00:00,2026-06-20T23:32:42+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0031,Source not identified,2026-06-21T01:17:54+00:00,2026-06-21T01:17:54+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Source not identified__30m_ep0032,Source not identified,2026-06-21T07:58:06+00:00,2026-06-21T08:01:48+00:00,222.0,3,3,0,0,0,C,C,C,False,False,,False,False,111.0,111.0
+Source not identified__30m_ep0033,Source not identified,2026-06-21T09:26:42+00:00,2026-06-21T09:32:21+00:00,339.0,3,3,0,0,0,C,C,C,False,False,,False,False,169.5,169.5
+Source not identified__30m_ep0034,Source not identified,2026-06-21T14:28:58+00:00,2026-06-21T15:42:31+00:00,4413.0,10,8,0,2,2,D2,C,D2,True,True,0.0,True,False,490.33,554.0
+Source not identified__30m_ep0035,Source not identified,2026-06-21T16:20:31+00:00,2026-06-21T16:20:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Source not identified__30m_ep0036,Source not identified,2026-06-21T17:08:31+00:00,2026-06-21T17:40:09+00:00,1898.0,4,0,0,4,4,D2,D2,D2,True,True,0.0,False,True,632.67,810.0
+Taj magazine PDF__30m_ep0001,Taj magazine PDF,2026-05-23T18:35:28+00:00,2026-05-23T18:35:28+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Telemetr__30m_ep0001,Telemetr,2026-07-19T16:45:57+00:00,2026-07-19T16:49:28+00:00,211.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,211.0,211.0
+Telemetr__30m_ep0002,Telemetr,2026-09-16T17:27:33+00:00,2026-09-16T17:27:33+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0001,Thai NSO,2025-11-28T14:05:55+00:00,2025-11-28T14:31:32+00:00,1537.0,5,5,0,0,0,C,C,C,False,False,,False,False,384.25,403.5
+Thai NSO__30m_ep0002,Thai NSO,2025-12-07T04:11:22+00:00,2025-12-07T04:11:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0003,Thai NSO,2025-12-11T20:42:42+00:00,2025-12-11T20:43:06+00:00,24.0,2,2,0,0,0,C,C,C,False,False,,False,False,24.0,24.0
+Thai NSO__30m_ep0004,Thai NSO,2025-12-12T16:23:48+00:00,2025-12-12T16:23:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0005,Thai NSO,2025-12-16T11:38:39+00:00,2025-12-16T11:38:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0006,Thai NSO,2025-12-16T12:50:07+00:00,2025-12-16T12:50:07+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0007,Thai NSO,2025-12-17T04:15:54+00:00,2025-12-17T04:15:54+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0008,Thai NSO,2025-12-17T05:02:11+00:00,2025-12-17T06:07:36+00:00,3925.0,8,8,0,0,0,C,C,C,False,False,,False,False,560.71,512.0
+Thai NSO__30m_ep0009,Thai NSO,2025-12-17T12:57:35+00:00,2025-12-17T13:07:04+00:00,569.0,5,5,0,0,0,C,C,C,False,False,,False,False,142.25,149.5
+Thai NSO__30m_ep0010,Thai NSO,2025-12-17T22:47:52+00:00,2025-12-17T22:47:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0011,Thai NSO,2025-12-18T02:41:42+00:00,2025-12-18T02:41:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0012,Thai NSO,2025-12-18T08:03:16+00:00,2025-12-18T08:11:51+00:00,515.0,3,3,0,0,0,C,C,C,False,False,,False,False,257.5,257.5
+Thai NSO__30m_ep0013,Thai NSO,2025-12-18T23:52:49+00:00,2025-12-19T00:11:41+00:00,1132.0,5,5,0,0,0,C,C,C,False,False,,False,False,283.0,240.5
+Thai NSO__30m_ep0014,Thai NSO,2025-12-20T02:44:34+00:00,2025-12-20T03:21:42+00:00,2228.0,3,3,0,0,0,C,C,C,False,False,,False,False,1114.0,1114.0
+Thai NSO__30m_ep0015,Thai NSO,2025-12-20T05:53:53+00:00,2025-12-20T05:53:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0016,Thai NSO,2025-12-20T10:55:12+00:00,2025-12-20T10:55:12+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0017,Thai NSO,2026-01-01T09:27:23+00:00,2026-01-01T09:27:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0018,Thai NSO,2026-01-17T20:48:00+00:00,2026-01-17T20:49:05+00:00,65.0,2,2,0,0,0,C,C,C,False,False,,False,False,65.0,65.0
+Thai NSO__30m_ep0019,Thai NSO,2026-01-17T21:25:10+00:00,2026-01-17T22:45:36+00:00,4826.0,10,10,0,0,0,C,C,C,False,False,,False,False,536.22,245.0
+Thai NSO__30m_ep0020,Thai NSO,2026-01-20T02:43:04+00:00,2026-01-20T02:47:27+00:00,263.0,2,2,0,0,0,C,C,C,False,False,,False,False,263.0,263.0
+Thai NSO__30m_ep0021,Thai NSO,2026-02-05T23:44:40+00:00,2026-02-05T23:46:05+00:00,85.0,4,4,0,0,0,C,C,C,False,False,,False,False,28.33,33.0
+Thai NSO__30m_ep0022,Thai NSO,2026-02-10T07:53:11+00:00,2026-02-10T08:14:50+00:00,1299.0,6,6,0,0,0,C,C,C,False,False,,False,False,259.8,176.0
+Thai NSO__30m_ep0023,Thai NSO,2026-02-10T08:49:29+00:00,2026-02-10T08:50:16+00:00,47.0,2,2,0,0,0,C,C,C,False,False,,False,False,47.0,47.0
+Thai NSO__30m_ep0024,Thai NSO,2026-02-10T22:31:06+00:00,2026-02-10T22:51:16+00:00,1210.0,7,7,0,0,0,C,C,C,False,False,,False,False,201.67,29.0
+Thai NSO__30m_ep0025,Thai NSO,2026-02-13T11:17:38+00:00,2026-02-13T11:41:46+00:00,1448.0,5,5,0,0,0,C,C,C,False,False,,False,False,362.0,248.5
+Thai NSO__30m_ep0026,Thai NSO,2026-02-15T00:58:29+00:00,2026-02-15T01:12:00+00:00,811.0,14,14,0,0,0,C,C,C,False,False,,False,False,62.38,21.0
+Thai NSO__30m_ep0027,Thai NSO,2026-02-16T11:23:03+00:00,2026-02-16T11:23:03+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0028,Thai NSO,2026-02-16T20:16:27+00:00,2026-02-16T20:17:21+00:00,54.0,2,2,0,0,0,C,C,C,False,False,,False,False,54.0,54.0
+Thai NSO__30m_ep0029,Thai NSO,2026-02-21T04:31:05+00:00,2026-02-21T05:14:34+00:00,2609.0,13,13,0,0,0,C,C,C,False,False,,False,False,217.42,9.0
+Thai NSO__30m_ep0030,Thai NSO,2026-02-24T21:26:28+00:00,2026-02-24T21:29:20+00:00,172.0,3,3,0,0,0,C,C,C,False,False,,False,False,86.0,86.0
+Thai NSO__30m_ep0031,Thai NSO,2026-02-25T12:38:25+00:00,2026-02-25T12:49:36+00:00,671.0,4,4,0,0,0,C,C,C,False,False,,False,False,223.67,31.0
+Thai NSO__30m_ep0032,Thai NSO,2026-02-26T01:28:00+00:00,2026-02-26T01:29:53+00:00,113.0,6,6,0,0,0,C,C,C,False,False,,False,False,22.6,4.0
+Thai NSO__30m_ep0033,Thai NSO,2026-02-26T18:34:47+00:00,2026-02-26T18:42:21+00:00,454.0,2,2,0,0,0,C,C,C,False,False,,False,False,454.0,454.0
+Thai NSO__30m_ep0034,Thai NSO,2026-03-01T21:48:18+00:00,2026-03-01T21:56:08+00:00,470.0,3,3,0,0,0,C,C,C,False,False,,False,False,235.0,235.0
+Thai NSO__30m_ep0035,Thai NSO,2026-03-05T15:57:55+00:00,2026-03-05T15:57:55+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0036,Thai NSO,2026-03-06T19:01:25+00:00,2026-03-06T19:01:25+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0037,Thai NSO,2026-03-06T19:33:16+00:00,2026-03-06T20:11:11+00:00,2275.0,8,8,0,0,0,C,C,C,False,False,,False,False,325.0,26.0
+Thai NSO__30m_ep0038,Thai NSO,2026-03-09T15:28:59+00:00,2026-03-09T15:28:59+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0039,Thai NSO,2026-03-10T00:11:24+00:00,2026-03-10T00:11:24+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0040,Thai NSO,2026-03-10T20:27:58+00:00,2026-03-10T20:27:58+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0041,Thai NSO,2026-03-11T07:16:20+00:00,2026-03-11T07:18:23+00:00,123.0,2,2,0,0,0,C,C,C,False,False,,False,False,123.0,123.0
+Thai NSO__30m_ep0042,Thai NSO,2026-03-11T08:52:39+00:00,2026-03-11T08:52:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0043,Thai NSO,2026-03-11T10:30:21+00:00,2026-03-11T10:32:36+00:00,135.0,2,2,0,0,0,C,C,C,False,False,,False,False,135.0,135.0
+Thai NSO__30m_ep0044,Thai NSO,2026-03-11T12:05:59+00:00,2026-03-11T12:05:59+00:00,0.0,1,0,1,0,1,D1,D1,D1,True,False,0.0,False,True,,
+Thai NSO__30m_ep0045,Thai NSO,2026-03-15T03:20:37+00:00,2026-03-15T03:20:56+00:00,19.0,2,2,0,0,0,C,C,C,False,False,,False,False,19.0,19.0
+Thai NSO__30m_ep0046,Thai NSO,2026-03-15T05:42:55+00:00,2026-03-15T05:42:55+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0047,Thai NSO,2026-03-15T08:53:44+00:00,2026-03-15T08:57:45+00:00,241.0,2,2,0,0,0,C,C,C,False,False,,False,False,241.0,241.0
+Thai NSO__30m_ep0048,Thai NSO,2026-03-20T13:21:48+00:00,2026-03-20T13:21:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0049,Thai NSO,2026-03-21T01:56:04+00:00,2026-03-21T01:56:04+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0050,Thai NSO,2026-03-22T13:16:54+00:00,2026-03-22T13:16:54+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0051,Thai NSO,2026-03-23T16:43:02+00:00,2026-03-23T17:07:59+00:00,1497.0,2,2,0,0,0,C,C,C,False,False,,False,False,1497.0,1497.0
+Thai NSO__30m_ep0052,Thai NSO,2026-03-24T09:34:51+00:00,2026-03-24T09:34:51+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0053,Thai NSO,2026-03-26T01:12:53+00:00,2026-03-26T01:12:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0054,Thai NSO,2026-03-27T10:38:29+00:00,2026-03-27T10:38:29+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0055,Thai NSO,2026-03-28T12:23:04+00:00,2026-03-28T12:23:04+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0056,Thai NSO,2026-03-28T12:57:44+00:00,2026-03-28T12:57:44+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0057,Thai NSO,2026-04-08T14:20:31+00:00,2026-04-08T14:20:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0058,Thai NSO,2026-04-08T15:30:15+00:00,2026-04-08T15:46:36+00:00,981.0,2,2,0,0,0,C,C,C,False,False,,False,False,981.0,981.0
+Thai NSO__30m_ep0059,Thai NSO,2026-04-08T22:32:35+00:00,2026-04-08T22:32:35+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0060,Thai NSO,2026-04-08T23:15:48+00:00,2026-04-08T23:15:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0061,Thai NSO,2026-04-10T10:43:04+00:00,2026-04-10T10:43:04+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0062,Thai NSO,2026-04-11T14:51:19+00:00,2026-04-11T14:51:19+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0063,Thai NSO,2026-04-11T16:19:23+00:00,2026-04-11T17:49:38+00:00,5415.0,22,22,0,0,0,C,C,C,False,False,,False,False,257.86,163.0
+Thai NSO__30m_ep0064,Thai NSO,2026-04-15T09:42:35+00:00,2026-04-15T09:42:35+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0065,Thai NSO,2026-04-18T21:48:43+00:00,2026-04-18T21:48:43+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0066,Thai NSO,2026-04-19T09:50:35+00:00,2026-04-19T10:06:28+00:00,953.0,3,3,0,0,0,C,C,C,False,False,,False,False,476.5,476.5
+Thai NSO__30m_ep0067,Thai NSO,2026-04-26T22:50:49+00:00,2026-04-26T22:50:49+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0068,Thai NSO,2026-04-29T01:14:17+00:00,2026-04-29T01:15:16+00:00,59.0,3,3,0,0,0,C,C,C,False,False,,False,False,29.5,29.5
+Thai NSO__30m_ep0069,Thai NSO,2026-04-29T22:16:41+00:00,2026-04-29T22:16:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0070,Thai NSO,2026-04-29T22:52:21+00:00,2026-04-29T22:52:21+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0071,Thai NSO,2026-05-03T15:01:23+00:00,2026-05-03T15:01:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0072,Thai NSO,2026-05-09T21:34:23+00:00,2026-05-09T21:35:43+00:00,80.0,2,2,0,0,0,C,C,C,False,False,,False,False,80.0,80.0
+Thai NSO__30m_ep0073,Thai NSO,2026-05-11T16:02:59+00:00,2026-05-11T16:02:59+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0074,Thai NSO,2026-06-02T00:45:55+00:00,2026-06-02T00:45:55+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0075,Thai NSO,2026-06-14T13:43:15+00:00,2026-06-14T13:57:09+00:00,834.0,4,4,0,0,0,C,C,C,False,False,,False,False,278.0,172.0
+Thai NSO__30m_ep0076,Thai NSO,2026-06-14T16:52:10+00:00,2026-06-14T16:52:10+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0077,Thai NSO,2026-06-14T18:20:36+00:00,2026-06-14T18:20:36+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0078,Thai NSO,2026-06-14T19:58:24+00:00,2026-06-14T19:58:24+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0079,Thai NSO,2026-06-14T23:03:07+00:00,2026-06-14T23:03:07+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0080,Thai NSO,2026-06-16T08:26:52+00:00,2026-06-16T08:26:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0081,Thai NSO,2026-06-16T10:00:41+00:00,2026-06-16T10:00:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0082,Thai NSO,2026-06-17T22:44:52+00:00,2026-06-17T22:52:22+00:00,450.0,3,3,0,0,0,C,C,C,False,False,,False,False,225.0,225.0
+Thai NSO__30m_ep0083,Thai NSO,2026-06-19T13:20:04+00:00,2026-06-19T13:20:04+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0084,Thai NSO,2026-06-19T14:14:02+00:00,2026-06-19T14:14:02+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai NSO__30m_ep0085,Thai NSO,2026-06-19T16:26:01+00:00,2026-06-19T16:26:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thai ONCB__30m_ep0001,Thai ONCB,2026-03-06T19:01:26+00:00,2026-03-06T19:01:53+00:00,27.0,2,2,0,0,0,C,C,C,False,False,,False,False,27.0,27.0
+Thai ONCB__30m_ep0002,Thai ONCB,2026-03-06T19:33:18+00:00,2026-03-06T20:07:41+00:00,2063.0,27,17,6,4,4,C,D2,D2,True,True,10.0,True,True,79.35,38.0
+Thrill Data__30m_ep0001,Thrill Data,2025-11-12T12:28:48+00:00,2025-11-12T12:29:06+00:00,18.0,2,2,0,0,0,C,C,C,False,False,,False,False,18.0,18.0
+Thrill Data__30m_ep0002,Thrill Data,2025-11-12T12:59:57+00:00,2025-11-12T14:10:25+00:00,4228.0,10,10,0,0,0,C,C,C,False,False,,False,False,469.78,301.0
+Thrill Data__30m_ep0003,Thrill Data,2025-11-12T17:58:22+00:00,2025-11-12T18:18:40+00:00,1218.0,3,3,0,0,0,C,C,C,False,False,,False,False,609.0,609.0
+Thrill Data__30m_ep0004,Thrill Data,2025-11-12T19:56:42+00:00,2025-11-12T21:46:43+00:00,6601.0,29,29,0,0,0,C,C,C,False,False,,False,False,235.75,148.0
+Thrill Data__30m_ep0005,Thrill Data,2025-11-16T04:44:31+00:00,2025-11-16T05:05:42+00:00,1271.0,2,2,0,0,0,C,C,C,False,False,,False,False,1271.0,1271.0
+Thrill Data__30m_ep0006,Thrill Data,2025-11-16T05:42:38+00:00,2025-11-16T05:44:46+00:00,128.0,2,2,0,0,0,C,C,C,False,False,,False,False,128.0,128.0
+Thrill Data__30m_ep0007,Thrill Data,2025-11-16T06:15:47+00:00,2025-11-16T06:15:47+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0008,Thrill Data,2025-11-24T18:53:22+00:00,2025-11-24T19:17:25+00:00,1443.0,7,7,0,0,0,C,C,C,False,False,,False,False,240.5,179.0
+Thrill Data__30m_ep0009,Thrill Data,2025-11-24T19:49:10+00:00,2025-11-24T19:50:04+00:00,54.0,2,2,0,0,0,C,C,C,False,False,,False,False,54.0,54.0
+Thrill Data__30m_ep0010,Thrill Data,2025-11-24T20:44:22+00:00,2025-11-24T22:17:45+00:00,5603.0,52,52,0,0,0,C,C,C,False,False,,False,False,109.86,64.0
+Thrill Data__30m_ep0011,Thrill Data,2026-01-14T06:05:59+00:00,2026-01-14T06:25:47+00:00,1188.0,3,3,0,0,0,C,C,C,False,False,,False,False,594.0,594.0
+Thrill Data__30m_ep0012,Thrill Data,2026-01-16T10:51:35+00:00,2026-01-16T10:51:35+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0013,Thrill Data,2026-01-17T11:34:43+00:00,2026-01-17T11:35:24+00:00,41.0,2,2,0,0,0,C,C,C,False,False,,False,False,41.0,41.0
+Thrill Data__30m_ep0014,Thrill Data,2026-01-17T13:47:57+00:00,2026-01-17T14:01:11+00:00,794.0,3,3,0,0,0,C,C,C,False,False,,False,False,397.0,397.0
+Thrill Data__30m_ep0015,Thrill Data,2026-01-27T06:13:57+00:00,2026-01-27T06:13:57+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0016,Thrill Data,2026-02-03T12:29:31+00:00,2026-02-03T13:19:57+00:00,3026.0,13,13,0,0,0,C,C,C,False,False,,False,False,252.17,107.5
+Thrill Data__30m_ep0017,Thrill Data,2026-02-03T14:32:17+00:00,2026-02-03T15:43:47+00:00,4290.0,23,23,0,0,0,C,C,C,False,False,,False,False,195.0,58.5
+Thrill Data__30m_ep0018,Thrill Data,2026-02-03T21:44:37+00:00,2026-02-03T21:44:37+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0019,Thrill Data,2026-02-05T06:54:49+00:00,2026-02-05T06:58:48+00:00,239.0,3,3,0,0,0,C,C,C,False,False,,False,False,119.5,119.5
+Thrill Data__30m_ep0020,Thrill Data,2026-02-08T00:12:39+00:00,2026-02-08T00:26:18+00:00,819.0,4,4,0,0,0,C,C,C,False,False,,False,False,273.0,2.0
+Thrill Data__30m_ep0021,Thrill Data,2026-02-21T23:22:30+00:00,2026-02-22T02:31:17+00:00,11327.0,120,120,0,0,0,C,C,C,False,False,,False,False,95.18,51.0
+Thrill Data__30m_ep0022,Thrill Data,2026-03-28T14:09:26+00:00,2026-03-28T14:14:06+00:00,280.0,4,4,0,0,0,C,C,C,False,False,,False,False,93.33,119.0
+Thrill Data__30m_ep0023,Thrill Data,2026-03-29T19:58:27+00:00,2026-03-29T20:38:09+00:00,2382.0,37,37,0,0,0,C,C,C,False,False,,False,False,66.17,24.0
+Thrill Data__30m_ep0024,Thrill Data,2026-04-03T17:15:43+00:00,2026-04-03T17:34:51+00:00,1148.0,24,24,0,0,0,C,C,C,False,False,,False,False,49.91,2.0
+Thrill Data__30m_ep0025,Thrill Data,2026-04-05T05:15:08+00:00,2026-04-05T05:38:12+00:00,1384.0,16,16,0,0,0,C,C,C,False,False,,False,False,92.27,2.0
+Thrill Data__30m_ep0026,Thrill Data,2026-04-05T06:13:14+00:00,2026-04-05T06:14:53+00:00,99.0,15,15,0,0,0,C,C,C,False,False,,False,False,7.07,7.0
+Thrill Data__30m_ep0027,Thrill Data,2026-04-05T14:55:49+00:00,2026-04-05T14:55:49+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0028,Thrill Data,2026-04-05T21:28:01+00:00,2026-04-05T22:19:51+00:00,3110.0,47,47,0,0,0,C,C,C,False,False,,False,False,67.61,2.5
+Thrill Data__30m_ep0029,Thrill Data,2026-04-06T12:51:56+00:00,2026-04-06T13:43:52+00:00,3116.0,65,65,0,0,0,C,C,C,False,False,,False,False,48.69,15.5
+Thrill Data__30m_ep0030,Thrill Data,2026-04-06T20:15:20+00:00,2026-04-06T20:30:54+00:00,934.0,8,8,0,0,0,C,C,C,False,False,,False,False,133.43,20.0
+Thrill Data__30m_ep0031,Thrill Data,2026-04-07T04:41:01+00:00,2026-04-07T04:41:01+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0032,Thrill Data,2026-04-07T05:13:25+00:00,2026-04-07T05:13:25+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0033,Thrill Data,2026-04-07T07:03:51+00:00,2026-04-07T07:03:51+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0034,Thrill Data,2026-04-09T00:08:49+00:00,2026-04-09T00:08:49+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0035,Thrill Data,2026-04-09T10:36:24+00:00,2026-04-09T10:36:24+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0036,Thrill Data,2026-04-09T12:19:49+00:00,2026-04-09T12:20:14+00:00,25.0,2,2,0,0,0,C,C,C,False,False,,False,False,25.0,25.0
+Thrill Data__30m_ep0037,Thrill Data,2026-04-10T15:41:06+00:00,2026-04-10T15:41:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0038,Thrill Data,2026-04-12T06:12:48+00:00,2026-04-12T06:12:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0039,Thrill Data,2026-04-12T07:36:13+00:00,2026-04-12T07:55:08+00:00,1135.0,4,4,0,0,0,C,C,C,False,False,,False,False,378.33,137.0
+Thrill Data__30m_ep0040,Thrill Data,2026-04-12T17:57:52+00:00,2026-04-12T17:57:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0041,Thrill Data,2026-04-15T06:52:44+00:00,2026-04-15T06:52:44+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0042,Thrill Data,2026-04-16T11:35:27+00:00,2026-04-16T11:35:27+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0043,Thrill Data,2026-04-17T22:20:38+00:00,2026-04-18T00:49:39+00:00,8941.0,1079,574,166,339,339,C,D2,D2,True,True,79.0,True,True,8.29,4.0
+Thrill Data__30m_ep0044,Thrill Data,2026-04-18T20:59:58+00:00,2026-04-19T01:35:18+00:00,16520.0,285,196,64,25,25,C,C,D2,True,True,25.0,True,False,58.17,33.5
+Thrill Data__30m_ep0045,Thrill Data,2026-04-19T02:50:53+00:00,2026-04-19T03:25:31+00:00,2078.0,7,7,0,0,0,C,C,C,False,False,,False,False,346.33,282.5
+Thrill Data__30m_ep0046,Thrill Data,2026-04-20T11:37:49+00:00,2026-04-20T12:21:55+00:00,2646.0,5,5,0,0,0,C,C,C,False,False,,False,False,661.5,658.0
+Thrill Data__30m_ep0047,Thrill Data,2026-04-20T13:28:50+00:00,2026-04-20T14:23:32+00:00,3282.0,8,8,0,0,0,C,C,C,False,False,,False,False,468.86,358.0
+Thrill Data__30m_ep0048,Thrill Data,2026-04-20T15:29:33+00:00,2026-04-20T16:07:14+00:00,2261.0,4,4,0,0,0,C,C,C,False,False,,False,False,753.67,865.0
+Thrill Data__30m_ep0049,Thrill Data,2026-04-20T16:44:47+00:00,2026-04-20T16:46:13+00:00,86.0,14,14,0,0,0,C,C,C,False,False,,False,False,6.62,7.0
+Thrill Data__30m_ep0050,Thrill Data,2026-04-22T07:10:19+00:00,2026-04-22T07:10:19+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0051,Thrill Data,2026-04-23T02:00:36+00:00,2026-04-23T02:03:20+00:00,164.0,3,3,0,0,0,C,C,C,False,False,,False,False,82.0,82.0
+Thrill Data__30m_ep0052,Thrill Data,2026-04-23T02:36:25+00:00,2026-04-23T03:56:28+00:00,4803.0,61,49,12,0,0,C,C,D1,True,False,32.0,True,False,80.05,2.0
+Thrill Data__30m_ep0053,Thrill Data,2026-04-23T04:41:14+00:00,2026-04-23T04:41:34+00:00,20.0,4,4,0,0,0,C,C,C,False,False,,False,False,6.67,4.0
+Thrill Data__30m_ep0054,Thrill Data,2026-04-23T05:26:21+00:00,2026-04-23T05:26:27+00:00,6.0,4,4,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+Thrill Data__30m_ep0055,Thrill Data,2026-04-23T08:39:00+00:00,2026-04-23T08:46:13+00:00,433.0,3,1,2,0,0,D1,C,D1,True,False,0.0,True,False,216.5,216.5
+Thrill Data__30m_ep0056,Thrill Data,2026-04-23T13:22:26+00:00,2026-04-23T14:32:12+00:00,4186.0,30,30,0,0,0,C,C,C,False,False,,False,False,144.34,2.0
+Thrill Data__30m_ep0057,Thrill Data,2026-04-24T15:26:52+00:00,2026-04-24T15:26:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0058,Thrill Data,2026-04-30T23:00:59+00:00,2026-04-30T23:44:04+00:00,2585.0,3,3,0,0,0,C,C,C,False,False,,False,False,1292.5,1292.5
+Thrill Data__30m_ep0059,Thrill Data,2026-05-03T01:02:51+00:00,2026-05-03T01:06:05+00:00,194.0,2,2,0,0,0,C,C,C,False,False,,False,False,194.0,194.0
+Thrill Data__30m_ep0060,Thrill Data,2026-05-03T12:35:41+00:00,2026-05-03T12:35:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0061,Thrill Data,2026-05-04T04:47:38+00:00,2026-05-04T04:47:38+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0062,Thrill Data,2026-05-05T14:11:56+00:00,2026-05-05T15:40:20+00:00,5304.0,40,35,3,2,2,C,C,D2,True,True,2.0,True,False,136.0,81.0
+Thrill Data__30m_ep0063,Thrill Data,2026-05-06T02:51:59+00:00,2026-05-06T03:21:08+00:00,1749.0,22,14,8,0,0,D1,C,D1,True,False,0.0,True,False,83.29,36.0
+Thrill Data__30m_ep0064,Thrill Data,2026-05-07T03:57:37+00:00,2026-05-07T04:50:26+00:00,3169.0,23,12,9,2,2,C,C,D2,True,True,1.0,True,False,144.05,29.5
+Thrill Data__30m_ep0065,Thrill Data,2026-05-07T16:07:01+00:00,2026-05-07T16:51:31+00:00,2670.0,18,16,2,0,0,C,C,D1,True,False,7.0,True,False,157.06,12.0
+Thrill Data__30m_ep0066,Thrill Data,2026-05-07T17:32:06+00:00,2026-05-07T17:56:31+00:00,1465.0,7,4,1,2,2,C,D2,D2,True,True,4.0,False,True,244.17,147.5
+Thrill Data__30m_ep0067,Thrill Data,2026-05-08T09:25:00+00:00,2026-05-08T09:49:34+00:00,1474.0,38,36,1,1,1,C,C,D2,True,True,15.0,True,False,39.84,8.0
+Thrill Data__30m_ep0068,Thrill Data,2026-05-09T21:11:25+00:00,2026-05-09T22:00:55+00:00,2970.0,40,37,3,0,0,C,C,D1,True,False,27.0,True,False,76.15,12.0
+Thrill Data__30m_ep0069,Thrill Data,2026-05-10T07:27:46+00:00,2026-05-10T09:28:07+00:00,7221.0,330,176,68,86,86,D1,C,D2,True,True,0.0,True,False,21.95,4.0
+Thrill Data__30m_ep0070,Thrill Data,2026-05-11T13:33:31+00:00,2026-05-11T13:33:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0071,Thrill Data,2026-05-11T17:46:55+00:00,2026-05-11T17:55:18+00:00,503.0,13,7,6,0,0,C,D1,D1,True,False,2.0,True,True,41.92,25.0
+Thrill Data__30m_ep0072,Thrill Data,2026-05-11T23:16:31+00:00,2026-05-12T00:56:33+00:00,6002.0,405,308,81,16,16,D1,C,D2,True,True,0.0,True,False,14.86,3.0
+Thrill Data__30m_ep0073,Thrill Data,2026-05-12T05:05:00+00:00,2026-05-12T05:18:04+00:00,784.0,6,6,0,0,0,C,C,C,False,False,,False,False,156.8,16.0
+Thrill Data__30m_ep0074,Thrill Data,2026-05-12T05:52:55+00:00,2026-05-12T05:52:55+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0075,Thrill Data,2026-05-12T16:15:29+00:00,2026-05-12T16:33:37+00:00,1088.0,40,40,0,0,0,C,C,C,False,False,,False,False,27.9,1.0
+Thrill Data__30m_ep0076,Thrill Data,2026-05-12T17:08:55+00:00,2026-05-12T17:54:35+00:00,2740.0,39,24,5,10,10,D2,C,D2,True,True,0.0,True,False,72.11,50.0
+Thrill Data__30m_ep0077,Thrill Data,2026-05-13T06:14:22+00:00,2026-05-13T06:14:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0078,Thrill Data,2026-05-13T08:02:22+00:00,2026-05-13T08:02:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0079,Thrill Data,2026-05-13T18:14:46+00:00,2026-05-13T21:43:56+00:00,12550.0,210,182,13,15,15,C,D1,D2,True,True,19.0,True,True,60.05,24.0
+Thrill Data__30m_ep0080,Thrill Data,2026-05-13T22:50:16+00:00,2026-05-13T23:05:33+00:00,917.0,4,4,0,0,0,C,C,C,False,False,,False,False,305.67,6.0
+Thrill Data__30m_ep0081,Thrill Data,2026-05-14T00:30:56+00:00,2026-05-14T00:47:11+00:00,975.0,2,2,0,0,0,C,C,C,False,False,,False,False,975.0,975.0
+Thrill Data__30m_ep0082,Thrill Data,2026-05-14T17:49:27+00:00,2026-05-14T18:15:08+00:00,1541.0,12,11,1,0,0,C,C,D1,True,False,9.0,True,False,140.09,10.0
+Thrill Data__30m_ep0083,Thrill Data,2026-05-15T21:41:36+00:00,2026-05-15T22:05:58+00:00,1462.0,11,11,0,0,0,C,C,C,False,False,,False,False,146.2,51.5
+Thrill Data__30m_ep0084,Thrill Data,2026-05-16T02:51:18+00:00,2026-05-16T03:01:11+00:00,593.0,2,2,0,0,0,C,C,C,False,False,,False,False,593.0,593.0
+Thrill Data__30m_ep0085,Thrill Data,2026-05-16T03:47:24+00:00,2026-05-16T03:48:01+00:00,37.0,5,5,0,0,0,C,C,C,False,False,,False,False,9.25,9.0
+Thrill Data__30m_ep0086,Thrill Data,2026-05-16T04:24:25+00:00,2026-05-16T04:38:00+00:00,815.0,3,3,0,0,0,C,C,C,False,False,,False,False,407.5,407.5
+Thrill Data__30m_ep0087,Thrill Data,2026-05-17T15:22:41+00:00,2026-05-17T15:31:21+00:00,520.0,5,5,0,0,0,C,C,C,False,False,,False,False,130.0,15.5
+Thrill Data__30m_ep0088,Thrill Data,2026-05-17T16:42:28+00:00,2026-05-17T17:15:48+00:00,2000.0,9,8,1,0,0,C,C,D1,True,False,6.0,True,False,250.0,40.5
+Thrill Data__30m_ep0089,Thrill Data,2026-05-17T17:57:13+00:00,2026-05-17T18:31:44+00:00,2071.0,6,6,0,0,0,C,C,C,False,False,,False,False,414.2,4.0
+Thrill Data__30m_ep0090,Thrill Data,2026-05-17T21:58:48+00:00,2026-05-17T21:58:48+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0091,Thrill Data,2026-05-18T02:04:56+00:00,2026-05-18T02:45:50+00:00,2454.0,38,24,1,13,13,C,D2,D2,True,True,10.0,True,True,66.32,36.0
+Thrill Data__30m_ep0092,Thrill Data,2026-05-18T09:09:36+00:00,2026-05-18T11:03:51+00:00,6855.0,43,33,9,1,1,C,C,D2,True,True,8.0,True,False,163.21,5.0
+Thrill Data__30m_ep0093,Thrill Data,2026-05-18T12:49:24+00:00,2026-05-18T12:49:26+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+Thrill Data__30m_ep0094,Thrill Data,2026-05-18T22:52:00+00:00,2026-05-18T23:46:55+00:00,3295.0,9,9,0,0,0,C,C,C,False,False,,False,False,411.88,364.5
+Thrill Data__30m_ep0095,Thrill Data,2026-05-19T18:14:03+00:00,2026-05-19T18:34:42+00:00,1239.0,16,4,12,0,0,D1,C,D1,True,False,0.0,True,False,82.6,5.0
+Thrill Data__30m_ep0096,Thrill Data,2026-05-20T18:04:12+00:00,2026-05-20T18:04:12+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0097,Thrill Data,2026-05-21T21:56:05+00:00,2026-05-21T23:27:47+00:00,5502.0,15,2,5,8,8,D1,C,D2,True,True,0.0,True,False,393.0,273.5
+Thrill Data__30m_ep0098,Thrill Data,2026-05-22T20:37:03+00:00,2026-05-22T20:37:03+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0099,Thrill Data,2026-05-23T01:57:34+00:00,2026-05-23T01:57:34+00:00,0.0,2,2,0,0,0,C,C,C,False,False,,False,False,0.0,0.0
+Thrill Data__30m_ep0100,Thrill Data,2026-05-23T03:21:50+00:00,2026-05-23T03:51:01+00:00,1751.0,2,2,0,0,0,C,C,C,False,False,,False,False,1751.0,1751.0
+Thrill Data__30m_ep0101,Thrill Data,2026-05-23T13:35:19+00:00,2026-05-23T13:40:09+00:00,290.0,2,2,0,0,0,C,C,C,False,False,,False,False,290.0,290.0
+Thrill Data__30m_ep0102,Thrill Data,2026-05-23T20:12:41+00:00,2026-05-23T21:19:07+00:00,3986.0,40,40,0,0,0,C,C,C,False,False,,False,False,102.21,6.0
+Thrill Data__30m_ep0103,Thrill Data,2026-05-24T16:04:05+00:00,2026-05-24T16:04:05+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0104,Thrill Data,2026-05-24T18:35:35+00:00,2026-05-24T19:45:58+00:00,4223.0,35,35,0,0,0,C,C,C,False,False,,False,False,124.21,19.0
+Thrill Data__30m_ep0105,Thrill Data,2026-05-25T12:31:12+00:00,2026-05-25T13:26:25+00:00,3313.0,17,6,11,0,0,D1,D1,D1,True,False,0.0,True,True,207.06,99.0
+Thrill Data__30m_ep0106,Thrill Data,2026-05-25T22:19:00+00:00,2026-05-26T01:06:36+00:00,10056.0,62,46,7,9,9,C,C,D2,True,True,14.0,True,False,164.85,87.0
+Thrill Data__30m_ep0107,Thrill Data,2026-05-26T10:04:30+00:00,2026-05-26T10:27:50+00:00,1400.0,3,2,1,0,0,C,C,D1,True,False,1.0,True,False,700.0,700.0
+Thrill Data__30m_ep0108,Thrill Data,2026-05-26T11:14:24+00:00,2026-05-26T11:50:26+00:00,2162.0,9,0,0,9,9,D2,D2,D2,True,True,0.0,False,True,270.25,246.5
+Thrill Data__30m_ep0109,Thrill Data,2026-05-26T12:25:12+00:00,2026-05-26T12:48:25+00:00,1393.0,3,3,0,0,0,C,C,C,False,False,,False,False,696.5,696.5
+Thrill Data__30m_ep0110,Thrill Data,2026-05-26T17:30:42+00:00,2026-05-26T17:41:40+00:00,658.0,3,3,0,0,0,C,C,C,False,False,,False,False,329.0,329.0
+Thrill Data__30m_ep0111,Thrill Data,2026-05-26T18:37:21+00:00,2026-05-26T19:44:36+00:00,4035.0,50,50,0,0,0,C,C,C,False,False,,False,False,82.35,4.0
+Thrill Data__30m_ep0112,Thrill Data,2026-05-27T05:43:05+00:00,2026-05-27T05:43:05+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0113,Thrill Data,2026-05-27T12:13:49+00:00,2026-05-27T14:17:42+00:00,7433.0,367,266,82,19,19,C,C,D2,True,True,21.0,True,False,20.31,3.5
+Thrill Data__30m_ep0114,Thrill Data,2026-05-27T15:43:23+00:00,2026-05-27T17:03:44+00:00,4821.0,13,1,7,5,5,D1,C,D2,True,True,0.0,True,False,401.75,207.0
+Thrill Data__30m_ep0115,Thrill Data,2026-05-28T09:25:22+00:00,2026-05-28T09:25:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0116,Thrill Data,2026-05-28T16:59:43+00:00,2026-05-28T18:31:56+00:00,5533.0,272,236,33,3,3,C,C,D2,True,True,14.0,True,False,20.42,3.0
+Thrill Data__30m_ep0117,Thrill Data,2026-05-28T19:25:33+00:00,2026-05-28T23:47:25+00:00,15712.0,397,300,90,7,7,C,C,D2,True,True,3.0,True,False,39.68,4.0
+Thrill Data__30m_ep0118,Thrill Data,2026-05-29T00:30:30+00:00,2026-05-29T00:31:49+00:00,79.0,2,2,0,0,0,C,C,C,False,False,,False,False,79.0,79.0
+Thrill Data__30m_ep0119,Thrill Data,2026-05-29T11:14:40+00:00,2026-05-29T11:14:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0120,Thrill Data,2026-05-30T02:50:23+00:00,2026-05-30T02:50:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0121,Thrill Data,2026-05-30T03:27:29+00:00,2026-05-30T04:08:29+00:00,2460.0,6,6,0,0,0,C,C,C,False,False,,False,False,492.0,442.0
+Thrill Data__30m_ep0122,Thrill Data,2026-05-30T05:27:47+00:00,2026-05-30T05:27:49+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+Thrill Data__30m_ep0123,Thrill Data,2026-05-30T11:09:07+00:00,2026-05-30T11:54:43+00:00,2736.0,7,7,0,0,0,C,C,C,False,False,,False,False,456.0,357.0
+Thrill Data__30m_ep0124,Thrill Data,2026-05-30T12:56:23+00:00,2026-05-30T12:57:13+00:00,50.0,2,2,0,0,0,C,C,C,False,False,,False,False,50.0,50.0
+Thrill Data__30m_ep0125,Thrill Data,2026-05-30T14:38:45+00:00,2026-05-30T14:38:48+00:00,3.0,2,2,0,0,0,C,C,C,False,False,,False,False,3.0,3.0
+Thrill Data__30m_ep0126,Thrill Data,2026-05-30T16:18:27+00:00,2026-05-30T16:18:27+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0127,Thrill Data,2026-05-31T19:14:13+00:00,2026-05-31T19:14:13+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0128,Thrill Data,2026-06-01T08:46:36+00:00,2026-06-01T10:02:38+00:00,4562.0,45,43,2,0,0,C,C,D1,True,False,39.0,True,False,103.68,78.5
+Thrill Data__30m_ep0129,Thrill Data,2026-06-01T19:52:03+00:00,2026-06-01T19:52:03+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0130,Thrill Data,2026-06-03T12:56:46+00:00,2026-06-03T12:56:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0131,Thrill Data,2026-06-04T07:29:16+00:00,2026-06-04T07:34:54+00:00,338.0,5,5,0,0,0,C,C,C,False,False,,False,False,84.5,83.5
+Thrill Data__30m_ep0132,Thrill Data,2026-06-04T08:29:42+00:00,2026-06-04T08:29:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0133,Thrill Data,2026-06-04T16:11:57+00:00,2026-06-04T17:18:01+00:00,3964.0,65,62,3,0,0,C,C,D1,True,False,39.0,True,False,61.94,2.5
+Thrill Data__30m_ep0134,Thrill Data,2026-06-05T06:39:09+00:00,2026-06-05T07:50:29+00:00,4280.0,11,11,0,0,0,C,C,C,False,False,,False,False,428.0,197.5
+Thrill Data__30m_ep0135,Thrill Data,2026-06-05T19:57:44+00:00,2026-06-05T19:57:44+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+Thrill Data__30m_ep0136,Thrill Data,2026-06-06T05:18:20+00:00,2026-06-06T05:38:46+00:00,1226.0,22,19,3,0,0,D1,C,D1,True,False,0.0,True,False,58.38,2.0
+Thrill Data__30m_ep0137,Thrill Data,2026-06-06T09:16:20+00:00,2026-06-06T09:16:20+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0138,Thrill Data,2026-06-06T13:49:45+00:00,2026-06-06T13:59:08+00:00,563.0,3,3,0,0,0,C,C,C,False,False,,False,False,281.5,281.5
+Thrill Data__30m_ep0139,Thrill Data,2026-06-07T03:50:05+00:00,2026-06-07T03:50:05+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0140,Thrill Data,2026-06-07T13:05:22+00:00,2026-06-07T13:05:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0141,Thrill Data,2026-06-07T23:05:34+00:00,2026-06-07T23:36:02+00:00,1828.0,25,25,0,0,0,C,C,C,False,False,,False,False,76.17,12.5
+Thrill Data__30m_ep0142,Thrill Data,2026-06-08T12:37:21+00:00,2026-06-08T13:34:38+00:00,3437.0,21,21,0,0,0,C,C,C,False,False,,False,False,171.85,7.0
+Thrill Data__30m_ep0143,Thrill Data,2026-06-10T00:58:41+00:00,2026-06-10T00:58:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0144,Thrill Data,2026-06-10T20:18:24+00:00,2026-06-10T20:18:24+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0145,Thrill Data,2026-06-10T21:00:43+00:00,2026-06-10T21:23:14+00:00,1351.0,4,4,0,0,0,C,C,C,False,False,,False,False,450.33,200.0
+Thrill Data__30m_ep0146,Thrill Data,2026-06-10T21:55:39+00:00,2026-06-10T22:22:07+00:00,1588.0,6,5,1,0,0,C,D1,D1,True,False,5.0,False,True,317.6,402.0
+Thrill Data__30m_ep0147,Thrill Data,2026-06-11T00:07:38+00:00,2026-06-11T00:10:08+00:00,150.0,3,0,1,2,2,D2,D2,D2,True,True,0.0,False,True,75.0,75.0
+Thrill Data__30m_ep0148,Thrill Data,2026-06-12T11:33:29+00:00,2026-06-12T11:33:29+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0149,Thrill Data,2026-06-12T17:24:35+00:00,2026-06-12T17:31:02+00:00,387.0,3,3,0,0,0,C,C,C,False,False,,False,False,193.5,193.5
+Thrill Data__30m_ep0150,Thrill Data,2026-06-12T18:10:16+00:00,2026-06-12T18:10:16+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0151,Thrill Data,2026-06-12T23:31:56+00:00,2026-06-12T23:57:29+00:00,1533.0,12,3,6,3,3,C,D2,D2,True,True,1.0,True,True,139.36,10.0
+Thrill Data__30m_ep0152,Thrill Data,2026-06-13T03:20:08+00:00,2026-06-13T03:31:12+00:00,664.0,3,3,0,0,0,C,C,C,False,False,,False,False,332.0,332.0
+Thrill Data__30m_ep0153,Thrill Data,2026-06-13T10:03:51+00:00,2026-06-13T10:13:18+00:00,567.0,4,4,0,0,0,C,C,C,False,False,,False,False,189.0,36.0
+Thrill Data__30m_ep0154,Thrill Data,2026-06-13T17:45:56+00:00,2026-06-13T17:45:56+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0155,Thrill Data,2026-06-13T18:22:25+00:00,2026-06-13T19:02:46+00:00,2421.0,24,22,0,2,2,C,D2,D2,True,True,22.0,False,True,105.26,10.0
+Thrill Data__30m_ep0156,Thrill Data,2026-06-13T22:50:32+00:00,2026-06-14T00:20:04+00:00,5372.0,57,55,1,1,1,C,C,D2,True,True,30.0,True,False,95.93,40.5
+Thrill Data__30m_ep0157,Thrill Data,2026-06-14T16:49:39+00:00,2026-06-14T16:49:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0158,Thrill Data,2026-06-14T19:06:13+00:00,2026-06-14T19:20:07+00:00,834.0,3,3,0,0,0,C,C,C,False,False,,False,False,417.0,417.0
+Thrill Data__30m_ep0159,Thrill Data,2026-06-14T21:31:52+00:00,2026-06-14T21:31:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0160,Thrill Data,2026-06-15T09:12:24+00:00,2026-06-15T09:39:07+00:00,1603.0,4,4,0,0,0,C,C,C,False,False,,False,False,534.33,661.0
+Thrill Data__30m_ep0161,Thrill Data,2026-06-17T08:17:11+00:00,2026-06-17T08:37:39+00:00,1228.0,3,3,0,0,0,C,C,C,False,False,,False,False,614.0,614.0
+Thrill Data__30m_ep0162,Thrill Data,2026-06-18T03:38:56+00:00,2026-06-18T03:42:59+00:00,243.0,3,3,0,0,0,C,C,C,False,False,,False,False,121.5,121.5
+Thrill Data__30m_ep0163,Thrill Data,2026-07-03T21:44:03+00:00,2026-07-03T21:44:03+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Thrill Data__30m_ep0164,Thrill Data,2026-07-27T21:30:10+00:00,2026-07-27T21:30:10+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Trading Economics / metals__30m_ep0001,Trading Economics / metals,2026-03-15T13:53:35+00:00,2026-03-15T13:53:35+00:00,0.0,1,0,1,0,1,D1,D1,D1,True,False,0.0,False,True,,
+UCSB digital collections__30m_ep0001,UCSB digital collections,2026-05-17T03:56:14+00:00,2026-05-17T04:14:49+00:00,1115.0,2,1,1,0,0,D1,C,D1,True,False,0.0,True,False,1115.0,1115.0
+UCSB digital collections__30m_ep0002,UCSB digital collections,2026-05-17T05:33:41+00:00,2026-05-17T05:44:32+00:00,651.0,2,1,1,0,0,C,D1,D1,True,False,1.0,False,True,651.0,651.0
+UCSB digital collections__30m_ep0003,UCSB digital collections,2026-05-17T06:29:07+00:00,2026-05-17T06:34:30+00:00,323.0,3,2,1,0,0,C,D1,D1,True,False,2.0,False,True,161.5,161.5
+UCSB digital collections__30m_ep0004,UCSB digital collections,2026-05-17T07:40:00+00:00,2026-05-17T08:05:43+00:00,1543.0,2,2,0,0,0,C,C,C,False,False,,False,False,1543.0,1543.0
+UCSB digital collections__30m_ep0005,UCSB digital collections,2026-05-17T13:42:04+00:00,2026-05-17T13:42:04+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UCSB digital collections__30m_ep0006,UCSB digital collections,2026-05-17T14:51:01+00:00,2026-05-17T14:51:08+00:00,7.0,2,2,0,0,0,C,C,C,False,False,,False,False,7.0,7.0
+UCSB digital collections__30m_ep0007,UCSB digital collections,2026-05-17T17:55:42+00:00,2026-05-17T17:55:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UCSB digital collections__30m_ep0008,UCSB digital collections,2026-05-17T18:43:53+00:00,2026-05-17T18:43:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UCSB digital collections__30m_ep0009,UCSB digital collections,2026-05-17T21:00:39+00:00,2026-05-17T21:00:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0001,UNCTAD,2026-04-13T01:13:45+00:00,2026-04-13T01:13:45+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0002,UNCTAD,2026-04-19T14:54:40+00:00,2026-04-19T15:46:49+00:00,3129.0,7,7,0,0,0,C,C,C,False,False,,False,False,521.5,313.5
+UNCTAD__30m_ep0003,UNCTAD,2026-04-21T12:19:26+00:00,2026-04-21T14:22:32+00:00,7386.0,57,40,2,15,15,C,C,D2,True,True,28.0,True,False,131.89,79.5
+UNCTAD__30m_ep0004,UNCTAD,2026-04-22T20:07:20+00:00,2026-04-22T20:45:26+00:00,2286.0,20,18,2,0,0,C,D1,D1,True,False,18.0,False,True,120.32,60.0
+UNCTAD__30m_ep0005,UNCTAD,2026-04-23T11:28:20+00:00,2026-04-23T11:41:13+00:00,773.0,3,1,0,2,2,D2,C,D2,True,True,0.0,True,False,386.5,386.5
+UNCTAD__30m_ep0006,UNCTAD,2026-04-23T20:55:40+00:00,2026-04-23T20:55:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0007,UNCTAD,2026-04-23T22:12:01+00:00,2026-04-23T22:36:56+00:00,1495.0,34,0,1,33,33,D2,D2,D2,True,True,0.0,False,True,45.3,8.0
+UNCTAD__30m_ep0008,UNCTAD,2026-04-24T03:07:39+00:00,2026-04-24T03:11:38+00:00,239.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,239.0,239.0
+UNCTAD__30m_ep0009,UNCTAD,2026-04-24T12:23:20+00:00,2026-04-24T14:57:19+00:00,9239.0,130,40,4,86,86,C,D2,D2,True,True,9.0,True,True,71.62,17.0
+UNCTAD__30m_ep0010,UNCTAD,2026-04-26T14:03:43+00:00,2026-04-26T20:55:00+00:00,24677.0,437,246,25,166,166,C,D2,D2,True,True,18.0,True,True,56.6,26.0
+UNCTAD__30m_ep0011,UNCTAD,2026-04-26T21:25:28+00:00,2026-04-26T21:40:41+00:00,913.0,4,0,0,4,4,D2,D2,D2,True,True,0.0,False,True,304.33,2.0
+UNCTAD__30m_ep0012,UNCTAD,2026-04-26T22:26:54+00:00,2026-04-26T22:26:54+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0013,UNCTAD,2026-04-26T23:09:35+00:00,2026-04-26T23:23:42+00:00,847.0,3,0,0,3,3,D2,D2,D2,True,True,0.0,False,True,423.5,423.5
+UNCTAD__30m_ep0014,UNCTAD,2026-04-27T00:41:44+00:00,2026-04-27T01:34:15+00:00,3151.0,90,81,0,9,9,C,D2,D2,True,True,18.0,True,True,35.4,7.0
+UNCTAD__30m_ep0015,UNCTAD,2026-04-27T05:06:47+00:00,2026-04-27T06:33:23+00:00,5196.0,86,57,0,29,29,C,D2,D2,True,True,49.0,True,True,61.13,29.0
+UNCTAD__30m_ep0016,UNCTAD,2026-04-27T11:33:07+00:00,2026-04-27T14:29:11+00:00,10564.0,144,75,8,61,61,C,D2,D2,True,True,6.0,True,True,73.87,32.0
+UNCTAD__30m_ep0017,UNCTAD,2026-04-27T17:34:51+00:00,2026-04-27T18:42:57+00:00,4086.0,93,29,5,59,59,D2,D2,D2,True,True,0.0,True,True,44.41,33.0
+UNCTAD__30m_ep0018,UNCTAD,2026-04-27T19:18:24+00:00,2026-04-27T20:12:39+00:00,3255.0,6,0,0,6,6,D2,D2,D2,True,True,0.0,False,True,651.0,688.0
+UNCTAD__30m_ep0019,UNCTAD,2026-04-28T01:50:57+00:00,2026-04-28T02:16:20+00:00,1523.0,14,14,0,0,0,C,C,C,False,False,,False,False,117.15,91.0
+UNCTAD__30m_ep0020,UNCTAD,2026-04-28T03:08:21+00:00,2026-04-28T03:18:56+00:00,635.0,4,4,0,0,0,C,C,C,False,False,,False,False,211.67,307.0
+UNCTAD__30m_ep0021,UNCTAD,2026-04-28T18:59:36+00:00,2026-04-28T19:47:20+00:00,2864.0,73,50,1,22,22,C,D2,D2,True,True,41.0,True,True,39.78,26.5
+UNCTAD__30m_ep0022,UNCTAD,2026-04-29T00:54:00+00:00,2026-04-29T02:10:10+00:00,4570.0,131,74,2,55,55,C,D2,D2,True,True,1.0,True,True,35.15,26.0
+UNCTAD__30m_ep0023,UNCTAD,2026-04-29T12:59:16+00:00,2026-04-29T14:19:10+00:00,4794.0,107,68,1,38,38,C,C,D2,True,True,13.0,True,False,45.23,10.0
+UNCTAD__30m_ep0024,UNCTAD,2026-04-29T16:24:24+00:00,2026-04-29T18:09:18+00:00,6294.0,415,93,2,320,320,D2,D2,D2,True,True,0.0,True,True,15.2,2.0
+UNCTAD__30m_ep0025,UNCTAD,2026-04-29T23:26:52+00:00,2026-04-30T00:35:00+00:00,4088.0,66,64,0,2,2,C,D2,D2,True,True,17.0,True,True,62.89,26.0
+UNCTAD__30m_ep0026,UNCTAD,2026-04-30T02:15:52+00:00,2026-04-30T02:17:14+00:00,82.0,2,2,0,0,0,C,C,C,False,False,,False,False,82.0,82.0
+UNCTAD__30m_ep0027,UNCTAD,2026-04-30T03:39:25+00:00,2026-04-30T03:40:11+00:00,46.0,5,5,0,0,0,C,C,C,False,False,,False,False,11.5,2.5
+UNCTAD__30m_ep0028,UNCTAD,2026-04-30T08:45:58+00:00,2026-04-30T08:46:13+00:00,15.0,4,4,0,0,0,C,C,C,False,False,,False,False,5.0,1.0
+UNCTAD__30m_ep0029,UNCTAD,2026-04-30T12:43:01+00:00,2026-04-30T13:29:07+00:00,2766.0,43,43,0,0,0,C,C,C,False,False,,False,False,65.86,26.0
+UNCTAD__30m_ep0030,UNCTAD,2026-04-30T15:01:58+00:00,2026-04-30T15:53:20+00:00,3082.0,20,6,0,14,14,C,D2,D2,True,True,3.0,True,True,162.21,81.0
+UNCTAD__30m_ep0031,UNCTAD,2026-04-30T19:28:18+00:00,2026-04-30T20:41:42+00:00,4404.0,80,28,1,51,51,C,D2,D2,True,True,18.0,True,True,55.75,23.0
+UNCTAD__30m_ep0032,UNCTAD,2026-05-01T04:29:25+00:00,2026-05-01T06:52:53+00:00,8608.0,88,35,1,52,52,D2,D2,D2,True,True,0.0,True,True,98.94,58.0
+UNCTAD__30m_ep0033,UNCTAD,2026-05-01T09:52:46+00:00,2026-05-01T09:52:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0034,UNCTAD,2026-05-01T10:35:20+00:00,2026-05-01T17:12:59+00:00,23859.0,337,244,12,81,81,C,C,D2,True,True,61.0,True,False,71.01,17.0
+UNCTAD__30m_ep0035,UNCTAD,2026-05-01T18:15:31+00:00,2026-05-01T18:52:25+00:00,2214.0,20,19,1,0,0,C,C,D1,True,False,16.0,True,False,116.53,66.0
+UNCTAD__30m_ep0036,UNCTAD,2026-05-01T21:13:45+00:00,2026-05-01T23:54:26+00:00,9641.0,230,153,32,45,45,C,C,D2,True,True,20.0,True,False,42.1,26.0
+UNCTAD__30m_ep0037,UNCTAD,2026-05-02T06:28:42+00:00,2026-05-02T09:52:47+00:00,12245.0,129,79,16,34,34,D2,C,D2,True,True,0.0,True,False,95.66,34.0
+UNCTAD__30m_ep0038,UNCTAD,2026-05-02T11:25:49+00:00,2026-05-02T12:01:42+00:00,2153.0,25,25,0,0,0,C,C,C,False,False,,False,False,89.71,34.5
+UNCTAD__30m_ep0039,UNCTAD,2026-05-02T13:06:49+00:00,2026-05-02T13:11:43+00:00,294.0,2,2,0,0,0,C,C,C,False,False,,False,False,294.0,294.0
+UNCTAD__30m_ep0040,UNCTAD,2026-05-02T13:43:30+00:00,2026-05-02T16:38:02+00:00,10472.0,224,156,33,35,35,C,D1,D2,True,True,7.0,True,True,46.96,34.0
+UNCTAD__30m_ep0041,UNCTAD,2026-05-03T06:38:49+00:00,2026-05-03T06:38:49+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0042,UNCTAD,2026-05-03T09:29:39+00:00,2026-05-03T11:51:28+00:00,8509.0,23,15,3,5,5,C,D2,D2,True,True,2.0,True,True,386.77,282.5
+UNCTAD__30m_ep0043,UNCTAD,2026-05-03T12:39:40+00:00,2026-05-03T12:39:40+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+UNCTAD__30m_ep0044,UNCTAD,2026-05-04T07:51:39+00:00,2026-05-04T10:10:15+00:00,8316.0,496,282,38,176,176,C,D2,D2,True,True,25.0,True,True,16.8,8.0
+UNCTAD__30m_ep0045,UNCTAD,2026-05-04T18:21:09+00:00,2026-05-04T20:03:03+00:00,6114.0,93,93,0,0,0,C,C,C,False,False,,False,False,66.46,25.0
+UNCTAD__30m_ep0046,UNCTAD,2026-05-04T22:22:08+00:00,2026-05-04T23:16:34+00:00,3266.0,61,61,0,0,0,C,C,C,False,False,,False,False,54.43,29.5
+UNCTAD__30m_ep0047,UNCTAD,2026-05-05T00:05:25+00:00,2026-05-05T00:39:05+00:00,2020.0,17,17,0,0,0,C,C,C,False,False,,False,False,126.25,94.0
+UNCTAD__30m_ep0048,UNCTAD,2026-05-05T12:32:44+00:00,2026-05-05T13:13:33+00:00,2449.0,336,334,1,1,1,C,C,D2,True,True,200.0,True,False,7.31,3.0
+UNCTAD__30m_ep0049,UNCTAD,2026-05-05T14:17:54+00:00,2026-05-05T14:41:38+00:00,1424.0,17,17,0,0,0,C,C,C,False,False,,False,False,89.0,19.0
+UNCTAD__30m_ep0050,UNCTAD,2026-05-05T17:38:32+00:00,2026-05-05T19:08:02+00:00,5370.0,33,33,0,0,0,C,C,C,False,False,,False,False,167.81,31.5
+UNCTAD__30m_ep0051,UNCTAD,2026-05-05T20:41:09+00:00,2026-05-05T22:17:00+00:00,5751.0,19,17,0,2,2,C,D2,D2,True,True,16.0,True,True,319.5,73.0
+UNCTAD__30m_ep0052,UNCTAD,2026-05-06T00:31:47+00:00,2026-05-06T01:50:40+00:00,4733.0,47,47,0,0,0,C,C,C,False,False,,False,False,102.89,20.5
+UNCTAD__30m_ep0053,UNCTAD,2026-05-06T03:56:46+00:00,2026-05-06T04:37:08+00:00,2422.0,11,11,0,0,0,C,C,C,False,False,,False,False,242.2,90.5
+UNCTAD__30m_ep0054,UNCTAD,2026-05-06T05:31:42+00:00,2026-05-06T05:50:26+00:00,1124.0,16,15,1,0,0,C,D1,D1,True,False,15.0,False,True,74.93,41.0
+UNCTAD__30m_ep0055,UNCTAD,2026-05-06T07:06:43+00:00,2026-05-06T07:21:02+00:00,859.0,2,2,0,0,0,C,C,C,False,False,,False,False,859.0,859.0
+UNCTAD__30m_ep0056,UNCTAD,2026-05-06T08:14:46+00:00,2026-05-06T08:14:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0057,UNCTAD,2026-05-06T10:00:05+00:00,2026-05-06T11:00:41+00:00,3636.0,20,20,0,0,0,C,C,C,False,False,,False,False,191.37,72.0
+UNCTAD__30m_ep0058,UNCTAD,2026-05-07T00:06:41+00:00,2026-05-07T00:42:12+00:00,2131.0,5,4,1,0,0,C,C,D1,True,False,1.0,True,False,532.75,626.0
+UNCTAD__30m_ep0059,UNCTAD,2026-05-07T03:20:47+00:00,2026-05-07T03:22:49+00:00,122.0,4,1,3,0,0,D1,C,D1,True,False,0.0,True,False,40.67,45.0
+UNCTAD__30m_ep0060,UNCTAD,2026-05-07T16:06:34+00:00,2026-05-07T16:13:21+00:00,407.0,6,6,0,0,0,C,C,C,False,False,,False,False,81.4,36.0
+UNCTAD__30m_ep0061,UNCTAD,2026-05-07T20:03:27+00:00,2026-05-07T20:31:58+00:00,1711.0,18,14,3,1,1,C,C,D2,True,True,1.0,True,False,100.65,59.0
+UNCTAD__30m_ep0062,UNCTAD,2026-05-08T03:52:34+00:00,2026-05-08T03:52:34+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0063,UNCTAD,2026-05-08T22:18:03+00:00,2026-05-08T22:45:13+00:00,1630.0,18,18,0,0,0,C,C,C,False,False,,False,False,95.88,20.0
+UNCTAD__30m_ep0064,UNCTAD,2026-05-09T06:13:19+00:00,2026-05-09T07:17:38+00:00,3859.0,86,74,2,10,10,C,C,D2,True,True,30.0,True,False,45.4,21.0
+UNCTAD__30m_ep0065,UNCTAD,2026-05-09T09:03:28+00:00,2026-05-09T09:26:01+00:00,1353.0,8,8,0,0,0,C,C,C,False,False,,False,False,193.29,97.0
+UNCTAD__30m_ep0066,UNCTAD,2026-05-09T12:04:31+00:00,2026-05-09T12:04:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0067,UNCTAD,2026-05-09T13:14:40+00:00,2026-05-09T19:02:23+00:00,20863.0,73,68,0,5,5,C,C,D2,True,True,36.0,True,False,289.76,193.0
+UNCTAD__30m_ep0068,UNCTAD,2026-05-09T19:33:40+00:00,2026-05-09T22:24:05+00:00,10225.0,17,15,0,2,2,C,C,D2,True,True,3.0,True,False,639.06,484.5
+UNCTAD__30m_ep0069,UNCTAD,2026-05-09T23:03:21+00:00,2026-05-10T04:24:40+00:00,19279.0,134,122,12,0,0,D1,C,D1,True,False,0.0,True,False,144.95,47.0
+UNCTAD__30m_ep0070,UNCTAD,2026-05-10T05:00:18+00:00,2026-05-10T06:59:33+00:00,7155.0,14,12,0,2,2,C,C,D2,True,True,3.0,True,False,550.38,442.0
+UNCTAD__30m_ep0071,UNCTAD,2026-05-10T07:42:40+00:00,2026-05-10T08:41:48+00:00,3548.0,72,72,0,0,0,C,C,C,False,False,,False,False,49.97,18.0
+UNCTAD__30m_ep0072,UNCTAD,2026-05-10T09:28:12+00:00,2026-05-10T09:28:12+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0073,UNCTAD,2026-05-10T10:14:16+00:00,2026-05-10T12:49:13+00:00,9297.0,35,32,2,1,1,C,C,D2,True,True,1.0,True,False,273.44,140.0
+UNCTAD__30m_ep0074,UNCTAD,2026-05-10T14:09:27+00:00,2026-05-10T14:09:28+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+UNCTAD__30m_ep0075,UNCTAD,2026-05-10T14:50:13+00:00,2026-05-10T14:50:13+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0076,UNCTAD,2026-05-10T15:55:05+00:00,2026-05-10T17:20:46+00:00,5141.0,600,600,0,0,0,C,C,C,False,False,,False,False,8.58,2.0
+UNCTAD__30m_ep0077,UNCTAD,2026-05-10T17:54:46+00:00,2026-05-10T17:58:00+00:00,194.0,2,2,0,0,0,C,C,C,False,False,,False,False,194.0,194.0
+UNCTAD__30m_ep0078,UNCTAD,2026-05-10T19:37:25+00:00,2026-05-10T20:08:17+00:00,1852.0,12,12,0,0,0,C,C,C,False,False,,False,False,168.36,176.0
+UNCTAD__30m_ep0079,UNCTAD,2026-05-10T21:49:54+00:00,2026-05-10T21:50:24+00:00,30.0,2,2,0,0,0,C,C,C,False,False,,False,False,30.0,30.0
+UNCTAD__30m_ep0080,UNCTAD,2026-05-10T22:24:35+00:00,2026-05-10T23:36:07+00:00,4292.0,26,19,7,0,0,C,C,D1,True,False,10.0,True,False,171.68,56.0
+UNCTAD__30m_ep0081,UNCTAD,2026-05-11T12:38:00+00:00,2026-05-11T12:44:07+00:00,367.0,2,2,0,0,0,C,C,C,False,False,,False,False,367.0,367.0
+UNCTAD__30m_ep0082,UNCTAD,2026-05-11T14:48:58+00:00,2026-05-11T14:48:58+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0083,UNCTAD,2026-05-11T16:14:09+00:00,2026-05-11T16:14:09+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0084,UNCTAD,2026-05-11T17:10:32+00:00,2026-05-11T17:10:33+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+UNCTAD__30m_ep0085,UNCTAD,2026-05-11T21:28:33+00:00,2026-05-11T21:42:06+00:00,813.0,5,1,0,4,4,C,D2,D2,True,True,1.0,False,True,203.25,119.5
+UNCTAD__30m_ep0086,UNCTAD,2026-05-11T22:26:49+00:00,2026-05-11T22:26:49+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0087,UNCTAD,2026-05-12T01:31:18+00:00,2026-05-12T01:31:18+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0088,UNCTAD,2026-05-12T03:36:02+00:00,2026-05-12T03:36:02+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0089,UNCTAD,2026-05-12T05:19:50+00:00,2026-05-12T05:19:50+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0090,UNCTAD,2026-05-12T07:38:54+00:00,2026-05-12T07:39:34+00:00,40.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,40.0,40.0
+UNCTAD__30m_ep0091,UNCTAD,2026-05-12T09:16:21+00:00,2026-05-12T09:26:03+00:00,582.0,4,4,0,0,0,C,C,C,False,False,,False,False,194.0,0.0
+UNCTAD__30m_ep0092,UNCTAD,2026-05-12T10:45:00+00:00,2026-05-12T10:45:00+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0093,UNCTAD,2026-05-12T12:05:23+00:00,2026-05-12T13:27:19+00:00,4916.0,12,10,0,2,2,D2,C,D2,True,True,0.0,True,False,446.91,289.0
+UNCTAD__30m_ep0094,UNCTAD,2026-05-12T14:40:10+00:00,2026-05-12T15:43:48+00:00,3818.0,63,12,39,12,12,C,D1,D2,True,True,1.0,True,True,61.58,32.5
+UNCTAD__30m_ep0095,UNCTAD,2026-05-12T20:58:24+00:00,2026-05-12T23:13:11+00:00,8087.0,107,71,12,24,24,C,C,D2,True,True,8.0,True,False,76.29,35.0
+UNCTAD__30m_ep0096,UNCTAD,2026-05-13T00:56:48+00:00,2026-05-13T02:40:29+00:00,6221.0,69,49,10,10,10,C,D2,D2,True,True,14.0,True,True,91.49,14.5
+UNCTAD__30m_ep0097,UNCTAD,2026-05-13T03:57:20+00:00,2026-05-13T04:44:47+00:00,2847.0,8,8,0,0,0,C,C,C,False,False,,False,False,406.71,328.0
+UNCTAD__30m_ep0098,UNCTAD,2026-05-13T07:36:43+00:00,2026-05-13T09:27:15+00:00,6632.0,115,67,16,32,32,C,C,D2,True,True,4.0,True,False,58.18,34.0
+UNCTAD__30m_ep0099,UNCTAD,2026-05-13T13:03:40+00:00,2026-05-13T13:13:27+00:00,587.0,23,18,1,4,4,C,D2,D2,True,True,5.0,True,True,26.68,18.0
+UNCTAD__30m_ep0100,UNCTAD,2026-05-13T22:58:33+00:00,2026-05-14T00:52:12+00:00,6819.0,371,203,11,157,157,D2,D2,D2,True,True,0.0,True,True,18.43,9.0
+UNCTAD__30m_ep0101,UNCTAD,2026-05-14T04:39:33+00:00,2026-05-14T07:19:29+00:00,9596.0,630,560,14,56,56,C,D2,D2,True,True,68.0,True,True,15.26,4.0
+UNCTAD__30m_ep0102,UNCTAD,2026-05-14T09:21:00+00:00,2026-05-14T10:09:51+00:00,2931.0,16,16,0,0,0,C,C,C,False,False,,False,False,195.4,124.0
+UNCTAD__30m_ep0103,UNCTAD,2026-05-15T01:46:04+00:00,2026-05-15T03:08:09+00:00,4925.0,6,5,1,0,0,C,C,D1,True,False,3.0,True,False,985.0,1105.0
+UNCTAD__30m_ep0104,UNCTAD,2026-05-15T04:10:43+00:00,2026-05-15T04:10:43+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0105,UNCTAD,2026-05-15T05:41:23+00:00,2026-05-15T07:03:38+00:00,4935.0,141,88,4,49,49,C,D2,D2,True,True,14.0,True,True,35.25,14.5
+UNCTAD__30m_ep0106,UNCTAD,2026-05-15T07:51:40+00:00,2026-05-15T07:51:40+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0107,UNCTAD,2026-05-15T08:40:09+00:00,2026-05-15T08:40:09+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0108,UNCTAD,2026-05-15T13:43:08+00:00,2026-05-15T14:08:34+00:00,1526.0,3,3,0,0,0,C,C,C,False,False,,False,False,763.0,763.0
+UNCTAD__30m_ep0109,UNCTAD,2026-05-15T19:45:54+00:00,2026-05-15T20:06:03+00:00,1209.0,3,3,0,0,0,C,C,C,False,False,,False,False,604.5,604.5
+UNCTAD__30m_ep0110,UNCTAD,2026-05-15T23:50:36+00:00,2026-05-16T01:15:55+00:00,5119.0,81,34,5,42,42,C,D2,D2,True,True,2.0,True,True,63.99,18.0
+UNCTAD__30m_ep0111,UNCTAD,2026-05-16T04:27:05+00:00,2026-05-16T04:27:06+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+UNCTAD__30m_ep0112,UNCTAD,2026-05-16T11:16:34+00:00,2026-05-16T12:04:04+00:00,2850.0,28,4,1,23,23,D2,D1,D2,True,True,0.0,True,True,105.56,47.0
+UNCTAD__30m_ep0113,UNCTAD,2026-05-16T13:01:16+00:00,2026-05-16T15:50:53+00:00,10177.0,179,32,16,131,131,D1,D1,D2,True,True,0.0,True,True,57.17,8.0
+UNCTAD__30m_ep0114,UNCTAD,2026-05-17T00:10:01+00:00,2026-05-17T01:12:53+00:00,3772.0,65,62,2,1,1,C,C,D2,True,True,44.0,True,False,58.94,39.5
+UNCTAD__30m_ep0115,UNCTAD,2026-05-17T01:58:49+00:00,2026-05-17T03:14:14+00:00,4525.0,1167,1150,3,14,14,C,C,D2,True,True,341.0,True,False,3.88,2.0
+UNCTAD__30m_ep0116,UNCTAD,2026-05-17T04:15:22+00:00,2026-05-17T06:47:23+00:00,9121.0,515,389,22,104,104,C,D1,D2,True,True,174.0,True,True,17.75,6.0
+UNCTAD__30m_ep0117,UNCTAD,2026-05-17T14:55:05+00:00,2026-05-17T14:55:05+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0118,UNCTAD,2026-05-17T18:43:44+00:00,2026-05-17T18:50:39+00:00,415.0,7,7,0,0,0,C,C,C,False,False,,False,False,69.17,32.0
+UNCTAD__30m_ep0119,UNCTAD,2026-05-18T01:45:10+00:00,2026-05-18T02:04:31+00:00,1161.0,11,11,0,0,0,C,C,C,False,False,,False,False,116.1,98.0
+UNCTAD__30m_ep0120,UNCTAD,2026-05-18T04:11:47+00:00,2026-05-18T05:45:57+00:00,5650.0,178,55,1,122,122,C,D2,D2,True,True,1.0,True,True,31.92,18.0
+UNCTAD__30m_ep0121,UNCTAD,2026-05-18T11:30:05+00:00,2026-05-18T13:58:47+00:00,8922.0,69,45,3,21,21,C,C,D2,True,True,31.0,True,False,131.21,77.5
+UNCTAD__30m_ep0122,UNCTAD,2026-05-19T10:16:48+00:00,2026-05-19T10:28:14+00:00,686.0,3,3,0,0,0,C,C,C,False,False,,False,False,343.0,343.0
+UNCTAD__30m_ep0123,UNCTAD,2026-05-19T19:08:15+00:00,2026-05-19T21:48:34+00:00,9619.0,147,22,0,125,125,C,C,D2,True,True,19.0,True,False,65.88,2.0
+UNCTAD__30m_ep0124,UNCTAD,2026-05-20T15:56:01+00:00,2026-05-20T16:41:26+00:00,2725.0,18,2,0,16,16,D2,C,D2,True,True,0.0,True,False,160.29,7.0
+UNCTAD__30m_ep0125,UNCTAD,2026-05-20T17:24:00+00:00,2026-05-20T17:51:09+00:00,1629.0,31,20,2,9,9,C,D2,D2,True,True,8.0,True,True,54.3,15.5
+UNCTAD__30m_ep0126,UNCTAD,2026-05-20T18:28:45+00:00,2026-05-20T18:38:28+00:00,583.0,5,5,0,0,0,C,C,C,False,False,,False,False,145.75,12.0
+UNCTAD__30m_ep0127,UNCTAD,2026-05-21T16:23:46+00:00,2026-05-21T19:04:44+00:00,9658.0,312,151,48,113,113,C,C,D2,True,True,13.0,True,False,31.05,11.0
+UNCTAD__30m_ep0128,UNCTAD,2026-05-22T20:24:02+00:00,2026-05-22T20:44:08+00:00,1206.0,5,4,0,1,1,C,D2,D2,True,True,4.0,False,True,301.5,94.5
+UNCTAD__30m_ep0129,UNCTAD,2026-05-22T22:40:05+00:00,2026-05-23T00:35:31+00:00,6926.0,45,18,0,27,27,C,C,D2,True,True,7.0,True,False,157.41,93.5
+UNCTAD__30m_ep0130,UNCTAD,2026-05-23T05:15:52+00:00,2026-05-23T05:32:38+00:00,1006.0,12,7,5,0,0,C,D1,D1,True,False,3.0,True,True,91.45,28.0
+UNCTAD__30m_ep0131,UNCTAD,2026-05-23T07:00:36+00:00,2026-05-23T07:09:42+00:00,546.0,4,4,0,0,0,C,C,C,False,False,,False,False,182.0,54.0
+UNCTAD__30m_ep0132,UNCTAD,2026-05-23T07:44:15+00:00,2026-05-23T07:44:15+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0133,UNCTAD,2026-05-23T08:36:24+00:00,2026-05-23T08:42:01+00:00,337.0,3,3,0,0,0,C,C,C,False,False,,False,False,168.5,168.5
+UNCTAD__30m_ep0134,UNCTAD,2026-05-23T11:16:54+00:00,2026-05-23T15:31:24+00:00,15270.0,351,241,58,52,52,C,C,D2,True,True,101.0,True,False,43.63,6.0
+UNCTAD__30m_ep0135,UNCTAD,2026-05-23T16:11:17+00:00,2026-05-23T16:11:17+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0136,UNCTAD,2026-05-23T20:37:13+00:00,2026-05-23T23:37:43+00:00,10830.0,327,171,49,107,107,C,C,D2,True,True,5.0,True,False,33.22,20.5
+UNCTAD__30m_ep0137,UNCTAD,2026-05-24T04:43:32+00:00,2026-05-24T05:50:00+00:00,3988.0,11,11,0,0,0,C,C,C,False,False,,False,False,398.8,38.0
+UNCTAD__30m_ep0138,UNCTAD,2026-05-24T09:19:37+00:00,2026-05-24T09:19:37+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0139,UNCTAD,2026-05-24T18:05:06+00:00,2026-05-24T20:16:38+00:00,7892.0,109,107,0,2,2,C,C,D2,True,True,95.0,True,False,73.07,7.5
+UNCTAD__30m_ep0140,UNCTAD,2026-05-24T23:25:03+00:00,2026-05-24T23:30:10+00:00,307.0,10,1,0,9,9,D2,D2,D2,True,True,0.0,True,True,34.11,0.0
+UNCTAD__30m_ep0141,UNCTAD,2026-05-25T07:23:14+00:00,2026-05-25T10:10:24+00:00,10030.0,307,242,9,56,56,C,D2,D2,True,True,4.0,True,True,32.78,2.0
+UNCTAD__30m_ep0142,UNCTAD,2026-05-25T13:11:57+00:00,2026-05-25T15:14:06+00:00,7329.0,90,59,0,31,31,C,C,D2,True,True,4.0,True,False,82.35,31.0
+UNCTAD__30m_ep0143,UNCTAD,2026-05-25T18:00:17+00:00,2026-05-25T20:43:45+00:00,9808.0,204,167,8,29,29,C,D2,D2,True,True,13.0,True,True,48.32,11.0
+UNCTAD__30m_ep0144,UNCTAD,2026-05-26T06:34:29+00:00,2026-05-26T07:08:21+00:00,2032.0,13,13,0,0,0,C,C,C,False,False,,False,False,169.33,1.0
+UNCTAD__30m_ep0145,UNCTAD,2026-05-26T08:27:02+00:00,2026-05-26T08:27:02+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0146,UNCTAD,2026-05-26T09:20:24+00:00,2026-05-26T14:39:22+00:00,19138.0,72,60,8,4,4,C,D2,D2,True,True,19.0,True,True,269.55,167.0
+UNCTAD__30m_ep0147,UNCTAD,2026-05-26T20:54:47+00:00,2026-05-26T22:42:50+00:00,6483.0,489,382,10,97,97,C,C,D2,True,True,7.0,True,False,13.28,4.0
+UNCTAD__30m_ep0148,UNCTAD,2026-05-27T04:02:37+00:00,2026-05-27T04:02:37+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0149,UNCTAD,2026-05-27T09:34:46+00:00,2026-05-27T10:53:37+00:00,4731.0,22,1,0,21,21,C,D2,D2,True,True,1.0,False,True,225.29,210.0
+UNCTAD__30m_ep0150,UNCTAD,2026-05-27T11:27:19+00:00,2026-05-27T12:52:24+00:00,5105.0,36,23,0,13,13,C,C,D2,True,True,7.0,True,False,145.86,27.0
+UNCTAD__30m_ep0151,UNCTAD,2026-05-27T16:45:30+00:00,2026-05-27T18:24:32+00:00,5942.0,28,0,10,18,18,D1,D1,D2,True,True,0.0,False,True,220.07,18.0
+UNCTAD__30m_ep0152,UNCTAD,2026-05-27T19:11:04+00:00,2026-05-27T19:48:02+00:00,2218.0,7,7,0,0,0,C,C,C,False,False,,False,False,369.67,101.5
+UNCTAD__30m_ep0153,UNCTAD,2026-05-28T03:11:53+00:00,2026-05-28T03:11:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0154,UNCTAD,2026-05-28T03:50:05+00:00,2026-05-28T04:56:34+00:00,3989.0,32,20,2,10,10,D1,D1,D2,True,True,0.0,True,True,128.68,65.0
+UNCTAD__30m_ep0155,UNCTAD,2026-05-28T05:56:19+00:00,2026-05-28T05:56:19+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0156,UNCTAD,2026-05-28T14:09:48+00:00,2026-05-28T14:43:36+00:00,2028.0,42,41,0,1,1,C,C,D2,True,True,37.0,True,False,49.46,2.0
+UNCTAD__30m_ep0157,UNCTAD,2026-05-28T16:17:42+00:00,2026-05-28T18:17:25+00:00,7183.0,75,74,0,1,1,C,C,D2,True,True,63.0,True,False,97.07,5.5
+UNCTAD__30m_ep0158,UNCTAD,2026-05-28T21:58:19+00:00,2026-05-28T21:58:41+00:00,22.0,2,2,0,0,0,C,C,C,False,False,,False,False,22.0,22.0
+UNCTAD__30m_ep0159,UNCTAD,2026-05-28T22:43:30+00:00,2026-05-28T22:50:14+00:00,404.0,4,4,0,0,0,C,C,C,False,False,,False,False,134.67,169.0
+UNCTAD__30m_ep0160,UNCTAD,2026-05-28T23:42:38+00:00,2026-05-28T23:42:38+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0161,UNCTAD,2026-05-29T03:06:33+00:00,2026-05-29T03:06:33+00:00,0.0,2,2,0,0,0,C,C,C,False,False,,False,False,0.0,0.0
+UNCTAD__30m_ep0162,UNCTAD,2026-05-29T03:44:05+00:00,2026-05-29T04:29:17+00:00,2712.0,17,17,0,0,0,C,C,C,False,False,,False,False,169.5,114.0
+UNCTAD__30m_ep0163,UNCTAD,2026-05-29T05:24:24+00:00,2026-05-29T05:52:25+00:00,1681.0,7,2,0,5,5,D2,D2,D2,True,True,0.0,True,True,280.17,221.5
+UNCTAD__30m_ep0164,UNCTAD,2026-05-29T07:28:02+00:00,2026-05-29T07:28:16+00:00,14.0,5,5,0,0,0,C,C,C,False,False,,False,False,3.5,4.0
+UNCTAD__30m_ep0165,UNCTAD,2026-05-29T15:17:06+00:00,2026-05-29T19:34:26+00:00,15440.0,371,187,4,180,180,C,C,D2,True,True,47.0,True,False,41.73,15.0
+UNCTAD__30m_ep0166,UNCTAD,2026-05-29T20:10:34+00:00,2026-05-29T20:16:48+00:00,374.0,3,3,0,0,0,C,C,C,False,False,,False,False,187.0,187.0
+UNCTAD__30m_ep0167,UNCTAD,2026-05-29T20:51:29+00:00,2026-05-29T23:25:23+00:00,9234.0,89,85,1,3,3,C,C,D2,True,True,4.0,True,False,104.93,3.5
+UNCTAD__30m_ep0168,UNCTAD,2026-05-30T03:56:16+00:00,2026-05-30T04:35:21+00:00,2345.0,22,10,1,11,11,C,D2,D2,True,True,1.0,True,True,111.67,29.0
+UNCTAD__30m_ep0169,UNCTAD,2026-05-30T05:40:05+00:00,2026-05-30T08:38:38+00:00,10713.0,327,224,0,103,103,C,D2,D2,True,True,20.0,True,True,32.86,8.5
+UNCTAD__30m_ep0170,UNCTAD,2026-05-30T11:07:29+00:00,2026-05-30T12:20:21+00:00,4372.0,130,129,0,1,1,C,C,D2,True,True,17.0,True,False,33.89,2.0
+UNCTAD__30m_ep0171,UNCTAD,2026-05-30T18:37:27+00:00,2026-05-30T20:04:28+00:00,5221.0,68,12,0,56,56,C,D2,D2,True,True,1.0,True,True,77.93,50.0
+UNCTAD__30m_ep0172,UNCTAD,2026-05-30T21:45:54+00:00,2026-05-30T22:53:22+00:00,4048.0,19,9,0,10,10,C,D2,D2,True,True,4.0,True,True,224.89,101.0
+UNCTAD__30m_ep0173,UNCTAD,2026-05-30T23:25:41+00:00,2026-05-30T23:25:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0174,UNCTAD,2026-05-31T08:56:23+00:00,2026-05-31T08:56:23+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0175,UNCTAD,2026-05-31T14:34:16+00:00,2026-05-31T16:39:42+00:00,7526.0,215,157,1,57,57,C,D2,D2,True,True,67.0,True,True,35.17,8.0
+UNCTAD__30m_ep0176,UNCTAD,2026-06-01T03:14:40+00:00,2026-06-01T03:49:46+00:00,2106.0,167,149,6,12,12,C,C,D2,True,True,9.0,True,False,12.69,2.5
+UNCTAD__30m_ep0177,UNCTAD,2026-06-01T04:22:06+00:00,2026-06-01T04:22:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0178,UNCTAD,2026-06-01T05:51:17+00:00,2026-06-01T05:51:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0179,UNCTAD,2026-06-01T06:51:31+00:00,2026-06-01T06:51:31+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0180,UNCTAD,2026-06-01T07:42:08+00:00,2026-06-01T10:53:38+00:00,11490.0,199,194,0,5,5,C,C,D2,True,True,25.0,True,False,58.03,11.5
+UNCTAD__30m_ep0181,UNCTAD,2026-06-01T11:47:16+00:00,2026-06-01T12:44:44+00:00,3448.0,22,13,0,9,9,C,D2,D2,True,True,5.0,True,True,164.19,4.0
+UNCTAD__30m_ep0182,UNCTAD,2026-06-01T13:50:35+00:00,2026-06-01T14:04:51+00:00,856.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,856.0,856.0
+UNCTAD__30m_ep0183,UNCTAD,2026-06-01T22:57:58+00:00,2026-06-01T23:08:10+00:00,612.0,8,0,8,0,0,D1,D1,D1,True,False,0.0,False,True,87.43,50.0
+UNCTAD__30m_ep0184,UNCTAD,2026-06-02T00:28:36+00:00,2026-06-02T00:32:53+00:00,257.0,2,2,0,0,0,C,C,C,False,False,,False,False,257.0,257.0
+UNCTAD__30m_ep0185,UNCTAD,2026-06-02T01:59:50+00:00,2026-06-02T02:02:04+00:00,134.0,2,2,0,0,0,C,C,C,False,False,,False,False,134.0,134.0
+UNCTAD__30m_ep0186,UNCTAD,2026-06-02T05:18:08+00:00,2026-06-02T06:26:53+00:00,4125.0,12,12,0,0,0,C,C,C,False,False,,False,False,375.0,227.0
+UNCTAD__30m_ep0187,UNCTAD,2026-06-02T07:16:26+00:00,2026-06-02T07:17:41+00:00,75.0,2,2,0,0,0,C,C,C,False,False,,False,False,75.0,75.0
+UNCTAD__30m_ep0188,UNCTAD,2026-06-02T07:52:15+00:00,2026-06-02T07:52:15+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0189,UNCTAD,2026-06-02T08:31:31+00:00,2026-06-02T09:39:46+00:00,4095.0,6,2,0,4,4,D2,D2,D2,True,True,0.0,True,True,819.0,771.0
+UNCTAD__30m_ep0190,UNCTAD,2026-06-02T13:21:01+00:00,2026-06-02T13:21:01+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0191,UNCTAD,2026-06-02T13:54:36+00:00,2026-06-02T14:15:55+00:00,1279.0,2,2,0,0,0,C,C,C,False,False,,False,False,1279.0,1279.0
+UNCTAD__30m_ep0192,UNCTAD,2026-06-02T15:23:35+00:00,2026-06-02T15:26:12+00:00,157.0,2,0,0,2,2,D2,D2,D2,True,True,0.0,False,True,157.0,157.0
+UNCTAD__30m_ep0193,UNCTAD,2026-06-02T17:02:28+00:00,2026-06-02T18:08:49+00:00,3981.0,75,50,1,24,24,C,C,D2,True,True,18.0,True,False,53.8,22.5
+UNCTAD__30m_ep0194,UNCTAD,2026-06-02T19:46:48+00:00,2026-06-02T20:19:20+00:00,1952.0,3,3,0,0,0,C,C,C,False,False,,False,False,976.0,976.0
+UNCTAD__30m_ep0195,UNCTAD,2026-06-03T10:53:06+00:00,2026-06-03T12:51:39+00:00,7113.0,246,170,26,50,50,C,C,D2,True,True,26.0,True,False,29.03,20.0
+UNCTAD__30m_ep0196,UNCTAD,2026-06-03T18:45:18+00:00,2026-06-03T19:30:01+00:00,2683.0,16,0,2,14,14,D2,D2,D2,True,True,0.0,False,True,178.87,113.0
+UNCTAD__30m_ep0197,UNCTAD,2026-06-03T20:19:07+00:00,2026-06-03T21:08:19+00:00,2952.0,16,12,1,3,3,D2,D1,D2,True,True,0.0,True,True,196.8,62.0
+UNCTAD__30m_ep0198,UNCTAD,2026-06-04T12:50:47+00:00,2026-06-04T12:50:47+00:00,0.0,2,2,0,0,0,C,C,C,False,False,,False,False,0.0,0.0
+UNCTAD__30m_ep0199,UNCTAD,2026-06-04T13:28:41+00:00,2026-06-04T13:42:47+00:00,846.0,6,6,0,0,0,C,C,C,False,False,,False,False,169.2,165.0
+UNCTAD__30m_ep0200,UNCTAD,2026-06-04T14:36:15+00:00,2026-06-04T15:34:21+00:00,3486.0,60,60,0,0,0,C,C,C,False,False,,False,False,59.08,39.0
+UNCTAD__30m_ep0201,UNCTAD,2026-06-05T05:00:53+00:00,2026-06-05T05:00:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0202,UNCTAD,2026-06-05T07:00:26+00:00,2026-06-05T07:06:09+00:00,343.0,5,5,0,0,0,C,C,C,False,False,,False,False,85.75,15.5
+UNCTAD__30m_ep0203,UNCTAD,2026-06-05T07:44:56+00:00,2026-06-05T11:29:22+00:00,13466.0,169,150,9,10,10,C,C,D2,True,True,6.0,True,False,80.15,6.0
+UNCTAD__30m_ep0204,UNCTAD,2026-06-05T14:10:43+00:00,2026-06-05T14:20:58+00:00,615.0,5,5,0,0,0,C,C,C,False,False,,False,False,153.75,48.5
+UNCTAD__30m_ep0205,UNCTAD,2026-06-06T04:06:39+00:00,2026-06-06T05:58:26+00:00,6707.0,61,41,0,20,20,C,D2,D2,True,True,20.0,True,True,111.78,31.0
+UNCTAD__30m_ep0206,UNCTAD,2026-06-06T18:01:43+00:00,2026-06-06T19:08:46+00:00,4023.0,71,55,0,16,16,C,C,D2,True,True,23.0,True,False,57.47,38.0
+UNCTAD__30m_ep0207,UNCTAD,2026-06-06T20:34:41+00:00,2026-06-06T22:53:23+00:00,8322.0,172,84,4,84,84,C,C,D2,True,True,11.0,True,False,48.67,37.0
+UNCTAD__30m_ep0208,UNCTAD,2026-06-06T23:31:12+00:00,2026-06-06T23:39:37+00:00,505.0,6,6,0,0,0,C,C,C,False,False,,False,False,101.0,136.0
+UNCTAD__30m_ep0209,UNCTAD,2026-06-07T04:12:48+00:00,2026-06-07T04:21:09+00:00,501.0,19,19,0,0,0,C,C,C,False,False,,False,False,27.83,0.5
+UNCTAD__30m_ep0210,UNCTAD,2026-06-07T07:24:42+00:00,2026-06-07T08:06:57+00:00,2535.0,8,8,0,0,0,C,C,C,False,False,,False,False,362.14,89.0
+UNCTAD__30m_ep0211,UNCTAD,2026-06-07T08:45:38+00:00,2026-06-07T08:45:38+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0212,UNCTAD,2026-06-07T11:56:44+00:00,2026-06-07T14:05:10+00:00,7706.0,182,115,3,64,64,C,D2,D2,True,True,59.0,True,True,42.57,3.0
+UNCTAD__30m_ep0213,UNCTAD,2026-06-07T18:30:03+00:00,2026-06-07T19:28:08+00:00,3485.0,10,9,0,1,1,C,C,D2,True,True,1.0,True,False,387.22,175.0
+UNCTAD__30m_ep0214,UNCTAD,2026-06-07T21:28:08+00:00,2026-06-07T21:28:08+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0215,UNCTAD,2026-06-08T12:39:27+00:00,2026-06-08T13:47:33+00:00,4086.0,46,21,3,22,22,C,D2,D2,True,True,9.0,True,True,90.8,57.0
+UNCTAD__30m_ep0216,UNCTAD,2026-06-09T04:13:15+00:00,2026-06-09T05:20:59+00:00,4064.0,260,199,0,61,61,C,C,D2,True,True,59.0,True,False,15.69,6.0
+UNCTAD__30m_ep0217,UNCTAD,2026-06-09T18:34:04+00:00,2026-06-09T18:55:16+00:00,1272.0,15,15,0,0,0,C,C,C,False,False,,False,False,90.86,39.0
+UNCTAD__30m_ep0218,UNCTAD,2026-06-09T23:21:15+00:00,2026-06-10T00:52:08+00:00,5453.0,221,93,13,115,115,C,D2,D2,True,True,24.0,True,True,24.79,12.5
+UNCTAD__30m_ep0219,UNCTAD,2026-06-10T01:27:28+00:00,2026-06-10T01:58:11+00:00,1843.0,5,4,0,1,1,C,C,D2,True,True,2.0,True,False,460.75,549.5
+UNCTAD__30m_ep0220,UNCTAD,2026-06-10T06:01:56+00:00,2026-06-10T06:50:46+00:00,2930.0,17,15,0,2,2,C,C,D2,True,True,2.0,True,False,183.12,6.5
+UNCTAD__30m_ep0221,UNCTAD,2026-06-10T08:30:30+00:00,2026-06-10T08:30:30+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0222,UNCTAD,2026-06-10T14:10:41+00:00,2026-06-10T16:36:52+00:00,8771.0,156,116,10,30,30,C,C,D2,True,True,65.0,True,False,56.59,12.0
+UNCTAD__30m_ep0223,UNCTAD,2026-06-10T17:22:10+00:00,2026-06-10T19:34:52+00:00,7962.0,211,167,1,43,43,C,C,D2,True,True,20.0,True,False,37.91,7.0
+UNCTAD__30m_ep0224,UNCTAD,2026-06-11T02:30:54+00:00,2026-06-11T02:30:54+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0225,UNCTAD,2026-06-11T05:04:55+00:00,2026-06-11T07:31:01+00:00,8766.0,24,22,0,2,2,C,C,D2,True,True,10.0,True,False,381.13,256.0
+UNCTAD__30m_ep0226,UNCTAD,2026-06-11T09:28:25+00:00,2026-06-11T09:28:25+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0227,UNCTAD,2026-06-11T11:30:08+00:00,2026-06-11T11:57:39+00:00,1651.0,13,4,7,2,2,C,D2,D2,True,True,4.0,False,True,137.58,62.0
+UNCTAD__30m_ep0228,UNCTAD,2026-06-11T13:42:41+00:00,2026-06-11T14:09:55+00:00,1634.0,4,4,0,0,0,C,C,C,False,False,,False,False,544.67,4.0
+UNCTAD__30m_ep0229,UNCTAD,2026-06-11T21:33:45+00:00,2026-06-11T21:33:45+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0230,UNCTAD,2026-06-11T22:41:19+00:00,2026-06-12T01:36:06+00:00,10487.0,50,30,0,20,20,C,C,D2,True,True,21.0,True,False,214.02,76.0
+UNCTAD__30m_ep0231,UNCTAD,2026-06-12T17:20:17+00:00,2026-06-12T17:20:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0232,UNCTAD,2026-06-12T20:00:38+00:00,2026-06-12T20:47:33+00:00,2815.0,33,24,0,9,9,C,D2,D2,True,True,22.0,True,True,87.97,13.0
+UNCTAD__30m_ep0233,UNCTAD,2026-06-12T23:01:35+00:00,2026-06-12T23:15:57+00:00,862.0,11,11,0,0,0,C,C,C,False,False,,False,False,86.2,6.5
+UNCTAD__30m_ep0234,UNCTAD,2026-06-13T01:38:02+00:00,2026-06-13T01:52:38+00:00,876.0,2,1,1,0,0,D1,C,D1,True,False,0.0,True,False,876.0,876.0
+UNCTAD__30m_ep0235,UNCTAD,2026-06-13T05:16:51+00:00,2026-06-13T05:55:03+00:00,2292.0,20,20,0,0,0,C,C,C,False,False,,False,False,120.63,47.0
+UNCTAD__30m_ep0236,UNCTAD,2026-06-13T06:32:15+00:00,2026-06-13T09:16:31+00:00,9856.0,696,468,5,223,223,C,D2,D2,True,True,103.0,True,True,14.18,5.0
+UNCTAD__30m_ep0237,UNCTAD,2026-06-13T22:45:13+00:00,2026-06-13T23:36:36+00:00,3083.0,11,11,0,0,0,C,C,C,False,False,,False,False,308.3,224.5
+UNCTAD__30m_ep0238,UNCTAD,2026-06-14T04:27:20+00:00,2026-06-14T05:19:32+00:00,3132.0,25,25,0,0,0,C,C,C,False,False,,False,False,130.5,3.0
+UNCTAD__30m_ep0239,UNCTAD,2026-06-14T06:05:31+00:00,2026-06-14T06:36:15+00:00,1844.0,6,6,0,0,0,C,C,C,False,False,,False,False,368.8,120.0
+UNCTAD__30m_ep0240,UNCTAD,2026-06-14T07:07:50+00:00,2026-06-14T07:07:50+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0241,UNCTAD,2026-06-14T09:06:23+00:00,2026-06-14T13:57:28+00:00,17465.0,233,204,14,15,15,C,C,D2,True,True,73.0,True,False,75.28,25.0
+UNCTAD__30m_ep0242,UNCTAD,2026-06-14T14:33:47+00:00,2026-06-14T17:02:12+00:00,8905.0,30,30,0,0,0,C,C,C,False,False,,False,False,307.07,124.0
+UNCTAD__30m_ep0243,UNCTAD,2026-06-14T17:42:42+00:00,2026-06-14T17:42:56+00:00,14.0,3,3,0,0,0,C,C,C,False,False,,False,False,7.0,7.0
+UNCTAD__30m_ep0244,UNCTAD,2026-06-14T20:24:02+00:00,2026-06-14T20:32:31+00:00,509.0,3,3,0,0,0,C,C,C,False,False,,False,False,254.5,254.5
+UNCTAD__30m_ep0245,UNCTAD,2026-06-15T01:17:37+00:00,2026-06-15T04:35:26+00:00,11869.0,31,31,0,0,0,C,C,C,False,False,,False,False,395.63,233.5
+UNCTAD__30m_ep0246,UNCTAD,2026-06-15T06:01:57+00:00,2026-06-15T11:50:21+00:00,20904.0,407,243,1,163,163,C,C,D2,True,True,73.0,True,False,51.49,18.0
+UNCTAD__30m_ep0247,UNCTAD,2026-06-15T12:22:39+00:00,2026-06-15T12:35:27+00:00,768.0,5,5,0,0,0,C,C,C,False,False,,False,False,192.0,55.0
+UNCTAD__30m_ep0248,UNCTAD,2026-06-15T13:06:24+00:00,2026-06-15T13:42:21+00:00,2157.0,6,6,0,0,0,C,C,C,False,False,,False,False,431.4,267.0
+UNCTAD__30m_ep0249,UNCTAD,2026-06-15T14:39:00+00:00,2026-06-15T14:39:00+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0250,UNCTAD,2026-06-15T15:17:08+00:00,2026-06-15T15:26:45+00:00,577.0,4,4,0,0,0,C,C,C,False,False,,False,False,192.33,225.0
+UNCTAD__30m_ep0251,UNCTAD,2026-06-15T16:35:24+00:00,2026-06-15T17:25:02+00:00,2978.0,3,3,0,0,0,C,C,C,False,False,,False,False,1489.0,1489.0
+UNCTAD__30m_ep0252,UNCTAD,2026-06-15T18:50:35+00:00,2026-06-15T19:08:53+00:00,1098.0,2,2,0,0,0,C,C,C,False,False,,False,False,1098.0,1098.0
+UNCTAD__30m_ep0253,UNCTAD,2026-06-15T19:39:11+00:00,2026-06-15T21:49:25+00:00,7814.0,44,44,0,0,0,C,C,C,False,False,,False,False,181.72,114.0
+UNCTAD__30m_ep0254,UNCTAD,2026-06-15T22:20:31+00:00,2026-06-15T22:23:25+00:00,174.0,3,3,0,0,0,C,C,C,False,False,,False,False,87.0,87.0
+UNCTAD__30m_ep0255,UNCTAD,2026-06-16T00:38:53+00:00,2026-06-16T00:54:33+00:00,940.0,4,4,0,0,0,C,C,C,False,False,,False,False,313.33,94.0
+UNCTAD__30m_ep0256,UNCTAD,2026-06-16T02:28:30+00:00,2026-06-16T02:30:38+00:00,128.0,2,2,0,0,0,C,C,C,False,False,,False,False,128.0,128.0
+UNCTAD__30m_ep0257,UNCTAD,2026-06-16T03:11:21+00:00,2026-06-16T03:27:02+00:00,941.0,3,3,0,0,0,C,C,C,False,False,,False,False,470.5,470.5
+UNCTAD__30m_ep0258,UNCTAD,2026-06-16T04:09:59+00:00,2026-06-16T05:59:40+00:00,6581.0,40,38,1,1,1,C,C,D2,True,True,31.0,True,False,168.74,45.0
+UNCTAD__30m_ep0259,UNCTAD,2026-06-16T06:38:43+00:00,2026-06-16T13:15:57+00:00,23834.0,187,181,0,6,6,C,C,D2,True,True,157.0,True,False,128.14,48.5
+UNCTAD__30m_ep0260,UNCTAD,2026-06-16T13:58:36+00:00,2026-06-16T14:07:03+00:00,507.0,17,17,0,0,0,C,C,C,False,False,,False,False,31.69,1.5
+UNCTAD__30m_ep0261,UNCTAD,2026-06-16T14:47:48+00:00,2026-06-16T16:08:53+00:00,4865.0,67,11,2,54,54,C,C,D2,True,True,1.0,True,False,73.71,1.5
+UNCTAD__30m_ep0262,UNCTAD,2026-06-16T17:48:52+00:00,2026-06-16T17:48:53+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+UNCTAD__30m_ep0263,UNCTAD,2026-06-17T06:41:19+00:00,2026-06-17T13:30:24+00:00,24545.0,65,64,0,1,1,C,C,D2,True,True,59.0,True,False,383.52,233.5
+UNCTAD__30m_ep0264,UNCTAD,2026-06-17T15:20:26+00:00,2026-06-17T15:34:34+00:00,848.0,2,2,0,0,0,C,C,C,False,False,,False,False,848.0,848.0
+UNCTAD__30m_ep0265,UNCTAD,2026-06-17T16:10:21+00:00,2026-06-17T16:14:00+00:00,219.0,4,4,0,0,0,C,C,C,False,False,,False,False,73.0,45.0
+UNCTAD__30m_ep0266,UNCTAD,2026-06-17T19:49:13+00:00,2026-06-17T19:49:13+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0267,UNCTAD,2026-06-18T06:06:39+00:00,2026-06-18T06:06:39+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0268,UNCTAD,2026-06-18T07:38:56+00:00,2026-06-18T15:08:55+00:00,26999.0,432,171,44,217,217,C,C,D2,True,True,39.0,True,False,62.64,10.0
+UNCTAD__30m_ep0269,UNCTAD,2026-06-18T18:08:08+00:00,2026-06-18T18:15:53+00:00,465.0,13,8,3,2,2,C,D2,D2,True,True,3.0,True,True,38.75,30.5
+UNCTAD__30m_ep0270,UNCTAD,2026-06-18T21:43:43+00:00,2026-06-19T05:15:05+00:00,27082.0,381,252,20,109,109,C,C,D2,True,True,13.0,True,False,71.27,9.0
+UNCTAD__30m_ep0271,UNCTAD,2026-06-19T06:00:08+00:00,2026-06-19T06:25:18+00:00,1510.0,2,2,0,0,0,C,C,C,False,False,,False,False,1510.0,1510.0
+UNCTAD__30m_ep0272,UNCTAD,2026-06-19T07:12:52+00:00,2026-06-19T09:44:02+00:00,9070.0,28,28,0,0,0,C,C,C,False,False,,False,False,335.93,200.0
+UNCTAD__30m_ep0273,UNCTAD,2026-06-19T11:11:26+00:00,2026-06-19T13:00:21+00:00,6535.0,66,62,1,3,3,C,C,D2,True,True,44.0,True,False,100.54,12.0
+UNCTAD__30m_ep0274,UNCTAD,2026-06-19T13:30:24+00:00,2026-06-19T18:41:50+00:00,18686.0,90,74,7,9,9,C,C,D2,True,True,2.0,True,False,209.96,31.0
+UNCTAD__30m_ep0275,UNCTAD,2026-06-19T19:39:02+00:00,2026-06-19T20:23:49+00:00,2687.0,4,4,0,0,0,C,C,C,False,False,,False,False,895.67,929.0
+UNCTAD__30m_ep0276,UNCTAD,2026-06-19T21:15:56+00:00,2026-06-19T21:15:56+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0277,UNCTAD,2026-06-19T22:12:29+00:00,2026-06-19T22:14:28+00:00,119.0,2,2,0,0,0,C,C,C,False,False,,False,False,119.0,119.0
+UNCTAD__30m_ep0278,UNCTAD,2026-06-19T22:47:18+00:00,2026-06-19T23:25:34+00:00,2296.0,4,4,0,0,0,C,C,C,False,False,,False,False,765.33,699.0
+UNCTAD__30m_ep0279,UNCTAD,2026-06-20T01:50:26+00:00,2026-06-20T03:54:18+00:00,7432.0,86,81,0,5,5,C,C,D2,True,True,2.0,True,False,87.44,33.0
+UNCTAD__30m_ep0280,UNCTAD,2026-06-20T04:43:40+00:00,2026-06-20T06:56:46+00:00,7986.0,85,85,0,0,0,C,C,C,False,False,,False,False,95.07,28.0
+UNCTAD__30m_ep0281,UNCTAD,2026-06-20T08:29:55+00:00,2026-06-20T11:56:51+00:00,12416.0,64,64,0,0,0,C,C,C,False,False,,False,False,197.08,19.0
+UNCTAD__30m_ep0282,UNCTAD,2026-06-20T16:21:17+00:00,2026-06-20T16:33:58+00:00,761.0,2,2,0,0,0,C,C,C,False,False,,False,False,761.0,761.0
+UNCTAD__30m_ep0283,UNCTAD,2026-06-20T22:53:27+00:00,2026-06-20T22:53:27+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0284,UNCTAD,2026-06-21T03:14:53+00:00,2026-06-21T03:21:54+00:00,421.0,3,0,0,3,3,D2,D2,D2,True,True,0.0,False,True,210.5,210.5
+UNCTAD__30m_ep0285,UNCTAD,2026-06-21T11:06:30+00:00,2026-06-21T11:06:30+00:00,0.0,1,0,0,1,1,D2,D2,D2,True,True,0.0,False,True,,
+UNCTAD__30m_ep0286,UNCTAD,2026-07-02T19:00:56+00:00,2026-07-02T19:00:57+00:00,1.0,2,2,0,0,0,C,C,C,False,False,,False,False,1.0,1.0
+UNCTAD__30m_ep0287,UNCTAD,2026-07-02T19:34:45+00:00,2026-07-02T19:36:52+00:00,127.0,4,4,0,0,0,C,C,C,False,False,,False,False,42.33,47.0
+UNCTAD__30m_ep0288,UNCTAD,2026-07-02T20:31:17+00:00,2026-07-02T20:31:17+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0289,UNCTAD,2026-07-03T20:59:06+00:00,2026-07-03T21:43:06+00:00,2640.0,8,8,0,0,0,C,C,C,False,False,,False,False,377.14,298.0
+UNCTAD__30m_ep0290,UNCTAD,2026-07-05T10:21:58+00:00,2026-07-05T10:21:58+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0291,UNCTAD,2026-07-06T11:38:06+00:00,2026-07-06T11:38:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0292,UNCTAD,2026-08-31T16:43:38+00:00,2026-08-31T16:43:38+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNCTAD__30m_ep0293,UNCTAD,2026-09-09T22:10:25+00:00,2026-09-09T22:10:25+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNM digital library__30m_ep0001,UNM digital library,2026-05-25T19:26:53+00:00,2026-05-25T19:26:53+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNM digital library__30m_ep0002,UNM digital library,2026-05-25T22:09:08+00:00,2026-05-25T22:09:08+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+UNM digital library__30m_ep0003,UNM digital library,2026-05-26T01:13:04+00:00,2026-05-26T01:39:37+00:00,1593.0,6,6,0,0,0,C,C,C,False,False,,False,False,318.6,154.0
+UNM digital library__30m_ep0004,UNM digital library,2026-05-26T02:53:52+00:00,2026-05-26T04:58:59+00:00,7507.0,32,31,1,0,0,C,C,D1,True,False,10.0,True,False,242.16,76.0
+UNM digital library__30m_ep0005,UNM digital library,2026-05-26T05:49:16+00:00,2026-05-26T05:50:10+00:00,54.0,3,3,0,0,0,C,C,C,False,False,,False,False,27.0,27.0
+UNM digital library__30m_ep0006,UNM digital library,2026-05-26T06:24:16+00:00,2026-05-26T07:29:38+00:00,3922.0,29,29,0,0,0,C,C,C,False,False,,False,False,140.07,29.0
+UNM digital library__30m_ep0007,UNM digital library,2026-05-26T08:11:04+00:00,2026-05-26T08:38:55+00:00,1671.0,8,8,0,0,0,C,C,C,False,False,,False,False,238.71,167.0
+UNM digital library__30m_ep0008,UNM digital library,2026-05-26T09:21:10+00:00,2026-05-26T10:30:25+00:00,4155.0,137,136,1,0,0,C,C,D1,True,False,4.0,True,False,30.55,1.0
+UNM digital library__30m_ep0009,UNM digital library,2026-05-26T11:20:14+00:00,2026-05-26T15:45:10+00:00,15896.0,165,56,102,7,7,D2,C,D2,True,True,0.0,True,False,96.93,4.0
+UNM digital library__30m_ep0010,UNM digital library,2026-05-26T16:28:53+00:00,2026-05-26T16:29:00+00:00,7.0,3,3,0,0,0,C,C,C,False,False,,False,False,3.5,3.5
+UNM digital library__30m_ep0011,UNM digital library,2026-05-26T17:59:48+00:00,2026-05-26T17:59:56+00:00,8.0,2,0,2,0,0,D1,D1,D1,True,False,0.0,False,True,8.0,8.0
+UNM digital library__30m_ep0012,UNM digital library,2026-05-26T18:55:24+00:00,2026-05-26T18:55:24+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+UNM digital library__30m_ep0013,UNM digital library,2026-05-26T19:50:10+00:00,2026-05-26T19:58:36+00:00,506.0,38,0,38,0,0,D1,D1,D1,True,False,0.0,False,True,13.68,1.0
+UNM digital library__30m_ep0014,UNM digital library,2026-05-26T23:02:26+00:00,2026-05-26T23:02:26+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+US Census API__30m_ep0001,US Census API,2026-05-12T10:40:52+00:00,2026-05-12T10:40:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+US Census API__30m_ep0002,US Census API,2026-05-24T07:09:00+00:00,2026-05-24T07:09:03+00:00,3.0,2,2,0,0,0,C,C,C,False,False,,False,False,3.0,3.0
+US Census API__30m_ep0003,US Census API,2026-06-03T13:42:57+00:00,2026-06-03T13:42:59+00:00,2.0,2,2,0,0,0,C,C,C,False,False,,False,False,2.0,2.0
+USAspending__30m_ep0001,USAspending,2025-03-05T12:00:46+00:00,2025-03-05T12:00:46+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0002,USAspending,2025-06-02T16:46:06+00:00,2025-06-02T16:46:06+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0003,USAspending,2025-11-25T19:21:21+00:00,2025-11-25T19:21:21+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0004,USAspending,2026-05-23T16:44:37+00:00,2026-05-23T16:44:37+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0005,USAspending,2026-05-24T04:42:12+00:00,2026-05-24T04:42:28+00:00,16.0,2,2,0,0,0,C,C,C,False,False,,False,False,16.0,16.0
+USAspending__30m_ep0006,USAspending,2026-05-25T07:31:46+00:00,2026-05-25T07:32:02+00:00,16.0,7,7,0,0,0,C,C,C,False,False,,False,False,2.67,0.5
+USAspending__30m_ep0007,USAspending,2026-05-26T04:49:30+00:00,2026-05-26T04:49:30+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0008,USAspending,2026-05-26T05:32:25+00:00,2026-05-26T06:29:41+00:00,3436.0,4,4,0,0,0,C,C,C,False,False,,False,False,1145.33,1662.0
+USAspending__30m_ep0009,USAspending,2026-05-26T07:02:41+00:00,2026-05-26T07:02:41+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0010,USAspending,2026-05-26T07:39:08+00:00,2026-05-26T08:36:08+00:00,3420.0,18,18,0,0,0,C,C,C,False,False,,False,False,201.18,68.0
+USAspending__30m_ep0011,USAspending,2026-05-26T09:12:25+00:00,2026-05-26T10:14:07+00:00,3702.0,7,7,0,0,0,C,C,C,False,False,,False,False,617.0,583.0
+USAspending__30m_ep0012,USAspending,2026-05-26T10:56:27+00:00,2026-05-26T11:00:26+00:00,239.0,4,4,0,0,0,C,C,C,False,False,,False,False,79.67,11.0
+USAspending__30m_ep0013,USAspending,2026-05-26T12:27:23+00:00,2026-05-26T12:52:01+00:00,1478.0,4,3,1,0,0,C,D1,D1,True,False,3.0,False,True,492.67,692.0
+USAspending__30m_ep0014,USAspending,2026-05-26T13:38:05+00:00,2026-05-26T13:52:52+00:00,887.0,3,3,0,0,0,C,C,C,False,False,,False,False,443.5,443.5
+USAspending__30m_ep0015,USAspending,2026-05-26T15:26:28+00:00,2026-05-26T15:47:00+00:00,1232.0,3,3,0,0,0,C,C,C,False,False,,False,False,616.0,616.0
+USAspending__30m_ep0016,USAspending,2026-05-27T12:43:57+00:00,2026-05-27T12:43:57+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+USAspending__30m_ep0017,USAspending,2026-05-29T21:42:16+00:00,2026-05-29T21:42:16+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Wellington Botanical Society newsletter__30m_ep0001,Wellington Botanical Society newsletter,2026-05-14T00:32:42+00:00,2026-05-14T00:32:42+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Wellington Botanical Society newsletter__30m_ep0002,Wellington Botanical Society newsletter,2026-05-14T03:22:09+00:00,2026-05-14T03:22:09+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Woodlands House School__30m_ep0001,Woodlands House School,2026-05-10T03:11:52+00:00,2026-05-10T03:11:52+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Woodlands House School__30m_ep0002,Woodlands House School,2026-05-10T06:26:35+00:00,2026-05-10T06:26:36+00:00,1.0,3,3,0,0,0,C,C,C,False,False,,False,False,0.5,0.5
+Woodlands House School__30m_ep0003,Woodlands House School,2026-05-10T14:55:24+00:00,2026-05-10T15:06:23+00:00,659.0,4,4,0,0,0,C,C,C,False,False,,False,False,219.67,45.0
+Woodlands House School__30m_ep0004,Woodlands House School,2026-05-10T18:16:35+00:00,2026-05-10T18:16:40+00:00,5.0,2,2,0,0,0,C,C,C,False,False,,False,False,5.0,5.0
+Woodlands House School__30m_ep0005,Woodlands House School,2026-05-10T20:59:56+00:00,2026-05-10T21:00:52+00:00,56.0,4,4,0,0,0,C,C,C,False,False,,False,False,18.67,21.0
+Woodlands House School__30m_ep0006,Woodlands House School,2026-05-10T22:57:26+00:00,2026-05-10T22:58:03+00:00,37.0,3,3,0,0,0,C,C,C,False,False,,False,False,18.5,18.5
+Woodlands House School__30m_ep0007,Woodlands House School,2026-05-10T23:36:46+00:00,2026-05-10T23:58:14+00:00,1288.0,5,2,3,0,0,C,D1,D1,True,False,1.0,True,True,322.0,299.0
+Woodlands House School__30m_ep0008,Woodlands House School,2026-05-11T00:53:29+00:00,2026-05-11T00:53:58+00:00,29.0,2,2,0,0,0,C,C,C,False,False,,False,False,29.0,29.0
+Woodlands House School__30m_ep0009,Woodlands House School,2026-05-11T02:43:07+00:00,2026-05-11T02:56:15+00:00,788.0,4,4,0,0,0,C,C,C,False,False,,False,False,262.67,373.0
+Woodlands House School__30m_ep0010,Woodlands House School,2026-05-11T03:26:48+00:00,2026-05-11T20:03:59+00:00,59831.0,1798,1404,394,0,0,C,C,D1,True,False,63.0,True,False,33.29,10.0
+Woodlands House School__30m_ep0011,Woodlands House School,2026-05-11T20:52:40+00:00,2026-05-12T00:32:44+00:00,13204.0,229,115,114,0,0,D1,C,D1,True,False,0.0,True,False,57.91,17.0
+Woodlands House School__30m_ep0012,Woodlands House School,2026-05-12T03:02:22+00:00,2026-05-12T03:02:22+00:00,0.0,1,1,0,0,0,C,C,C,False,False,,False,False,,
+Woodlands House School__30m_ep0013,Woodlands House School,2026-05-12T04:49:46+00:00,2026-05-12T05:08:39+00:00,1133.0,5,1,4,0,0,D1,D1,D1,True,False,0.0,True,True,283.25,14.0
+Woodlands House School__30m_ep0014,Woodlands House School,2026-05-12T05:53:19+00:00,2026-05-12T15:24:55+00:00,34296.0,255,118,137,0,0,C,D1,D1,True,False,4.0,True,True,135.02,15.0
+Woodlands House School__30m_ep0015,Woodlands House School,2026-05-12T16:08:25+00:00,2026-05-12T20:35:20+00:00,16015.0,75,33,42,0,0,D1,C,D1,True,False,0.0,True,False,216.42,36.0
+Woodlands House School__30m_ep0016,Woodlands House School,2026-05-12T21:12:09+00:00,2026-05-12T21:13:09+00:00,60.0,4,1,3,0,0,D1,C,D1,True,False,0.0,True,False,20.0,6.0
+Woodlands House School__30m_ep0017,Woodlands House School,2026-05-12T21:52:53+00:00,2026-05-12T22:03:27+00:00,634.0,5,3,2,0,0,D1,C,D1,True,False,0.0,True,False,158.5,50.5
+Woodlands House School__30m_ep0018,Woodlands House School,2026-05-12T23:11:33+00:00,2026-05-12T23:15:41+00:00,248.0,4,2,2,0,0,D1,C,D1,True,False,0.0,True,False,82.67,89.0
+Woodlands House School__30m_ep0019,Woodlands House School,2026-05-13T00:02:19+00:00,2026-05-13T00:21:51+00:00,1172.0,9,6,3,0,0,D1,D1,D1,True,False,0.0,True,True,146.5,15.0
+Woodlands House School__30m_ep0020,Woodlands House School,2026-05-13T01:01:07+00:00,2026-05-13T01:06:42+00:00,335.0,2,0,2,0,0,D1,D1,D1,True,False,0.0,False,True,335.0,335.0
+Woodlands House School__30m_ep0021,Woodlands House School,2026-05-13T01:40:33+00:00,2026-05-13T01:40:33+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,
+Woodlands House School__30m_ep0022,Woodlands House School,2026-05-26T10:09:30+00:00,2026-05-26T10:09:30+00:00,0.0,1,0,1,0,0,D1,D1,D1,True,False,0.0,False,True,,

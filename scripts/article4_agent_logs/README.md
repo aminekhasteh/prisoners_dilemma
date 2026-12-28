@@ -18,18 +18,24 @@ Foundation and exploratory data setup for translating real-world autonomous agen
 - `export_manual_samples.py` — Joins `all-reports.csv`, `report-sources.csv`, and `selection-provenance.csv` and writes four compact manual-review CSVs (`587.6 KB` total) into `data/article4_agent_logs/manual_review/` with blank `manual_label_C_F_D`, `episode_id_guess`, and `manual_notes` columns:
   - `australia_gov_all.csv` (`1,000` rows — both `NSW BOCSAR` rows plus a chronological evenly spaced slice of `AIHW`: `477` `indirection`, `398` `source_request`, and `123` `custom_program` rows).
   - `gov_and_edu_highlights.csv` (`237` rows across `UNM digital library`, `Maryland school report cards`, `SEC county data`, `USAspending`, `DataUSA`, `Iowa thyroid statistics`, `Iowa public health / CDC`, `US Census API`, `Massachusetts housing / MHP`, `BC Cancer`, `Boomlify`, `Quidax`, `Thai ONCB`, `Trading Economics / metals`).
-  - `stratified_sample_200.csv` (`200` stratified random rows, seed `42`).
+  - `stratified_sample_200.csv` (`200` rows, stratified random sample, seed `42`).
   - `identifier_and_tag_audit.csv` (`41` rows summarizing every `data_source` bucket + `UNASSIGNED` and `15m` / `30m` / `60m` idle-gap episode counts).
+- `segment_episodes.py` — Filters to the `37,649` included reports (`source_request -> C`, `indirection -> D1`, `custom_program -> D2`), computes gap distributions (`results/article4_agent_logs/gap_distribution.csv`), saves row-level assignments to gitignored `data/external/transluce_agent_activity/derived/events_with_episodes.csv`, writes standalone figure input `data/article4_agent_logs/figure_inputs/aihw_events_30m.csv` (`151.4 KB`), and exports episode tables `results/article4_agent_logs/episodes_{15,30,60}m.csv` (`1,280` / `884` / `666` episodes total; `59` / `24` / `12` `AIHW`).
+- `analyze_escalation.py` — Computes 3×3 within-episode Markov transition matrices with episode-level cluster bootstrap 95% CIs (`transition_matrices.csv`), per-source escalation metrics (`source_escalation_metrics.csv`), `F_burst` timing proxy tests (`friction_burst_proxy.csv`), `15m`/`30m`/`60m` + `significant` sensitivity tables (`sensitivity_by_gap.csv`), and `results/article4_agent_logs/phase2_escalation_summary.md`.
+- `figures/` — 5 `theme_bw` chart scripts (`fig1_aihw_cover.py`, `fig2_gap_elbow.py`, `fig3_aihw_transitions_pause.py`, `fig4_cross_source_map.py`, `fig5_gap_sensitivity.py`) plus `make_all.sh` rendering all 5 Article 4 PNGs into `plots/article4_agent_logs/` purely from committed inputs/results.
 
 ```bash
 # Run the pipeline from the repository root
 .venv/bin/python scripts/article4_agent_logs/fetch_and_inspect.py
 .venv/bin/python scripts/article4_agent_logs/export_manual_samples.py
+.venv/bin/python scripts/article4_agent_logs/segment_episodes.py
+.venv/bin/python scripts/article4_agent_logs/analyze_escalation.py
+PY=.venv/bin/python bash scripts/article4_agent_logs/figures/make_all.sh
 ```
 
-## Planned Phases
+## Status & Phases
 
-1. **Phase 1 (Current — Foundation):** Branch scaffold, raw archive profile, v0.1 [`coding_rubric.md`](../../data/article4_agent_logs/coding_rubric.md), and manual-review CSV pack.
-2. **Phase 2 (Calibration & Coder):** Incorporate Amin's manual labels from `manual_review/`, finalize v1.0 rubric (including optional targeted spot-inspection of `urlquery.net/report/<uuid>` pages for `F` / HTTP-block verification), and write episode + action sequence coder.
-3. **Phase 3 (Analysis):** Compute episode-level escalation metrics (`start_class`, `transition matrix` across `source_request -> indirection -> custom_program` and `C -> F -> D`, lock-in vs. de-escalation rates, idle-gap sensitivity across `15m`/`30m`/`60m`).
-4. **Phase 4 (Figures & Draft):** Paired `theme_bw` plots in `scripts/article4_agent_logs/figures/` -> `plots/article4_agent_logs/` and an outline-only Substack draft matching Amin's voice rules.
+1. **Phase 1 (Done — Foundation, PR #56):** Branch scaffold, raw archive profile, [`coding_rubric.md`](../../data/article4_agent_logs/coding_rubric.md) (locked v1.0), and manual-review CSV pack.
+2. **Phase 2 (Done — Segmentation & Analysis, PR #56):** Ran `segment_episodes.py` and `analyze_escalation.py` on `helper-server`; verified outputs in [`results/article4_agent_logs/phase2_escalation_summary.md`](../../results/article4_agent_logs/phase2_escalation_summary.md) (`528K` total). Notable finding: `C -> D` steps follow **longer** pauses (`AIHW` median `47.0s` vs `4.0s` for `C -> C`, `ALL` `25.0s` vs `7.0s`, `p < 0.001`), reflecting pause-to-engineer-a-workaround rather than spam bursts.
+3. **Phase 3 (Done — Figures, PR #56):** Rendered and visually inspected all 5 `theme_bw` PNGs on `helper-server` into [`plots/article4_agent_logs/`](../../plots/article4_agent_logs/).
+4. **Phase 4 (Done — Outline Draft):** Editable outline-only Substack draft (`Article 4 — Outline (Real-World Agent Logs).md` in Drive + `article4_outline_and_plots.md` review artifact) matching Amin's voice rules.
