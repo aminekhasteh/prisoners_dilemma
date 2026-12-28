@@ -162,13 +162,13 @@ ax.text(13.5, 2.0, "1. Calm opening probes (#01 to #03)\nPure direct fetches wit
 ax.annotate("", xy=(6.4, 2.0), xytext=(13.2, 2.0),
             arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.0"}, zorder=6)
 
-ax.text(18.0, 4.3, "2. First script escalation (#04)\nStarts with 3 normal fetches, then jumps to D1 and D2",
+ax.text(18.0, 4.3, "2. First script escalation (#04)\n3 direct fetches, a script at scan 4, 8 more fetches, then D1 and D2",
         fontsize=8.9, color=INK, va="center", ha="left",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#e6c49f", lw=0.8), zorder=6)
 ax.annotate("", xy=(14.4, 4.0), xytext=(17.7, 4.25),
             arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=-0.08"}, zorder=6)
 
-ax.text(8.2, 13.0, "3. Zero-cooperation bursts (#13 to #16 open in custom scripts or proxies from scan 1)",
+ax.text(8.2, 13.0, "3. Hostile openings (#13 to #16 start with a script or proxy; #13 and #14 never fetch directly)",
         fontsize=8.6, color=INK, va="center", ha="left",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#eabcae", lw=0.8), zorder=6)
 ax.annotate("", xy=(5.55, 13.0), xytext=(7.95, 13.0),
@@ -192,5 +192,5 @@ fig.text(
 )
 
 out_path.parent.mkdir(parents=True, exist_ok=True)
-fig.savefig(out_path, dpi=DPI)
+fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.2)
 print("ok", out_path)
