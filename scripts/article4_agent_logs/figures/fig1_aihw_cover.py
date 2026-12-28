@@ -85,9 +85,9 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig,
     0.025,
-    "How 24 agent episodes against Australia's AIHW portal unfolded over time",
-    "Each row is one 30-minute-gap episode (4,844 urlquery.net scans, May 18 to June 21, 2026). Episodes up to 34 scans show\n"
-    "every scan in order, while larger waves are cut into 34 windows in order, each holding about the same number of scans.\n"
+    "How 24 bursts of activity against Australia's AIHW portal unfolded over time",
+    "Each row is one burst of activity split at 30-minute quiet gaps (4,844 urlquery.net scans, May 18 to June 21, 2026). Bursts up to\n"
+    "34 scans show every scan in order, while larger ones are cut into 34 windows in order, each holding about the same number of scans.\n"
     "A window is D1 or D2 (whichever is more common) when more than half its scans are, and a small red dot marks any window holding a script.",
     key=None,
     pad=0.52,
@@ -191,12 +191,12 @@ ax.set_xticks([1, 5, 10, 15, 20, 25, 30, 34])
 ax.set_xticklabels(["1", "5", "10", "15", "20", "25", "30", "34"])
 ax.set_yticks([])
 ax.tick_params(axis="x", labelsize=9.8)
-ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows of about equal scan counts for larger waves)", fontsize=10.8, color=INK2, labelpad=7)
+ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows of about equal scan counts for larger bursts)", fontsize=10.8, color=INK2, labelpad=7)
 
 fig.text(
     0.025,
     0.14 / H,
-    "Episodes are lower-bound task bursts split on 30-minute quiet gaps (timestamps in UTC). Out of 24 AIHW episodes, 66.7% start in C, 79.2% escalate to D1 or D2, and 58.3% deploy custom code.",
+    "A burst can mix scans from more than one sender (timestamps in UTC). Out of 24 AIHW bursts, 66.7% start in C, 79.2% move to D1 or D2, and 58.3% include a custom script.",
     fontsize=8.9,
     color=MUTED,
     va="bottom",

@@ -71,8 +71,8 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig,
     0.035,
-    "Agents lock into workarounds on AIHW, and pause longer right before escalating",
-    "Left shows step-to-step transition probabilities within AIHW episodes (30m cutoff, 95% episode-bootstrap CIs).\n"
+    "Activity on AIHW tends to stay in workarounds, with longer gaps before escalating",
+    "Left shows step-to-step transition probabilities within AIHW bursts of activity (30m cutoff, 95% burst-bootstrap CIs).\n"
     "Right compares median seconds between steady C to C fetches versus C to D1/D2 escalation steps.",
     key=None,
     pad=0.42,
@@ -109,7 +109,7 @@ ax1.set_yticks([0, 1, 2])
 ax1.set_yticklabels(STATE_NAMES, fontsize=9.6)
 ax1.set_xlabel("Next scan state (t + 1)", fontsize=10.6, color=INK2, labelpad=7)
 ax1.set_ylabel("Current scan state (t)", fontsize=10.6, color=INK2, labelpad=6)
-ax1.set_title("AIHW within-episode transitions (77.6% lock-in)", fontsize=11.3, fontweight="bold", color=INK, pad=10)
+ax1.set_title("AIHW within-burst transitions (77.6% stay in D1/D2)", fontsize=11.3, fontweight="bold", color=INK, pad=10)
 
 # Right panel: Dumbbell chart of median pause (C -> C vs C -> D)
 ax2 = fig.add_axes([0.605, BOTTOM / H, 0.36, PANEL_H])
@@ -164,7 +164,7 @@ ax2.set_title("Longer pause before escalating (all p <= 0.0013)", fontsize=11.3,
 fig.text(
     0.035,
     0.15 / H,
-    "Dashed red box marks transitions staying in D1 or D2 (1,435 of 1,849 steps = 77.6%). Longer pre-escalation pauses suggest time spent building a relay or script rather than rapid spam.",
+    "Dashed red box marks transitions staying in D1 or D2 (1,435 of 1,849 steps = 77.6%). Back-to-back scans may come from different senders, so these describe the activity, not single agents.",
     fontsize=8.8,
     color=MUTED,
     va="bottom",

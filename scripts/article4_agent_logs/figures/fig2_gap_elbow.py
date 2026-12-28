@@ -64,9 +64,9 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig,
     0.04,
-    "Almost all consecutive scans fire within minutes, leaving a clear 30-minute elbow",
+    "Almost all back-to-back scans on a site come within minutes of each other",
     "Share of consecutive within-target time gaps falling in each log-spaced interval across Australia's AIHW (4,843 gaps)\n"
-    "and all 40 targets combined (37,609 gaps). Gaps past the cutoff start a new lower-bound episode.",
+    "and all 40 targets combined (37,609 gaps). A gap over 30 minutes starts a new burst of activity.",
     key=None,
     pad=0.46,
 )
@@ -95,9 +95,9 @@ bars_aihw = ax.bar(xs + w / 2, aihw["pct"].to_numpy(), width=w, color=COOP, alph
 
 # Cutoff markers between bins: 15m = 6.5, 30m = 7.5, 60m = 8.5
 cutoffs = [
-    (6.5, "15m cutoff\n(59 AIHW eps)", "#6b6a66", (0, (3, 2.5)), 1.1, 29.5),
-    (7.5, "30m default\n(24 AIHW eps)", "#c83e12", "-", 1.7, 23.0),
-    (8.5, "60m cutoff\n(12 AIHW eps)", "#6b6a66", (0, (3, 2.5)), 1.1, 16.5),
+    (6.5, "15m cutoff\n(59 AIHW bursts)", "#6b6a66", (0, (3, 2.5)), 1.1, 29.5),
+    (7.5, "30m default\n(24 AIHW bursts)", "#c83e12", "-", 1.7, 23.0),
+    (8.5, "60m cutoff\n(12 AIHW bursts)", "#6b6a66", (0, (3, 2.5)), 1.1, 16.5),
 ]
 for cx, ctxt, col, ls, lw_c, ty in cutoffs:
     ax.axvline(cx, color=col, ls=ls, lw=lw_c, zorder=4)
@@ -131,7 +131,7 @@ ax.annotate(
 ax.text(
     9.65,
     8.2,
-    "New-episode zone (>30m)\nOnly 0.5% of AIHW gaps\nand 2.2% of all gaps",
+    "New-burst zone (>30m)\nOnly 0.5% of AIHW gaps\nand 2.2% of all gaps",
     fontsize=9.0,
     color="#8f3415",
     ha="center",
