@@ -46,7 +46,9 @@ mat_cnt = np.zeros((3, 3), dtype=int)
 for i, sf in enumerate(STATES):
     for j, st in enumerate(STATES):
         row = aihw_t[(aihw_t["from_state"] == sf) & (aihw_t["to_state"] == st)].iloc[0]
-        mat_p[i, j] = float(row["prob"]) * 100.0
+        # Recompute from counts: the CSV's prob is already rounded to 4 places, and rounding it
+        # again for the label gives 47.1% for D2 -> D2 where 174 / 369 = 47.2%.
+        mat_p[i, j] = 100.0 * int(row["count"]) / int(row["row_total"])
         mat_lo[i, j] = float(row["ci_lo_95"]) * 100.0
         mat_hi[i, j] = float(row["ci_hi_95"]) * 100.0
         mat_cnt[i, j] = int(row["count"])
