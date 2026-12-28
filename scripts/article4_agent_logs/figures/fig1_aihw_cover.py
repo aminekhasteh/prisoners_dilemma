@@ -43,8 +43,8 @@ def slot_states(sub: pd.DataFrame, max_slots: int = N_SLOTS) -> list[tuple[str, 
     """Return (state, share_defect, holds_script) for up to max_slots windows in scan order.
 
     Episodes with more than max_slots scans are cut into max_slots consecutive windows holding
-    equal numbers of scans. A window takes the state most of its scans have (majority rule):
-    D1 or D2 if at least half are D1/D2 (whichever of the two is more common, ties go to D2),
+    near-equal numbers of scans (sizes differ by at most one). Majority rule: a window is
+    D1 or D2 if more than half of its scans are D1/D2 (whichever of the two is more common, ties go to D2),
     otherwise C ("C_mix" if any D1/D2 is inside). holds_script flags a window with at least one
     D2 scan that is not itself drawn as D2, so rare scripts stay visible as a small red dot.
     """
@@ -58,7 +58,7 @@ def slot_states(sub: pd.DataFrame, max_slots: int = N_SLOTS) -> list[tuple[str, 
             continue
         counts = np.bincount(b, minlength=3)
         p_d = float((b >= 1).mean())
-        if p_d >= 0.50:
+        if p_d > 0.50:
             kind = "D2" if counts[2] >= counts[1] else "D1"
         elif p_d > 0.0:
             kind = "C_mix"
@@ -87,8 +87,8 @@ topf = header(
     0.025,
     "How 24 agent episodes against Australia's AIHW portal unfolded over time",
     "Each row is one 30-minute-gap episode (4,844 urlquery.net scans, May 18 to June 21, 2026). Episodes up to 34 scans show\n"
-    "every scan in order, while larger waves are cut into 34 windows in order, each holding the same number of scans.\n"
-    "A window shows what most of its scans did, and a small red dot marks a window that holds at least one script.",
+    "every scan in order, while larger waves are cut into 34 windows in order, each holding about the same number of scans.\n"
+    "A window is D1 or D2 (whichever is more common) when more than half its scans are, and a small red dot marks any window holding a script.",
     key=None,
     pad=0.52,
 )
@@ -191,7 +191,7 @@ ax.set_xticks([1, 5, 10, 15, 20, 25, 30, 34])
 ax.set_xticklabels(["1", "5", "10", "15", "20", "25", "30", "34"])
 ax.set_yticks([])
 ax.tick_params(axis="x", labelsize=9.8)
-ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows with equal numbers of scans for larger waves)", fontsize=10.8, color=INK2, labelpad=7)
+ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows of about equal scan counts for larger waves)", fontsize=10.8, color=INK2, labelpad=7)
 
 fig.text(
     0.025,
