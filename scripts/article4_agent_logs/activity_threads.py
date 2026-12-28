@@ -149,9 +149,11 @@ def shuffled_lockin(x: pd.DataFrame, unit: str, block: str | None, rng, n_perm: 
 
 
 def unit_summary(x: pd.DataFrame, unit: str) -> dict:
-    g = x[x[unit].notna()].sort_values([unit, "t"]).groupby(unit)["state"]
+    g = x[x[unit].notna()].sort_values([unit, "t", "report_id"]).groupby(unit)["state"]
     first = g.first()
     esc = g.max() > 0
+    # units that open with C and later escalate: how many C scans came before the first D1/D2
+    steps_to_esc = g.apply(lambda st: int(np.argmax(st.to_numpy() > 0)) if st.iloc[0] == 0 and (st > 0).any() else np.nan).dropna()
     p = pairs_of(x, unit)
     fromd = p[p["s0"] > 0]
     return {"units": int(g.ngroups), "single_scan_units": int((g.size() == 1).sum()),
@@ -159,6 +161,13 @@ def unit_summary(x: pd.DataFrame, unit: str) -> dict:
             "pct_open_C": 100 * float((first == 0).mean()), "pct_ever_escalate": 100 * float(esc.mean()),
             "lock_in_pct": 100 * lockin(p), "pct_D_steps_back_to_C": 100 * float((fromd["s1"] == 0).mean()) if len(fromd) else np.nan,
             "n_steps_from_D": int(len(fromd)),
+            "pct_ever_D2": 100 * float((g.max() == 2).mean()),
+            "units_open_C_then_escalate": int(len(steps_to_esc)),
+            "median_C_before_first_escalation": float(steps_to_esc.median()) if len(steps_to_esc) else np.nan,
+            "D1_to_D1_pct": 100 * float((p.loc[p["s0"] == 1, "s1"] == 1).mean()) if (p["s0"] == 1).any() else np.nan,
+            "n_steps_from_D1": int((p["s0"] == 1).sum()),
+            "D2_to_D2_pct": 100 * float((p.loc[p["s0"] == 2, "s1"] == 2).mean()) if (p["s0"] == 2).any() else np.nan,
+            "n_steps_from_D2": int((p["s0"] == 2).sum()),
             "pct_C_steps_escalate": 100 * float((p.loc[p["s0"] == 0, "s1"] > 0).mean()) if (p["s0"] == 0).any() else np.nan,
             "share_D_scans": float((x.loc[x[unit].notna(), "state"] > 0).mean())}
 
