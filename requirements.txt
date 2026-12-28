@@ -8,6 +8,8 @@ pyarrow==25.0.1
 pypdf>=5.0
 scikit-learn==1.9.1
 scipy>=1.14
+statsmodels>=0.14
+diptest>=0.8
 shap==0.52.0
 xgboost==3.4.1
 anthropic>=2.13
