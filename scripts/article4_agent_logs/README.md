@@ -22,6 +22,9 @@ Foundation and exploratory data setup for translating real-world autonomous agen
   - `identifier_and_tag_audit.csv` (`41` rows summarizing every `data_source` bucket + `UNASSIGNED` and `15m` / `30m` / `60m` idle-gap episode counts).
 - `segment_episodes.py` — Filters to the `37,649` included reports (`source_request -> C`, `indirection -> D1`, `custom_program -> D2`), computes gap distributions (`results/article4_agent_logs/gap_distribution.csv`), saves row-level assignments to gitignored `data/external/transluce_agent_activity/derived/events_with_episodes.csv`, writes standalone figure input `data/article4_agent_logs/figure_inputs/aihw_events_30m.csv` (`151.4 KB`), and exports episode tables `results/article4_agent_logs/episodes_{15,30,60}m.csv` (`1,280` / `884` / `666` episodes total; `59` / `24` / `12` `AIHW`).
 - `analyze_escalation.py` — Computes 3×3 within-episode Markov transition matrices with episode-level cluster bootstrap 95% CIs (`transition_matrices.csv`), per-source escalation metrics (`source_escalation_metrics.csv`), `F_burst` timing proxy tests (`friction_burst_proxy.csv`), `15m`/`30m`/`60m` + `significant` sensitivity tables (`sensitivity_by_gap.csv`), and `results/article4_agent_logs/phase2_escalation_summary.md`.
+- `validate_segmentation.py` — Tests whether idle-gap episodes can stand in for separate agents (gap mixtures and dip test, reset-after-pause curve, boundary shift test, simulated logs with known agents plus approximate Bayesian computation) and retests the pause before escalating with episode-respecting tests, for AIHW, UNM digital library and DataUSA. Also compares behaviour across the three sites by permuting whole episodes. Writes `results/article4_agent_logs/validation/` (summary in its `README.md`). About 4 minutes on 4 cores.
+- `fetch_scan_pages.py` — Downloads the public urlquery.net page behind each report of the three incident sites (5,362 pages, about 25 minutes) into gitignored `data/external/transluce_agent_activity/report_pages/`.
+- `fingerprint_checks.py` — Reads those pages (submitted URL, decoded base64 payloads, tunnel and webhook endpoints, sender page titles), writes `data/article4_agent_logs/scan_fingerprints.csv` (sender IP addresses in hostnames replaced by client-A, client-B...) and fingerprint tests into `results/article4_agent_logs/validation/`.
 - `figures/` — 5 `theme_bw` chart scripts (`fig1_aihw_cover.py`, `fig2_gap_elbow.py`, `fig3_aihw_transitions_pause.py`, `fig4_cross_source_map.py`, `fig5_gap_sensitivity.py`) plus `make_all.sh` rendering all 5 Article 4 PNGs into `plots/article4_agent_logs/` purely from committed inputs/results.
 
 ```bash
@@ -31,6 +34,9 @@ Foundation and exploratory data setup for translating real-world autonomous agen
 .venv/bin/python scripts/article4_agent_logs/segment_episodes.py
 .venv/bin/python scripts/article4_agent_logs/analyze_escalation.py
 PY=.venv/bin/python bash scripts/article4_agent_logs/figures/make_all.sh
+.venv/bin/python scripts/article4_agent_logs/validate_segmentation.py
+.venv/bin/python scripts/article4_agent_logs/fetch_scan_pages.py
+.venv/bin/python scripts/article4_agent_logs/fingerprint_checks.py
 ```
 
 ## Status & Phases
