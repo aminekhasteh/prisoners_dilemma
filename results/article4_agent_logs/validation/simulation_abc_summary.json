@@ -1,0 +1,22 @@
+{
+  "observed":{
+    "E15":58,
+    "E30":23,
+    "E60":11,
+    "gaps_over_15min":57
+  },
+  "n_sims":20000,
+  "n_accepted":100,
+  "accepted_agents_median":39.0,
+  "accepted_agents_90pct":[
+    16.0,
+    129.75
+  ],
+  "accepted_share_episodes_le_agents":0.84,
+  "accepted_ari_median":0.363041364,
+  "accepted_ari_90pct":[
+    0.1978105306,
+    0.5305617742
+  ],
+  "spearman_agents_vs_episodes_all_sims":-0.3970811401
+}

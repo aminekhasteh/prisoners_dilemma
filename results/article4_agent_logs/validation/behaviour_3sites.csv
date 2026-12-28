@@ -1,0 +1,34 @@
+cut_min,site,episodes,single_scan_episodes,pct_start_C,pct_ever_escalate,lock_in_pct_D_to_D,n_steps_from_D,pct_C_steps_that_escalate,metric,chi2,p_permute_episodes
+15,AIHW,59.0,7.0,67.79661016949152,64.40677966101694,77.729494839761,1841.0,13.790760869565217,,,
+15,UNM digital library,25.0,7.0,64.0,48.0,93.79310344827586,145.0,3.11284046692607,,,
+15,DataUSA,23.0,11.0,91.30434782608695,17.391304347826086,81.81818181818181,11.0,5.2631578947368425,,,
+15,"3-site test, all episodes",,,,,,,,start_C,5.55768240903669,0.06646676661669165
+15,"3-site test, multi-scan episodes",,,,,,,,start_C,3.265982904851026,0.1934032983508246
+15,"3-site test, all episodes",,,,,,,,ever_escalate,14.712853062552709,0.0004997501249375312
+15,"3-site test, multi-scan episodes",,,,,,,,ever_escalate,9.54930783431234,0.010994502748625687
+15,"3-site test, all episodes",,,,,,,,lock_in,20.903049880519376,0.5257371314342829
+15,"3-site test, multi-scan episodes",,,,,,,,lock_in,20.903049880519376,0.5027486256871564
+15,"3-site test, all episodes",,,,,,,,C_step_escalates,27.098547224635535,0.2748625687156422
+15,"3-site test, multi-scan episodes",,,,,,,,C_step_escalates,27.098547224635535,0.27936031984008
+30,AIHW,24.0,2.0,66.66666666666666,79.16666666666666,77.60951865873444,1849.0,13.901043419724,,,
+30,UNM digital library,14.0,4.0,64.28571428571429,50.0,92.61744966442953,149.0,3.787878787878788,,,
+30,DataUSA,17.0,11.0,94.11764705882352,17.647058823529413,75.0,12.0,6.451612903225806,,,
+30,"3-site test, all episodes",,,,,,,,start_C,4.993716997994467,0.08095952023988005
+30,"3-site test, multi-scan episodes",,,,,,,,start_C,3.03813896349713,0.2868565717141429
+30,"3-site test, all episodes",,,,,,,,ever_escalate,15.165798745039904,0.0009995002498750624
+30,"3-site test, multi-scan episodes",,,,,,,,ever_escalate,8.267288266339449,0.017491254372813594
+30,"3-site test, all episodes",,,,,,,,lock_in,18.63048364973295,0.665167416291854
+30,"3-site test, multi-scan episodes",,,,,,,,lock_in,18.63048364973295,0.6196901549225388
+30,"3-site test, all episodes",,,,,,,,C_step_escalates,24.363264442613666,0.5542228885557221
+30,"3-site test, multi-scan episodes",,,,,,,,C_step_escalates,24.363264442613666,0.5392303848075962
+60,AIHW,12.0,2.0,75.0,66.66666666666666,77.56202804746493,1854.0,13.935527199462726,,,
+60,UNM digital library,6.0,3.0,50.0,66.66666666666666,92.0,150.0,4.428044280442805,,,
+60,DataUSA,14.0,11.0,92.85714285714286,21.428571428571427,75.0,12.0,6.153846153846154,,,
+60,"3-site test, all episodes",,,,,,,,start_C,4.623673468481428,0.0879560219890055
+60,"3-site test, multi-scan episodes",,,,,,,,start_C,1.2444444427437036,0.7721139430284858
+60,"3-site test, all episodes",,,,,,,,ever_escalate,6.471708682385592,0.050474762618690654
+60,"3-site test, multi-scan episodes",,,,,,,,ever_escalate,0.3555555559140741,1.0
+60,"3-site test, all episodes",,,,,,,,lock_in,17.30453899279173,0.7191404297851074
+60,"3-site test, multi-scan episodes",,,,,,,,lock_in,17.30453899279173,0.6866566716641679
+60,"3-site test, all episodes",,,,,,,,C_step_escalates,22.596278623728626,0.68015992003998
+60,"3-site test, multi-scan episodes",,,,,,,,C_step_escalates,22.596278623728626,0.6956521739130435
