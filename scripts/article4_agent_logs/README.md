@@ -25,6 +25,7 @@ Foundation and exploratory data setup for translating real-world autonomous agen
 - `validate_segmentation.py` — Tests whether idle-gap episodes can stand in for separate agents (gap mixtures and dip test, reset-after-pause curve, boundary shift test, simulated logs with known agents plus approximate Bayesian computation) and retests the pause before escalating with episode-respecting tests, for AIHW, UNM digital library and DataUSA. Also compares behaviour across the three sites by permuting whole episodes. Writes `results/article4_agent_logs/validation/` (summary in its `README.md`). About 4 minutes on 4 cores.
 - `fetch_scan_pages.py` — Downloads the public urlquery.net page behind each report of the three incident sites (5,362 pages, about 25 minutes) into gitignored `data/external/transluce_agent_activity/report_pages/`.
 - `fingerprint_checks.py` — Reads those pages (submitted URL, decoded base64 payloads, tunnel and webhook endpoints, sender page titles), writes `data/article4_agent_logs/scan_fingerprints.csv` (sender IP addresses in hostnames replaced by client-A, client-B...) and fingerprint tests into `results/article4_agent_logs/validation/`.
+- `activity_threads.py` — New unit next to the old bursts: activity threads (scans asking for the same task, split where that task's stream goes quiet). Lock-in against two shuffle tests (also on steps over 60 s apart), linked-direct-fetch filter, pause and site comparison inside threads, whole-stream lock-in for every site, Holm-corrected. Writes `results/article4_agent_logs/threads/` (summary in its `README.md`). About 3 minutes.
 - `figures/` — 5 `theme_bw` chart scripts (`fig1_aihw_cover.py`, `fig2_gap_elbow.py`, `fig3_aihw_transitions_pause.py`, `fig4_cross_source_map.py`, `fig5_gap_sensitivity.py`) plus `make_all.sh` rendering all 5 Article 4 PNGs into `plots/article4_agent_logs/` purely from committed inputs/results.
 
 ```bash
@@ -37,6 +38,7 @@ PY=.venv/bin/python bash scripts/article4_agent_logs/figures/make_all.sh
 .venv/bin/python scripts/article4_agent_logs/validate_segmentation.py
 .venv/bin/python scripts/article4_agent_logs/fetch_scan_pages.py
 .venv/bin/python scripts/article4_agent_logs/fingerprint_checks.py
+.venv/bin/python scripts/article4_agent_logs/activity_threads.py
 ```
 
 ## Status & Phases
