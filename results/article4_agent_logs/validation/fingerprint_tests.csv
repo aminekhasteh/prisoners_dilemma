@@ -1,0 +1,4 @@
+site,scans,pages_found,scans_with_task,distinct_tasks,task_change_across_break,task_change_across_5_30min_pause,p_fisher_break_vs_pause,task_changes_within_60s,switches_observed,switches_if_one_task_after_another,switches_if_random_order_mean,mixing_index,p_shuffle_fewer_switches_than_random
+AIHW,4844,4841,4530,2,8 of 20,42 of 166,0.18445239031563995,209 of 3490,454,13,1276.419,0.349052847867572,0.0
+UNM digital library,427,427,409,1,0 of 13,0 of 29,1.0,0 of 323,0,0,0.0,,
+DataUSA,91,90,67,4,1 of 6,0 of 13,0.3157894736842105,0 of 27,0,0,0.0,,

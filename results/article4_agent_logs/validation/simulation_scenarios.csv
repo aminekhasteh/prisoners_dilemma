@@ -1,0 +1,6 @@
+scenario,true_agents,median_episodes_30m,share_runs_episodes_le_agents,median_ari,median_share_episodes_one_agent,median_share_agents_split
+"A: 10 agents one after another, no long pauses",10,10.0,1.0,1.0,1.0,0.0
+"B: 50 agents at random times, no long pauses",50,27.0,1.0,0.6009396673821199,0.5577777777777778,0.0
+"C: 200 agents at random times, no long pauses",200,53.0,1.0,0.37665032765052237,0.2777777777777778,0.0
+"D: 10 agents one after another, 3% of steps are ~45 min pauses",10,124.0,0.0,0.14004791866750535,1.0,0.9
+"E: 50 agents at random times, 3% of steps are ~20 min pauses",50,28.0,1.0,0.4096728507883004,0.525062656641604,0.18
