@@ -57,7 +57,7 @@ topf = header(
     0.04,
     "Step-level persistence and lock-in barely move across 15m, 30m, and 60m cutoffs",
     "Sensitivity check comparing Australia's AIHW (solid lines) against all 40 targets combined (dashed lines) as the quiet-gap\n"
-    "episode boundary doubles from 15 minutes to 30 minutes (default) and 60 minutes.",
+    "burst boundary doubles from 15 minutes to 30 minutes (default) and 60 minutes.",
     [("line", COOP, "Cooperative persistence / start C"), ("line", HARD_D, "Post-defection lock-in / ever escalated"), ("tft", "#6b6a66", "All 40 targets (dashed)")],
     pad=0.54,
 )
@@ -129,14 +129,14 @@ ax2.text(1.0, all_esc[1] - 3.8, f"All targets ever escalate ({all_esc[1]:.1f}% a
 ax2.set_xlim(-0.28, 2.28)
 ax2.set_ylim(20, 100)
 ax2.set_xticks(xs)
-ax2.set_xticklabels(["15m gap\n(1,280 eps)", "30m default\n(884 eps)", "60m gap\n(666 eps)"], fontsize=9.8)
-ax2.set_ylabel("Share of episodes (%)", fontsize=10.6, color=INK2)
-ax2.set_title("Episode-level rates across gap cutoffs", fontsize=11.3, fontweight="bold", color=INK, pad=9)
+ax2.set_xticklabels(["15m gap\n(1,280 bursts)", "30m default\n(884 bursts)", "60m gap\n(666 bursts)"], fontsize=9.8)
+ax2.set_ylabel("Share of bursts (%)", fontsize=10.6, color=INK2)
+ax2.set_title("Burst-level rates across gap cutoffs", fontsize=11.3, fontweight="bold", color=INK, pad=9)
 
 fig.text(
     0.04,
     0.13 / H,
-    "Shaded blue band on left shows the 95% episode-bootstrap CI for AIHW P(C to C). Across all three cutoffs, AIHW lock-in stays between 77.6% and 77.7%.",
+    "Shaded blue band on left shows the 95% burst-bootstrap CI for AIHW P(C to C). Across all three cutoffs, AIHW lock-in stays between 77.6% and 77.7%.",
     fontsize=8.8,
     color=MUTED,
     va="bottom",
