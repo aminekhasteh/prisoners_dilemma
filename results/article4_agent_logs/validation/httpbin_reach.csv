@@ -1,0 +1,13 @@
+host,scans,D1,D2,opened_as_html,contacted_aihw,contacted_mapbox,pct_contacted_aihw
+ALL,1849,1478,371,1746,1336,672,72.3
+httpbun.com,573,451,122,519,413,233,72.1
+eu.httpbin.org,411,342,69,393,320,153,77.9
+pie.dev,374,330,44,353,342,213,91.4
+httpbin.org,186,118,68,180,94,14,50.5
+nghttp2.org,177,163,14,174,151,51,85.3
+httpbingo.org,48,31,17,48,0,0,0.0
+httpbin.ceshiren.com,35,7,28,34,15,8,42.9
+httpbin.dev,34,27,7,34,0,0,0.0
+httpbin.io,8,8,0,8,0,0,0.0
+httpbun-com.translate.goog,2,0,2,2,1,0,50.0
+www.httpbin.org,1,1,0,1,0,0,0.0
