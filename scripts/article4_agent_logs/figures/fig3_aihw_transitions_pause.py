@@ -36,7 +36,7 @@ burst = pd.read_csv(burst_csv)
 
 aihw_t = trans[(trans["scope"] == "AIHW") & (trans["gap_min"] == 30)].copy()
 STATES = ["C", "D1", "D2"]
-STATE_NAMES = ["C\n(direct fetch)", "D1\n(indirection)", "D2\n(custom script)"]
+STATE_NAMES = ["Direct\nfetch", "Proxy", "Custom\nscript"]
 
 mat_p = np.zeros((3, 3))
 mat_lo = np.zeros((3, 3))
@@ -73,7 +73,7 @@ topf = header(
     0.035,
     "Activity on AIHW tends to stay in workarounds, with longer gaps before escalating",
     "Left shows step-to-step transition probabilities within AIHW bursts of activity (30m cutoff, 95% burst-bootstrap CIs).\n"
-    "Right compares median seconds between steady C to C fetches versus C to D1/D2 escalation steps.",
+    "Right compares median seconds between back-to-back direct fetches and a direct fetch followed by a proxy or script.",
     key=None,
     pad=0.42,
 )
@@ -109,7 +109,7 @@ ax1.set_yticks([0, 1, 2])
 ax1.set_yticklabels(STATE_NAMES, fontsize=9.6)
 ax1.set_xlabel("Next scan state (t + 1)", fontsize=10.6, color=INK2, labelpad=7)
 ax1.set_ylabel("Current scan state (t)", fontsize=10.6, color=INK2, labelpad=6)
-ax1.set_title("AIHW within-burst transitions (77.6% stay in D1/D2)", fontsize=11.3, fontweight="bold", color=INK, pad=10)
+ax1.set_title("AIHW within-burst transitions (77.6% stay in proxy or script)", fontsize=11.3, fontweight="bold", color=INK, pad=10)
 
 # Right panel: Dumbbell chart of median pause (C -> C vs C -> D)
 ax2 = fig.add_axes([0.605, BOTTOM / H, 0.36, PANEL_H])
@@ -146,9 +146,9 @@ for idx, row in b30.iterrows():
 
 # Legend inside right panel bottom-right open area
 ax2.scatter([92], [1.15], s=62, marker="o", facecolor=COOP, edgecolor=INK, linewidths=0.8, zorder=5)
-ax2.text(98.5, 1.15, "Steady C to C gap", fontsize=9.1, color=INK2, va="center")
+ax2.text(98.5, 1.15, "Direct to direct gap", fontsize=9.1, color=INK2, va="center")
 ax2.scatter([92], [1.65], s=62, marker="s", facecolor=HARD_D, edgecolor=INK, linewidths=0.8, zorder=5)
-ax2.text(98.5, 1.65, "Pre-escalation C to D gap", fontsize=9.1, color=INK2, va="center")
+ax2.text(98.5, 1.65, "Direct to proxy/script gap", fontsize=9.1, color=INK2, va="center")
 
 ax2.set_xlim(-4, 206)
 ax2.set_ylim(len(b30) - 0.45, -0.55)
@@ -164,7 +164,7 @@ ax2.set_title("Longer pause before escalating (all p <= 0.0013)", fontsize=11.3,
 fig.text(
     0.035,
     0.15 / H,
-    "Dashed red box marks transitions staying in D1 or D2 (1,435 of 1,849 steps = 77.6%). Back-to-back scans may come from different senders, so these describe the activity, not single agents.",
+    "Dashed red box marks transitions staying in proxy or script (1,435 of 1,849 steps = 77.6%). Back-to-back scans may come from different senders, so these describe the activity, not single agents.",
     fontsize=8.8,
     color=MUTED,
     va="bottom",
