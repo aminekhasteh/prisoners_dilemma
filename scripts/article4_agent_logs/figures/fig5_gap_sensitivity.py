@@ -1,8 +1,8 @@
 """Figure 5 — Idle-gap sensitivity check across 15-minute, 30-minute, and 60-minute cutoffs.
 
-Left panel shows step-level Markov persistence P(C -> C) and post-defection lock-in P(stay D1/D2)
+Left panel shows step-level Markov persistence P(C -> C) and lock-in P(stay D1/D2)
 remain virtually invariant across all three cutoffs for both AIHW and all 40 targets combined.
-Right panel shows how merging nearby bursts alters episode-level opening niceness and ever-escalated
+Right panel shows how merging nearby bursts alters burst-level start-in-C and ever-escalated
 rates transparently across 15m (59 AIHW eps), 30m (24 eps), and 60m (12 eps).
 
 Usage:
@@ -55,10 +55,10 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig,
     0.04,
-    "Step-level persistence and lock-in barely move across 15m, 30m, and 60m cutoffs",
+    "Step-level rates barely move across 15m, 30m, and 60m cutoffs",
     "Sensitivity check comparing Australia's AIHW (solid lines) against all 40 targets combined (dashed lines) as the quiet-gap\n"
     "burst boundary doubles from 15 minutes to 30 minutes (default) and 60 minutes.",
-    [("line", COOP, "Cooperative persistence / start C"), ("line", HARD_D, "Post-defection lock-in / ever escalated"), ("tft", "#6b6a66", "All 40 targets (dashed)")],
+    [("line", COOP, "Direct fetch followed by another / start C"), ("line", HARD_D, "Lock-in / ever escalated"), ("tft", "#6b6a66", "All 40 targets (dashed)")],
     pad=0.54,
 )
 
