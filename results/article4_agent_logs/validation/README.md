@@ -111,3 +111,18 @@ of long episodes hold most steps. At 60 min, no difference survives among multi-
 - Can't: how many agents there were, or that an episode is one agent. At AIHW, plausible counts span
   about 16 to 130. "Episodes are a lower bound on agents" is likely but not guaranteed (it failed in 16%
   of matching simulations). The 30-minute cutoff is a convention, not a break in the data.
+
+## 8. Did the httpbin-packed pages run? (`httpbin_reach.csv`, `httpbin_reach_scans.csv`)
+
+Made by `httpbin_reach.py` from the cached scan pages. 1,849 of AIHW's 1,856 D1/D2 scans were
+submitted on httpbin-style services. nghttp2.org counts as one: all of its URLs are under
+`/httpbin/base64/`.
+
+- urlquery's browser got `text/html` back in 1,746 of them (94%), so it opened the decoded page as a
+  web page, not as plain text.
+- In 1,336 (72%) the browser then contacted an aihw.gov.au host, and in 672 (36%) it also loaded
+  Mapbox tiles, which Tableau dashboards fetch once they render.
+- Rates by service: pie.dev 91%, nghttp2.org 85%, eu.httpbin.org 78%, httpbun.com 72%,
+  httpbin.org 51%. httpbingo.org, httpbin.dev and httpbin.io (90 scans) opened as HTML but never
+  contacted AIHW. We didn't check why.
+- Contacting AIHW shows the page ran and reached the site. It doesn't show that data came back.
