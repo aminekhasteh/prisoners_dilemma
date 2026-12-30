@@ -58,7 +58,7 @@ topf = header(
     "Step-level rates barely move across 15m, 30m, and 60m cutoffs",
     "Sensitivity check comparing Australia's AIHW (solid lines) against all 40 targets combined (dashed lines) as the quiet-gap\n"
     "burst boundary doubles from 15 minutes to 30 minutes (default) and 60 minutes.",
-    [("line", COOP, "Direct fetch followed by another / start C"), ("line", HARD_D, "Lock-in / ever escalated"), ("tft", "#6b6a66", "All 40 targets (dashed)")],
+    [("line", COOP, "Direct followed by direct / start direct"), ("line", HARD_D, "Lock-in / ever escalated"), ("tft", "#6b6a66", "All 40 targets (dashed)")],
     pad=0.54,
 )
 
@@ -90,8 +90,8 @@ ax1.plot(xs, aihw_cc, color=COOP, ls="-", lw=2.3, marker="o", ms=7, mfc=COOP, me
 ax1.plot(xs, all_lock, color=HARD_D, ls=(0, (5, 3)), lw=1.8, marker="s", ms=6, mfc="white", mec=HARD_D, mew=1.5, zorder=3)
 ax1.plot(xs, aihw_lock, color=HARD_D, ls="-", lw=2.3, marker="s", ms=7, mfc=HARD_D, mec=INK, mew=0.7, zorder=4)
 
-ax1.text(1.0, all_cc[1] + 2.2, f"All targets P(C to C) {all_cc[1]:.1f}%", ha="center", va="bottom", fontsize=8.9, color=INK2)
-ax1.text(0.45, aihw_cc[1] - 2.2, f"AIHW P(C to C) {aihw_cc[1]:.1f}%", ha="center", va="top", fontsize=9.1, fontweight="bold", color=COOP)
+ax1.text(1.0, all_cc[1] + 2.2, f"All targets direct to direct {all_cc[1]:.1f}%", ha="center", va="bottom", fontsize=8.9, color=INK2)
+ax1.text(0.45, aihw_cc[1] - 2.2, f"AIHW direct to direct {aihw_cc[1]:.1f}%", ha="center", va="top", fontsize=9.1, fontweight="bold", color=COOP)
 ax1.text(1.52, aihw_lock[1] + 1.9, f"AIHW lock-in {aihw_lock[1]:.1f}%", ha="center", va="bottom", fontsize=9.1, fontweight="bold", color=HARD_D)
 ax1.text(1.0, all_lock[1] - 2.6, f"All targets lock-in {all_lock[1]:.1f}%", ha="center", va="top", fontsize=8.9, color=INK2)
 
@@ -121,8 +121,8 @@ ax2.text(1.0, aihw_esc[1] - 3.6, f"{aihw_esc[1]:.1f}% (n={ep_nums[1]})", ha="cen
          bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.88), zorder=5)
 ax2.text(2.0, aihw_esc[2] - 3.4, f"{aihw_esc[2]:.1f}%\n(n={ep_nums[2]})", ha="center", va="top", fontsize=8.4, color=HARD_D)
 
-ax2.text(1.0, all_sc[1] + 2.4, f"All targets start C ({all_sc[1]:.1f}% at 30m)", ha="center", va="bottom", fontsize=8.8, color=INK2)
-ax2.text(1.0, aihw_sc[1] - 3.6, f"AIHW start C ({aihw_sc[1]:.1f}% at 30m)", ha="center", va="top", fontsize=8.9, fontweight="bold", color=COOP)
+ax2.text(1.0, all_sc[1] + 2.4, f"All targets start direct ({all_sc[1]:.1f}% at 30m)", ha="center", va="bottom", fontsize=8.8, color=INK2)
+ax2.text(1.0, aihw_sc[1] - 3.6, f"AIHW start direct ({aihw_sc[1]:.1f}% at 30m)", ha="center", va="top", fontsize=8.9, fontweight="bold", color=COOP)
 ax2.text(2.0, aihw_sc[2] + 2.4, f"{aihw_sc[2]:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color=COOP)
 ax2.text(1.0, all_esc[1] - 3.8, f"All targets ever escalate ({all_esc[1]:.1f}% at 30m)", ha="center", va="top", fontsize=8.8, color=INK2)
 
@@ -136,7 +136,7 @@ ax2.set_title("Burst-level rates across gap cutoffs", fontsize=11.3, fontweight=
 fig.text(
     0.04,
     0.13 / H,
-    "Shaded blue band on left shows the 95% burst-bootstrap CI for AIHW P(C to C). Across all three cutoffs, AIHW lock-in stays between 77.6% and 77.7%.",
+    "Shaded blue band on left shows the 95% burst-bootstrap CI for AIHW direct to direct. Across all three cutoffs, AIHW lock-in stays between 77.6% and 77.7%.",
     fontsize=8.8,
     color=MUTED,
     va="bottom",

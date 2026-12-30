@@ -47,7 +47,7 @@ topf = header(
     0.03,
     "How bursts open and escalate across the busiest targets",
     "Comparison across all 14 named targets with at least 200 scans plus Boomlify (disposable-email signup tool), using 30-minute bursts of activity.\n"
-    "Left shows how bursts open and whether they escalate; right shows step-level lock-in once a burst enters D1 or D2.",
+    "Left shows how bursts open and whether they escalate; right shows step-level lock-in once a burst reaches a proxy or script.",
     key=None,
     pad=0.72,
 )
@@ -58,10 +58,10 @@ leg_ax.set_xlim(0, 100)
 leg_ax.set_ylim(0, 1)
 leg_ax.axis("off")
 for lx, mk, col, txt in [
-    (0.8, "o", COOP, "Bursts starting with a direct fetch (C)"),
-    (31.0, "D", SOFT_D, "Bursts ever escalating (D1 or D2)"),
-    (59.0, "s", HARD_D, "Bursts with custom scripts (D2)"),
-    (84.5, "s", "#7a2613", "Step lock-in P(stay D)"),
+    (0.8, "o", COOP, "Bursts starting with a direct fetch"),
+    (31.0, "D", SOFT_D, "Bursts ever reaching a proxy or script"),
+    (59.0, "s", HARD_D, "Bursts with custom scripts"),
+    (84.5, "s", "#7a2613", "Lock-in (stay in proxy/script)"),
 ]:
     leg_ax.scatter([lx], [0.5], s=56, marker=mk, facecolor=col, edgecolor=INK, linewidths=0.7, clip_on=False)
     leg_ax.text(lx + 1.35, 0.5, txt, fontsize=9.3, color=INK2, va="center", ha="left")
@@ -130,7 +130,7 @@ for idx, row in sub.iterrows():
             zorder=5,
         )
     else:
-        ax2.text(4.0, idx, f"few D steps (n={n_td})", va="center", ha="left", fontsize=8.2, color=MUTED)
+        ax2.text(4.0, idx, f"few proxy/script steps (n={n_td})", va="center", ha="left", fontsize=8.2, color=MUTED)
 
 ax2.axvline(50.0, color="#8a8985", ls=(0, (4, 3)), lw=1.1, zorder=1.5)
 
@@ -151,14 +151,14 @@ ax2.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
 ax2.set_yticks(ys)
 ax2.set_yticklabels([""] * len(sub))
 ax2.tick_params(axis="y", length=0)
-ax2.set_xlabel("Step lock-in P(stay in D1/D2)", fontsize=10.6, color=INK2, labelpad=6)
-ax2.set_title("Lock-in once in D1/D2 (>=10 D steps)", fontsize=11.2, fontweight="bold", color=INK, pad=8)
+ax2.set_xlabel("Lock-in: proxy/script followed by proxy/script", fontsize=10.6, color=INK2, labelpad=6)
+ax2.set_title("Lock-in (>=10 proxy/script steps)", fontsize=11.2, fontweight="bold", color=INK, pad=8)
 
 fig.text(
     0.03,
     0.12 / H,
     "Australia's AIHW has the highest burst escalation rate of the high-volume targets (79.2%, with 58.3% including custom scripts),\n"
-    "whereas Thai NSO (1.2%) and Data for India (5.6%) are almost all direct fetches.",
+    "whereas at Thai NSO (1.2%) and Data for India (5.6%) almost no bursts reach a proxy or script.",
     fontsize=8.8,
     color=MUTED,
     va="bottom",
