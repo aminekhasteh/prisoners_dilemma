@@ -1,4 +1,4 @@
-"""Figure 5b (DRAFT, new method) - AIHW results at 15, 30 and 60 minutes, activity threads next to bursts.
+"""Figure 5b - AIHW results at 15, 30 and 60 minutes, activity threads next to bursts.
 
 Solid lines = activity threads (scans asking for the same task, split at the cutoff); dashed = the old site-wide
 bursts. Left: share of units that open with C and that ever reach D1/D2. Right: lock-in (D1/D2 followed by
@@ -40,9 +40,9 @@ W, H = 13.0, 6.4
 fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.04,
-    "Splitting by task steadies the escalation share; lock-in barely moves (draft, new method)",
+    "Splitting by task steadies the escalation share; lock-in barely moves",
     "Australia's AIHW at three quiet-gap cutoffs. Solid lines are activity threads (same task, split at the cutoff),\n"
-    "dashed lines are the old site-wide bursts.",
+    "dashed lines are site-wide bursts.",
     pad=0.62,
 )
 leg = fig.add_axes([0.04, topf + 0.12 / H, 0.9, 0.28 / H]); leg.axis("off"); leg.set_xlim(0, 100); leg.set_ylim(0, 1)

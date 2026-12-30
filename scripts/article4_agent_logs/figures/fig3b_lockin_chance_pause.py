@@ -1,4 +1,4 @@
-"""Figure 3b (DRAFT, new method) - is AIHW lock-in more than chance, and does the wait come with escalation?
+"""Figure 3b - is AIHW lock-in more than chance, and does the wait come with escalation?
 
 Left: share of D1/D2 scans followed by another D1/D2 scan in the same unit (lock-in), for activity threads and
 the old 30-minute bursts, on all steps and on steps more than 60 s apart. Each row shows the observed value with
@@ -53,7 +53,7 @@ W, H = 13.6, 6.6
 fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.035,
-    "AIHW lock-in beats chance only through fast runs and hour-to-hour shifts (draft, new method)",
+    "AIHW lock-in beats chance only through fast runs and hour-to-hour shifts",
     "Left: how often a proxy or script scan is followed by another proxy or script in the same unit, against two shuffled baselines.\n"
     "Right: median wait before the next scan inside activity threads. Any change of class waits longer, in either direction.",
     pad=0.6,
@@ -108,7 +108,7 @@ ax2.text(104, 1.5, f"p = {p2:.1f}" if p2 >= 0.995 else ptxt(p2), fontsize=8.6, c
 
 fig.text(0.035, 0.03,
          "Holm-corrected permutation tests (5,000 shuffles). Threads = scans asking for the same task, split at 30 quiet minutes; "
-         "bursts = the old site-wide 30-minute split.\nAbove 60 s, a proxy or script is followed by another about as often as that hour's mix predicts. "
+         "bursts = the site-wide 30-minute split.\nAbove 60 s, a proxy or script is followed by another about as often as that hour's mix predicts. "
          f"Waits: {int(pa.loc['C->D vs C->C', 'n_first'])} direct-to-proxy/script, {int(pa.loc['C->D vs C->C', 'n_second']):,} direct-to-direct and "
          f"{int(pa.loc['D->C vs C->D', 'n_first'])} proxy/script-to-direct steps.",
          fontsize=8.8, color=MUTED, va="bottom", linespacing=1.4)
