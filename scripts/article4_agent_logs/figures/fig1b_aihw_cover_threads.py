@@ -1,4 +1,4 @@
-"""Figure 1b (cover, DRAFT, new method) - every AIHW activity thread at the 30-minute cutoff.
+"""Figure 1b (cover) - every AIHW activity thread at the 30-minute cutoff.
 
 One row per activity thread (scans asking for the same task, PBS medicines or Mental health in aged care,
 split where that task's stream is quiet for over 30 minutes): 55 threads, 4,530 scans with a readable task.
@@ -58,9 +58,9 @@ H = 2.55 + ROW * len(th) + 1.15
 fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.025,
-    "How 55 activity threads against Australia's AIHW portal unfolded (draft, new method)",
+    "How 55 activity threads against Australia's AIHW portal unfolded",
     "Each row is one activity thread: scans asking for the same task, split where that task goes quiet for 30 minutes\n"
-    "(4,530 scans whose task could be read, May 18 to June 21, 2026). A thread can still hold more than one sender.\n"
+    "(4,530 scans whose task could be read, June 17 to June 21, 2026). A thread can still hold more than one sender.\n"
     "Threads up to 34 scans show every scan; longer ones are cut into 34 windows of about equal scan counts.",
     pad=0.55,
 )
@@ -107,8 +107,8 @@ n_c = int((x.groupby("thread")["state_rank"].first() == 0).sum())
 n_esc = int((th["n_d1"] + th["n_d2"] > 0).sum())
 n_d2 = int((th["n_d2"] > 0).sum())
 fig.text(0.025, 0.14 / H,
-         f"T = thread, sorted by start time (UTC); # = the old burst it falls in (each thread sits inside one burst). Of 55 threads, {n_c} ({100 * n_c / 55:.0f}%) open with a direct fetch, {n_esc} ({100 * n_esc / 55:.0f}%) "
-         f"ever reach a proxy or script and {n_d2} include a script.\n314 scans with no readable task are left out, so burst #01 (one scan) has no thread.",
+         f"T = thread, sorted by start time (UTC); # = the 30-minute burst it falls in (each thread sits inside one burst).\nOf 55 threads, {n_c} ({100 * n_c / 55:.0f}%) open with a direct fetch, {n_esc} ({100 * n_esc / 55:.0f}%) "
+         f"ever reach a proxy or script and {n_d2} include a script. 314 scans with no readable task are left out, so burst #01 (one scan) has no thread.",
          fontsize=8.9, color=MUTED, va="bottom")
 out_path.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.2)
