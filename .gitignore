@@ -20,3 +20,9 @@ results/**/pairs/
 .env
 *.env
 data/elicitation/raw/fake*
+
+# local agent definitions, worktrees, and rule files
+.agents/
+.claude/worktrees/
+AGENTS.md
+CLAUDE.md
