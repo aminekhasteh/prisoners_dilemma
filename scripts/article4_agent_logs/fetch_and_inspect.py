@@ -52,13 +52,20 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def repo_rel_str(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(paths.REPO_ROOT.resolve()))
+    except ValueError:
+        return path.name
+
+
 def download_archive(url: str, dest: Path, force: bool = False) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and not force:
         size = dest.stat().st_size
         return {
             "url": url,
-            "path": str(dest),
+            "path": repo_rel_str(dest),
             "downloaded_now": False,
             "size_bytes": size,
             "size_mb": round(size / (1024 * 1024), 3),
@@ -83,7 +90,7 @@ def download_archive(url: str, dest: Path, force: bool = False) -> dict:
     size = dest.stat().st_size
     return {
         "url": url,
-        "path": str(dest),
+        "path": repo_rel_str(dest),
         "downloaded_now": True,
         "size_bytes": size,
         "size_mb": round(size / (1024 * 1024), 3),
@@ -542,7 +549,7 @@ def main() -> None:
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "archive": dl,
-        "raw_dir": str(raw_dir),
+        "raw_dir": repo_rel_str(raw_dir),
         "total_extracted_bytes": total_extracted_bytes,
         "total_extracted_mb": round(total_extracted_bytes / (1024 * 1024), 3),
         "files": inventory,
