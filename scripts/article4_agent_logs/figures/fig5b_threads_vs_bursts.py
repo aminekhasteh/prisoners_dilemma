@@ -46,8 +46,8 @@ topf = header(
     pad=0.62,
 )
 leg = fig.add_axes([0.04, topf + 0.12 / H, 0.9, 0.28 / H]); leg.axis("off"); leg.set_xlim(0, 100); leg.set_ylim(0, 1)
-for lx, col, ls, txt in [(0.5, COOP, "-", "Open with C"), (16, SOFT_D, "-", "Ever reach D1/D2"), (34, HARD_D, "-", "Lock-in"),
-                         (46, INK2, "-", "Threads"), (58, INK2, "--", "Bursts")]:
+for lx, col, ls, txt in [(0.5, COOP, "-", "Open with a direct fetch"), (24, SOFT_D, "-", "Ever reach proxy/script"), (46, HARD_D, "-", "Lock-in"),
+                         (58, INK2, "-", "Threads"), (70, INK2, "--", "Bursts")]:
     leg.plot([lx, lx + 3.2], [0.5, 0.5], color=col, ls=ls, lw=2.4, clip_on=False)
     leg.text(lx + 4, 0.5, txt, fontsize=9.6, color=INK2, va="center")
 
@@ -92,7 +92,7 @@ for unit, ls, dx in [("thread", "-", -0.04), ("burst", "--", 0.04)]:
 ax2.text(1, 66.5, "Chance B (mix kept per unit-hour)", ha="center", fontsize=8.8, color=MUTED)
 ax2.set_xticks(list(xs)); ax2.set_xticklabels(xt, fontsize=9.4)
 ax2.set_xlim(-0.3, 2.45); ax2.set_ylim(50, 95)
-ax2.set_ylabel("D1/D2 followed by D1/D2 (%)", fontsize=10.4, color=INK2)
+ax2.set_ylabel("Proxy/script followed by proxy/script (%)", fontsize=10.4, color=INK2)
 ax2.set_title("Lock-in with 95% CIs, against chance", fontsize=11.2, fontweight="bold", color=INK, pad=8)
 
 fig.text(0.04, 0.025,

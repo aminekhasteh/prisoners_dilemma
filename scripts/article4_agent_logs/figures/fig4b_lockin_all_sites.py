@@ -42,7 +42,7 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.03,
     "Every site's workarounds cluster, but beyond a minute only UNCTAD beats its hourly mix (draft)",
-    "Share of D1/D2 scans followed by another D1/D2 scan on the same site, for the 16 sites with at least 10 steps from D.\n"
+    "Share of proxy or script scans followed by another proxy or script on the same site (16 sites with at least 10 such steps).\n"
     "Left: all steps against a shuffle of the whole stream. Right: steps more than 60 s apart against a shuffle within each hour.",
     pad=0.6,
 )
@@ -73,7 +73,7 @@ for prefix, title, x0 in panels:
     ax.set_ylim(len(d) - 0.5, -0.5)
     ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax.set_title(title, fontsize=11, fontweight="bold", color=INK, pad=8)
-    ax.set_xlabel("D1/D2 followed by D1/D2", fontsize=10.2, color=INK2)
+    ax.set_xlabel("Proxy/script followed by proxy/script", fontsize=10.2, color=INK2)
     if prefix == A:
         ax.set_yticks(range(len(d)))
         ax.set_yticklabels([f"{NAMES.get(s, s)}\n{int(n):,} scans" for s, n in zip(d["site"], d["scans"])],
