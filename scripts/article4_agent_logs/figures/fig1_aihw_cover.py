@@ -1,8 +1,8 @@
 """Figure 1 (Cover) — Chronological strip of all 24 AIHW 30-minute episodes (4,844 scans).
 
 Shows every AIHW episode from May 18 to June 21, 2026 as a normalized sequence of up to 36 chronological
-tokens (exact scans when n <= 34; 34 consecutive bins with equal scan counts when n > 34), encoding Cooperate (C, blue circle),
-Soft Defection / Indirection (D1, amber diamond), and Hard Defection / Custom Script (D2, vermilion brick).
+tokens (exact scans when n <= 34; 34 consecutive bins with equal scan counts when n > 34), encoding direct fetch (C, blue circle),
+proxy (D1, amber diamond) and custom script (D2, vermilion square).
 
 Usage:
     python3 fig1_aihw_cover.py data/article4_agent_logs/figure_inputs/aihw_events_30m.csv \
@@ -88,7 +88,7 @@ topf = header(
     "How 24 bursts of activity against Australia's AIHW portal unfolded over time",
     "Each row is one burst of activity split at 30-minute quiet gaps (4,844 urlquery.net scans, May 18 to June 21, 2026). Bursts up to\n"
     "34 scans show every scan in order, while larger ones are cut into 34 windows in order, each holding about the same number of scans.\n"
-    "A window is D1 or D2 (whichever is more common) when more than half its scans are, and a small red dot marks any window holding a script.",
+    "A window shows the more common of proxy or script when over half its scans are, and a red dot marks any window with a script.",
     key=None,
     pad=0.52,
 )
@@ -105,11 +105,11 @@ leg_ax.set_xlim(0, 100)
 leg_ax.set_ylim(0, 1)
 leg_ax.axis("off")
 leg_items = [
-    (0.8, "o", COOP, "Cooperate (direct fetch, C)"),
-    (21.0, "o", "#8fb8e8", "Mostly C window (some D1/D2)"),
-    (42.0, "D", SOFT_D, "Soft defection (proxy, D1)"),
-    (61.5, "s", HARD_D, "Hard defection (custom script, D2)"),
-    (85.0, ".", HARD_D, "Window holds a script"),
+    (0.8, "o", COOP, "Direct fetch"),
+    (19.0, "o", "#8fb8e8", "Mostly direct window"),
+    (40.0, "D", SOFT_D, "Proxy"),
+    (55.0, "s", HARD_D, "Custom script"),
+    (73.0, ".", HARD_D, "Window holds a script"),
 ]
 for lx, mk, col, txt in leg_items:
     if mk == ".":
@@ -153,13 +153,13 @@ for idx, row in ep.iterrows():
     n_d1 = int(row["n_D1"])
     n_d2 = int(row["n_D2"])
     if n_d1 == 0 and n_d2 == 0:
-        tag = f"{n_ev:,} {sw} (100% C)"
+        tag = f"{n_ev:,} {sw} (all direct)"
         tcol = "#235796"
     elif n_d2 > 0:
-        tag = f"{n_ev:,} {sw} ({n_d1} D1, {n_d2} D2)"
+        tag = f"{n_ev:,} {sw} ({n_d1} proxy, {n_d2} script)"
         tcol = "#a83210" if (row["start_state"] != "C" or n_ev >= 290) else INK2
     else:
-        tag = f"{n_ev:,} {sw} ({n_d1} D1)"
+        tag = f"{n_ev:,} {sw} ({n_d1} proxy)"
         tcol = "#8f5c00"
     ax.text(N_SLOTS + 0.85, y, tag, ha="left", va="center", fontsize=8.8,
             fontweight="bold" if is_bold else "normal", color=tcol, clip_on=False)
@@ -167,19 +167,19 @@ for idx, row in ep.iterrows():
 # Editorial callouts inside open right-side space of early/short episodes (zero overlap with short rows!)
 arrow_kw = dict(arrowstyle="-|>,head_length=0.5,head_width=0.28", color=INK, lw=0.95, shrinkA=2, shrinkB=3)
 
-ax.text(13.5, 2.0, "1. Calm opening probes (#01 to #03)\nPure direct fetches with zero workarounds or scripts",
+ax.text(13.5, 2.0, "1. Direct fetches only (#01 to #03)\nNo proxies or scripts",
         fontsize=8.9, color=INK, va="center", ha="left",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#c7d9f0", lw=0.8), zorder=6)
 ax.annotate("", xy=(6.4, 2.0), xytext=(13.2, 2.0),
             arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.0"}, zorder=6)
 
-ax.text(18.0, 4.3, "2. First script escalation (#04)\n3 direct fetches, a script at scan 4, 8 more fetches, then D1 and D2",
+ax.text(16.3, 4.3, "2. First script escalation (#04)\n3 direct fetches, a script at scan 4, 8 more fetches, then proxy, script",
         fontsize=8.9, color=INK, va="center", ha="left",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#e6c49f", lw=0.8), zorder=6)
-ax.annotate("", xy=(14.4, 4.0), xytext=(17.7, 4.25),
+ax.annotate("", xy=(14.4, 4.0), xytext=(16.0, 4.25),
             arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=-0.08"}, zorder=6)
 
-ax.text(8.2, 13.0, "3. Hostile openings (#13 to #16 start with a script or proxy; #13 and #14 never fetch directly)",
+ax.text(8.2, 13.0, "3. #13 to #16 start with a script or proxy; #13 and #14 never fetch directly",
         fontsize=8.6, color=INK, va="center", ha="left",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#eabcae", lw=0.8), zorder=6)
 ax.annotate("", xy=(5.55, 13.0), xytext=(7.95, 13.0),
@@ -196,7 +196,7 @@ ax.set_xlabel("Scan step in order (1 to 34 scans, or 34 windows of about equal s
 fig.text(
     0.025,
     0.14 / H,
-    "A burst can mix scans from more than one sender (timestamps in UTC). Out of 24 AIHW bursts, 66.7% start in C, 79.2% move to D1 or D2, and 58.3% include a custom script.",
+    "A burst can mix scans from more than one sender (timestamps in UTC). Out of 24 AIHW bursts, 66.7% start with a direct fetch, 79.2% move to a proxy or script, and 58.3% include a custom script.",
     fontsize=8.9,
     color=MUTED,
     va="bottom",
