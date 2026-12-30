@@ -54,7 +54,7 @@ fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.035,
     "AIHW lock-in beats chance only through fast runs and hour-to-hour shifts (draft, new method)",
-    "Left: how often a D1/D2 scan is followed by another D1/D2 scan in the same unit, against two shuffled baselines.\n"
+    "Left: how often a proxy or script scan is followed by another proxy or script in the same unit, against two shuffled baselines.\n"
     "Right: median wait before the next scan inside activity threads. Any change of class waits longer, in either direction.",
     pad=0.6,
 )
@@ -79,20 +79,20 @@ for i, (unit, steps, name) in enumerate(ROWS):
     ax1.text(101.5, y, f"vs B: {ptxt(b['p_holm'])}", ha="left", va="center", fontsize=9.2,
              color=INK if sig else MUTED, fontweight="bold" if sig else "normal", clip_on=False)
 ax1.set_yticks(range(len(ROWS)))
-ax1.set_yticklabels([f"{r[2]}\n{int(pick(r[0], r[1], 'A')['n_steps_from_D']):,} steps from D" for r in ROWS],
+ax1.set_yticklabels([f"{r[2]}\n{int(pick(r[0], r[1], 'A')['n_steps_from_D']):,} steps from proxy/script" for r in ROWS],
                     fontsize=9.8, linespacing=1.5)
 ax1.set_ylim(len(ROWS) - 0.5, -0.6)
 ax1.set_xlim(35, 100)
 ax1.axhline(1.5, color=LINE, lw=0.8)
-ax1.set_xlabel("Lock-in: D1/D2 followed by D1/D2 (%)", fontsize=10.4, color=INK2)
+ax1.set_xlabel("Lock-in: proxy/script followed by proxy/script (%)", fontsize=10.4, color=INK2)
 ax1.set_title("Lock-in against chance (AIHW, 30-minute cutoff)", fontsize=11.2, fontweight="bold", color=INK, pad=8)
 
-ax2 = fig.add_axes([0.765, 0.2, 0.205, topf - 0.25])
+ax2 = fig.add_axes([0.82, 0.2, 0.165, topf - 0.25])
 bw(ax2, x_grid=True, y_grid=False)
 cc = pa.loc["C->D vs C->C", "median_wait_second_sec"]
 cd = pa.loc["C->D vs C->C", "median_wait_first_sec"]
 dc = pa.loc["D->C vs C->D", "median_wait_first_sec"]
-bars = [("C to C", cc, COOP), ("C to D", cd, HARD_D), ("D to C", dc, SOFT_D)]
+bars = [("Direct to\ndirect", cc, COOP), ("Direct to\nproxy/script", cd, HARD_D), ("Proxy/script\nto direct", dc, SOFT_D)]
 for i, (lab, v, col) in enumerate(bars):
     ax2.barh(i, v, height=0.55, color=col, edgecolor=INK, linewidth=0.6, zorder=3)
     ax2.text(v + 2, i, f"{v:.0f} s", va="center", fontsize=10, color=INK, fontweight="bold")
@@ -108,9 +108,9 @@ ax2.text(104, 1.5, f"p = {p2:.1f}" if p2 >= 0.995 else ptxt(p2), fontsize=8.6, c
 
 fig.text(0.035, 0.03,
          "Holm-corrected permutation tests (5,000 shuffles). Threads = scans asking for the same task, split at 30 quiet minutes; "
-         "bursts = the old site-wide 30-minute split.\nAbove 60 s, a D is followed by a D about as often as that hour's mix predicts. "
-         f"Waits: {int(pa.loc['C->D vs C->C', 'n_first'])} C-to-D, {int(pa.loc['C->D vs C->C', 'n_second']):,} C-to-C and "
-         f"{int(pa.loc['D->C vs C->D', 'n_first'])} D-to-C steps.",
+         "bursts = the old site-wide 30-minute split.\nAbove 60 s, a proxy or script is followed by another about as often as that hour's mix predicts. "
+         f"Waits: {int(pa.loc['C->D vs C->C', 'n_first'])} direct-to-proxy/script, {int(pa.loc['C->D vs C->C', 'n_second']):,} direct-to-direct and "
+         f"{int(pa.loc['D->C vs C->D', 'n_first'])} proxy/script-to-direct steps.",
          fontsize=8.8, color=MUTED, va="bottom", linespacing=1.4)
 out_path.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.2)

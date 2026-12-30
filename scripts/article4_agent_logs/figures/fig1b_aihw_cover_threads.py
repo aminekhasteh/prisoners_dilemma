@@ -65,8 +65,8 @@ topf = header(
     pad=0.55,
 )
 leg = fig.add_axes([0.025, topf + 0.1 / H, 0.94, 0.28 / H]); leg.axis("off"); leg.set_xlim(0, 100); leg.set_ylim(0, 1)
-for lx, k, txt in [(0.8, "C", "Direct fetch (C)"), (16, "C_mix", "Mostly C window"), (32, "D1", "Proxy (D1)"),
-                   (45, "D2", "Custom script (D2)"), (63, "dot", "Window holds a script")]:
+for lx, k, txt in [(0.8, "C", "Direct fetch"), (16, "C_mix", "Mostly direct window"), (32, "D1", "Proxy"),
+                   (45, "D2", "Custom script"), (63, "dot", "Window holds a script")]:
     if k == "dot":
         leg.scatter([lx], [0.5], s=18, color=HARD_D, edgecolor="white", linewidths=0.5, clip_on=False)
     else:
@@ -90,8 +90,8 @@ for i, r in th.iterrows():
             ax.scatter([xp + 0.27], [y - 0.3], s=9, color=HARD_D, edgecolor="white", linewidths=0.4, zorder=5)
     ax.text(-0.5, y, f"T{y:02d}  #{int(r['burst']):02d}  {TASK_NAME[r['task']]:<13}  {r['start']:%m-%d %H:%M}", ha="right", va="center",
             fontsize=7.9, color=INK2, family="DejaVu Sans Mono", clip_on=False)
-    tag = f"{r['n']:,} scan{'s' if r['n'] != 1 else ''}" + (" (100% C)" if r["n_d1"] + r["n_d2"] == 0
-                                                         else f" ({r['n_d1']} D1, {r['n_d2']} D2)")
+    tag = f"{r['n']:,} scan{'s' if r['n'] != 1 else ''}" + (" (all direct)" if r["n_d1"] + r["n_d2"] == 0
+                                                         else f" ({r['n_d1']} proxy, {r['n_d2']} script)")
     hot = r["n_d1"] + r["n_d2"] > 0
     ax.text(N_SLOTS + 0.9, y, tag, ha="left", va="center", fontsize=7.9,
             color="#a83210" if r["n_d2"] else (SOFT_D if hot else "#235796"), clip_on=False)
@@ -107,8 +107,8 @@ n_c = int((x.groupby("thread")["state_rank"].first() == 0).sum())
 n_esc = int((th["n_d1"] + th["n_d2"] > 0).sum())
 n_d2 = int((th["n_d2"] > 0).sum())
 fig.text(0.025, 0.14 / H,
-         f"T = thread, sorted by start time (UTC); # = the old burst it falls in (each thread sits inside one burst). Of 55 threads, {n_c} ({100 * n_c / 55:.0f}%) open with C, {n_esc} ({100 * n_esc / 55:.0f}%) "
-         f"ever reach D1 or D2 and {n_d2} include a script.\n314 scans with no readable task are left out, so burst #01 (one scan) has no thread.",
+         f"T = thread, sorted by start time (UTC); # = the old burst it falls in (each thread sits inside one burst). Of 55 threads, {n_c} ({100 * n_c / 55:.0f}%) open with a direct fetch, {n_esc} ({100 * n_esc / 55:.0f}%) "
+         f"ever reach a proxy or script and {n_d2} include a script.\n314 scans with no readable task are left out, so burst #01 (one scan) has no thread.",
          fontsize=8.9, color=MUTED, va="bottom")
 out_path.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.2)
