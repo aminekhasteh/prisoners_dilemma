@@ -1,6 +1,6 @@
-"""Figure 4b (DRAFT, new method) - whole-stream lock-in against chance at every site with enough D steps.
+"""Figure 4b - whole-stream lock-in against chance at every site with enough D steps.
 
-For each site with at least 10 steps from D1/D2 (scans in time order, no units), the share of D1/D2 scans followed
+For each site with at least 10 steps from D1/D2 and 10 from C (scans in time order, no units), the share of D1/D2 scans followed
 by another D1/D2 scan, against a shuffle of the whole stream (left, all steps) and against a shuffle within each
 hour (right, steps more than 60 s apart). Holm-corrected p over 16 sites; sites with fewer than 10 steps > 60 s
 apart from D are marked "too few".
@@ -41,8 +41,8 @@ H = 2.3 + 0.36 * len(d) + 1.15
 fig = plt.figure(figsize=(W, H))
 topf = header(
     fig, 0.03,
-    "Every site's workarounds cluster, but beyond a minute only UNCTAD beats its hourly mix (draft)",
-    "Share of proxy or script scans followed by another proxy or script on the same site (16 sites with at least 10 such steps).\n"
+    "Every site's workarounds cluster, but beyond a minute only UNCTAD beats its hourly mix",
+    "Share of proxy or script scans followed by another proxy or script on the same site (16 sites with at least 10 steps of each kind).\n"
     "Left: all steps against a shuffle of the whole stream. Right: steps more than 60 s apart against a shuffle within each hour.",
     pad=0.6,
 )
